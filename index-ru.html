@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EndurAI · как AI помогает получать кайф от бега</title>
+    <meta name="description" content="Доклад про Claude, MCP и персонального AI-тренера — для тех, кто хочет бегать с умом и получать удовольствие." />
+
+    <!--
+      SPEAKER NOTES — HOW TO REMOVE BEFORE PUBLISHING
+      All presenter-only content is wrapped between markers:
+        <!-- SPEAKER:START -->  ...  <!-- SPEAKER:END -->
+      To strip for public version:
+        a) Click "👁 Hide notes" in nav (runtime), OR
+        b) Delete every <aside class="speaker-notes">, OR
+        c) Regex-delete between SPEAKER:START and SPEAKER:END markers.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: {
+          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'], mono: ['"JetBrains Mono"','ui-monospace','SFMono-Regular'] },
+          colors: {
+            ink:    { 950:'#05070d', 900:'#0a0e1a', 800:'#111725', 700:'#1c2335' },
+            accent: { 400:'#ffb347', 500:'#ff8c3b', 600:'#f46b1a' },
+            violet: { 400:'#a78bfa', 500:'#8b5cf6', 600:'#7c3aed' },
+          },
+        } },
+      };
+    </script>
+
+    <style>
+      html { scroll-behavior:smooth; scroll-padding-top:76px; }
+      body { font-family:'Inter',ui-sans-serif,system-ui; }
+
+      .hero-bg {
+        background:
+          radial-gradient(1200px 600px at 80% -10%, rgba(139,92,246,.10), transparent 60%),
+          radial-gradient(900px 500px at 10% 10%, rgba(255,140,59,.08), transparent 55%),
+          linear-gradient(180deg, #fafaf7 0%, #f4f3ee 100%);
+      }
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(10,14,26,.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(10,14,26,.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(ellipse at top, black 40%, transparent 80%);
+      }
+      .phone { aspect-ratio:9/19.5; max-width:390px; border-radius:42px;
+        background:linear-gradient(180deg,#0f1422 0%,#05070d 100%); padding:10px;
+        box-shadow: 0 30px 60px -15px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.06) inset; }
+      .phone-screen { width:100%; height:100%; border-radius:32px; overflow:hidden;
+        background:#0a0e1a; position:relative; }
+      .phone-notch { position:absolute; top:8px; left:50%; transform:translateX(-50%);
+        width:80px; height:18px; border-radius:999px; background:#000; z-index:10; }
+      .gif-placeholder { position:absolute; inset:0; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; gap:14px;
+        background:linear-gradient(135deg,#111725 0%,#1c2335 40%,#111725 100%);
+        color:rgba(255,255,255,.55); font-size:12px; text-align:center; padding:24px; }
+      .gif-placeholder::before { content:""; position:absolute; inset:0;
+        background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);
+        animation:shimmer 2.6s linear infinite; }
+      @keyframes shimmer { 0% { transform:translateX(-100%); } 100% { transform:translateX(100%); } }
+      .play-dot { width:44px; height:44px; border-radius:999px; background:rgba(255,255,255,.08);
+        display:flex; align-items:center; justify-content:center;
+        box-shadow:0 0 0 1px rgba(255,255,255,.1) inset; }
+      .play-dot::after { content:""; width:0; height:0;
+        border-left:11px solid rgba(255,255,255,.75);
+        border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px; }
+
+      .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
+        font-size:12px; letter-spacing:.02em; background:rgba(10,14,26,.04);
+        border:1px solid rgba(10,14,26,.08); color:rgba(10,14,26,.75); }
+      .pill-dot { width:6px; height:6px; border-radius:999px; background:#22c55e;
+        box-shadow:0 0 8px rgba(34,197,94,.5); }
+      .fade-divider { height:1px; background:linear-gradient(90deg, transparent, rgba(10,14,26,.12), transparent); }
+      .eyebrow { font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#ff8c3b; font-weight:600; }
+      .num-badge { width:34px; height:34px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;
+        font-family:'JetBrains Mono',ui-monospace; font-size:13px; font-weight:500;
+        background:linear-gradient(135deg,#ff8c3b 0%,#8b5cf6 100%); color:white; }
+
+      .code-block { font-family:'JetBrains Mono',ui-monospace; font-size:13px; line-height:1.6;
+        background:#05070d; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:20px 22px;
+        color:rgba(255,255,255,.78); overflow-x:auto;
+        white-space:pre; tab-size:4; }
+      .code-block .kw { color:#a78bfa; }
+      .code-block .str { color:#ffb347; }
+      .code-block .fn { color:#7dd3fc; }
+      .code-block .cm { color:rgba(255,255,255,.35); }
+
+      .stack-chip { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px;
+        background:#fff; border:1px solid rgba(10,14,26,.1); font-size:14px; color:rgba(10,14,26,.85);
+        transition:all .2s ease; box-shadow:0 1px 2px rgba(10,14,26,.04); }
+      .stack-chip:hover { background:#fff7ed; border-color:rgba(255,140,59,.55); transform:translateY(-1px); }
+
+      .arch-node { border-radius:14px; border:1px solid rgba(10,14,26,.1); background:#fff;
+        padding:14px 16px; font-size:14px; color:rgba(10,14,26,.9);
+        box-shadow:0 1px 3px rgba(10,14,26,.04); }
+      .arch-node .tag { font-size:11px; color:rgba(10,14,26,.5); text-transform:uppercase;
+        letter-spacing:.12em; display:block; margin-bottom:4px; }
+      .arch-arrow { color:rgba(10,14,26,.35); font-family:'JetBrains Mono',ui-monospace; font-size:14px;
+        display:flex; align-items:center; justify-content:center; }
+
+      .glossary-card { border-radius:14px; padding:18px 20px; background:#fff;
+        border:1px solid rgba(10,14,26,.1); box-shadow:0 1px 3px rgba(10,14,26,.04); }
+      .glossary-card .abbr { font-family:'JetBrains Mono',ui-monospace; font-size:20px; font-weight:700;
+        color:#0a0e1a; letter-spacing:.04em; }
+      .glossary-card .full { font-size:13px; color:rgba(10,14,26,.55); margin-top:2px; }
+      .glossary-card .expl { font-size:14px; color:rgba(10,14,26,.78); margin-top:10px; line-height:1.5; }
+      .glossary-card.accent { background:#fff7ed; border-color:rgba(255,140,59,.35); }
+
+      aside.speaker-notes { margin-top:40px; padding:18px 20px 6px; border-radius:14px;
+        background:rgba(254,243,199,.25); border:1px dashed rgba(202,138,4,.45); position:relative; }
+      aside.speaker-notes::before { content:"SPEAKER NOTES · delete before publishing";
+        position:absolute; top:-10px; left:16px; background:#fafaf7; padding:2px 10px;
+        font-family:'JetBrains Mono',ui-monospace; font-size:10px; letter-spacing:.18em;
+        color:#a16207; font-weight:700; }
+      aside.speaker-notes details { margin-top:10px; border-radius:4px 10px 10px 4px;
+        border-left:3px solid transparent; background:#fff; overflow:hidden; }
+      aside.speaker-notes details.say     { border-left-color:#f46b1a; background:#fff7ed; }
+      aside.speaker-notes details.do      { border-left-color:#7c3aed; background:#eef2ff; }
+      aside.speaker-notes details.ifask   { border-left-color:#15803d; background:#f0fdf4; }
+      aside.speaker-notes details.open    { border-left-color:#ca8a04; background:#fefce8; }
+      aside.speaker-notes details.sources { border-left-color:rgba(10,14,26,.3); background:#f8fafc; }
+      aside.speaker-notes details > summary { cursor:pointer; list-style:none; padding:10px 16px;
+        font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700;
+        display:flex; align-items:center; justify-content:space-between; gap:10px; user-select:none;
+        color:rgba(10,14,26,.75); }
+      aside.speaker-notes details > summary::-webkit-details-marker { display:none; }
+      aside.speaker-notes details > summary::marker { content:""; }
+      aside.speaker-notes details > summary::after { content:"▸"; font-size:12px; opacity:.5;
+        transition:transform .18s ease; font-weight:400; }
+      aside.speaker-notes details[open] > summary::after { transform:rotate(90deg); }
+      aside.speaker-notes details.say > summary     { color:#d84c00; }
+      aside.speaker-notes details.do > summary      { color:#6d28d9; }
+      aside.speaker-notes details.ifask > summary   { color:#15803d; }
+      aside.speaker-notes details.open > summary    { color:#a16207; }
+      aside.speaker-notes details.sources > summary { color:rgba(10,14,26,.55); }
+      aside.speaker-notes .hint-body { padding:0 16px 14px; font-size:14px; line-height:1.6;
+        color:rgba(10,14,26,.82); }
+      aside.speaker-notes .hint-body p { margin-top:8px; }
+      aside.speaker-notes .hint-body p:first-child { margin-top:0; }
+      aside.speaker-notes .hint-body .q { font-weight:600; margin-top:10px; color:#0a0e1a; }
+      aside.speaker-notes .hint-body .q:first-child { margin-top:0; }
+      aside.speaker-notes .hint-body .a { display:block; margin-top:4px; padding-left:12px;
+        border-left:2px solid rgba(21,128,61,.4); color:rgba(10,14,26,.72); }
+      aside.speaker-notes .hint-body ul { margin:0; padding-left:18px; }
+      aside.speaker-notes .hint-body li { margin-top:4px; }
+      aside.speaker-notes .hint-body a { color:#d84c00; text-decoration:none;
+        border-bottom:1px dotted rgba(244,107,26,.35); }
+      aside.speaker-notes .hint-body code { font-family:'JetBrains Mono',ui-monospace; font-size:12px; color:#d84c00; }
+      body.notes-hidden aside.speaker-notes { display:none; }
+
+      .hrv-side { border-radius:18px; padding:20px 24px; border:1px solid rgba(10,14,26,.1);
+        background:#fff; display:flex; flex-direction:column; gap:14px;
+        box-shadow:0 2px 12px -4px rgba(10,14,26,.08); }
+      .hrv-side.bad  { border-color:rgba(220,38,38,.35); background:#fef2f2; }
+      .hrv-side.good { border-color:rgba(22,163,74,.35); background:#f0fdf4; }
+      .hrv-side .side-header { display:flex; justify-content:space-between; align-items:baseline; }
+      .hrv-side .side-label { font-family:'JetBrains Mono',ui-monospace; font-size:18px;
+        letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
+      .hrv-side.bad  .side-label { color:#dc2626; }
+      .hrv-side.good .side-label { color:#16a34a; }
+      .hrv-side .side-rmssd { font-family:'JetBrains Mono',ui-monospace; font-size:12px;
+        color:rgba(10,14,26,.55); text-align:right; }
+      .hrv-side .side-rmssd b { display:block; font-size:26px; font-weight:700; line-height:1.05; }
+      .hrv-side.bad .side-rmssd b  { color:#dc2626; }
+      .hrv-side.good .side-rmssd b { color:#16a34a; }
+      .hrv-side .side-caption { font-size:14px; color:rgba(10,14,26,.68); line-height:1.4; }
+      .ecg-wave { width:100%; display:block; height:80px; }
+      .ecg-path { fill:none; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+      .hrv-side.bad  .ecg-path { stroke:#dc2626; }
+      .hrv-side.good .ecg-path { stroke:#16a34a; }
+      .gaps-label { font-family:'JetBrains Mono',ui-monospace; font-size:10px; letter-spacing:.14em;
+        text-transform:uppercase; color:rgba(10,14,26,.55); font-weight:600; margin-top:2px; }
+      .gaps-row { display:flex; gap:6px; align-items:center; height:44px; }
+      .gap-bar { height:100%; border-radius:4px; display:flex; align-items:center; justify-content:center;
+        font-family:'JetBrains Mono',ui-monospace; font-size:11px; font-weight:600; color:white; }
+      .hrv-side.bad  .gap-bar { background:#dc2626; }
+      .hrv-side.good .gap-bar { background:#16a34a; }
+      .hrv-side .verdict { font-size:13px; font-weight:600; margin-top:auto; padding-top:8px;
+        border-top:1px dashed rgba(10,14,26,.12); color:rgba(10,14,26,.82); }
+
+      .compare-col { border-radius:14px; padding:20px 22px; border:1px solid rgba(10,14,26,.1);
+        background:#fff; box-shadow:0 1px 3px rgba(10,14,26,.04); }
+      .compare-col.before { border-color:rgba(220,38,38,.3); background:#fef2f2; }
+      .compare-col.after  { border-color:rgba(22,163,74,.3);  background:#f0fdf4; }
+      .compare-col .lbl { font-family:'JetBrains Mono',ui-monospace; font-size:10px; letter-spacing:.2em;
+        text-transform:uppercase; margin-bottom:10px; font-weight:700; }
+      .compare-col.before .lbl { color:#dc2626; }
+      .compare-col.after  .lbl { color:#15803d; }
+      .compare-col li { margin-top:8px; padding-left:22px; position:relative; font-size:14px;
+        color:rgba(10,14,26,.82); }
+      .compare-col.before li::before { content:"✗"; position:absolute; left:0; color:#dc2626; font-weight:700; }
+      .compare-col.after  li::before { content:"✓"; position:absolute; left:0; color:#15803d; font-weight:700; }
+
+      .top-nav { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+        background:rgba(250,250,247,.82); border-bottom:1px solid rgba(10,14,26,.08); }
+
+      .invite-card { border-radius:18px; background:linear-gradient(135deg, #fff7ed 0%, #f3e8ff 100%);
+        border:1px solid rgba(255,140,59,.3); padding:28px; }
+
+      /* Ecosystem brand grid */
+      .brand-card { border-radius:16px; background:#fff; border:1px solid rgba(10,14,26,.08);
+        padding:18px 14px 14px; display:flex; flex-direction:column; align-items:center; gap:10px;
+        transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+        position:relative; overflow:hidden; min-height:130px; }
+      .brand-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
+        background:var(--brand, rgba(10,14,26,.2)); opacity:0; transition:opacity .2s ease; }
+      .brand-card:hover { border-color:rgba(10,14,26,.2); transform:translateY(-2px);
+        box-shadow:0 8px 24px -12px rgba(10,14,26,.15); }
+      .brand-card:hover::before { opacity:.8; }
+      .brand-logo { flex:1; display:flex; align-items:center; justify-content:center;
+        min-height:48px; width:100%; }
+      .brand-wordmark { font-size:17px; line-height:1; white-space:nowrap;
+        font-family:'Inter', system-ui, sans-serif; }
+      .brand-name { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px;
+        font-weight:600; color:rgba(10,14,26,.85); letter-spacing:.02em; }
+      .brand-type { font-size:10px; color:rgba(10,14,26,.5); letter-spacing:.05em;
+        text-transform:lowercase; }
+    </style>
+  </head>
+
+  <body class="bg-[#fafaf7] text-ink-900 antialiased">
+
+    <!-- TOP NAV -->
+    <div class="top-nav">
+      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+          <a href="#top" class="flex items-center" aria-label="EndurAI">
+            <img src="logos/endurai.svg" alt="EndurAI" class="h-8 w-auto block"/>
+          </a>
+          <span class="text-ink-900/40 text-sm hidden sm:inline">· AI-форум</span>
+        </div>
+        <div class="hidden lg:flex items-center gap-1 text-sm text-ink-900/60 font-mono overflow-x-auto">
+          <a href="#s01" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">01 Hook</a>
+          <a href="#s04" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">04 HRV</a>
+          <a href="#s07" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">07 Агент</a>
+          <a href="#s10" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">10 MCP</a>
+          <a href="#s14" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">14 Тебе</a>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <div class="hidden sm:flex items-center gap-0.5 text-xs font-mono rounded-lg border border-ink-900/15 overflow-hidden">
+            <span class="px-2.5 py-1.5 bg-ink-900/5 text-ink-900 font-semibold">RU</span>
+            <a href="index.html" class="px-2.5 py-1.5 text-ink-900/60 hover:bg-ink-900/5 transition">EN</a>
+          </div>
+          <!-- SPEAKER:START -->
+          <button id="toggleNotes" onclick="toggleNotes()" class="text-xs px-3 py-1.5 rounded-lg border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/80">
+            👁 Hide notes
+          </button>
+          <!-- SPEAKER:END -->
+        </div>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero-bg relative overflow-hidden">
+      <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+      <div class="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-28">
+        <div class="flex items-center gap-3 mb-6 flex-wrap">
+          <span class="pill"><span class="pill-dot"></span> Внутренний AI-форум</span>
+          <span class="pill text-ink-900/70">Claude · MCP · Python</span>
+          <span class="pill text-ink-900/70">~25 минут</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.02] max-w-4xl">
+          Как
+          <span class="bg-gradient-to-r from-accent-600 via-violet-500 to-violet-600 text-transparent bg-clip-text">AI</span>
+          помогает мне
+          <span class="block">принимать правильные решения —</span>
+          каждый день, и прогрессировать.
+        </h1>
+        <p class="mt-8 text-lg md:text-xl text-ink-900/70 max-w-2xl leading-relaxed">
+          2025 — три PB, первый триатлон, первая велогонка на 77 км. Декабрь —
+          реактивный артрит. Форма с <b class="text-ink-950">CTL 70 упала до 11</b>.
+          Это была трагедия: сезон мог закончиться. Надо было что-то решать —
+          и решать <b class="text-ink-950">каждый день</b>, умно.
+        </p>
+        <p class="mt-4 text-lg text-ink-900/70 max-w-2xl leading-relaxed">
+          Доклад — про то, как я собрал себе AI-агента на Claude, MCP и Skills,
+          который каждое утро помогает принимать это решение: сегодня — грузить,
+          сегодня — восстанавливаться, сегодня — пропустить. И как из этих решений
+          собирается прогресс — к <b class="text-ink-950">Ironman 70.3</b> через 151 день.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#s01" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition">
+            Поехали
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </a>
+          <a href="#s10" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/90">
+            Сразу про MCP
+          </a>
+          <a href="#s14" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/90">
+            Я хочу попробовать
+          </a>
+        </div>
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl">
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">1:48</div><div class="text-sm text-ink-900/50 mt-1">PB на половинке (Нови Сад, 2025)</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">70→19</div><div class="text-sm text-ink-900/50 mt-1">CTL до артрита и сейчас</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">151</div><div class="text-sm text-ink-900/50 mt-1">дней до Ironman 70.3 Belgrade</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">49</div><div class="text-sm text-ink-900/50 mt-1">MCP-тулов у агента</div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 HOOK -->
+    <section id="s01" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">01</span>
+          <span class="eyebrow">Hook · 90 сек · моя история в трёх числах</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          В ноябре 2025 я пробежал половинку за <b class="text-ink-950">1:48:28</b>.
+          В декабре — <b class="text-ink-950">реактивный артрит</b>.
+          Сейчас — <b class="text-ink-950">151 день</b> до Ironman.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          2025-й был мой год: три PB на бегу, первый триатлон, первая велогонка на 77 км.
+          Форма — <b>CTL 70</b>, пик за всю жизнь. А потом — месяц на сульфасалазине,
+          CTL упал к 11. Я не мог пробежать и 5 км.
+        </p>
+        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Это была <b class="text-ink-950">трагедия</b>. Сезон с Ironman в сентябре — мог
+          закончиться не начавшись. И надо было что-то делать, иначе — просто сдаться
+          и пропустить год. Сдаваться не хотелось.
+        </p>
+        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Вернулся в марте. И тут вопрос не «как начать» — я бегаю давно. Вопрос —
+          <b class="text-ink-950">как каждый день принять правильное решение</b>: грузить или
+          восстанавливаться, бежать или пропустить, сколько и как. Чтобы CTL вырос с 19 до 75
+          к 15 сентября и чтобы артрит не вернулся. А он вернётся на перегрузке. Точно.
+        </p>
+        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Есть Вася из клуба. Тренируется 6 часов в неделю, на половинке быстрее меня на час.
+          Он не тренируется больше — он <b>решает каждый день правильнее</b>.
+          А я — бегал по плану. Это и есть плато, в которое я упёрся ещё до артрита,
+          только тогда не замечал.
+        </p>
+        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Поэтому я построил себе AI-агента. Он читает часы, знает мой артрит, помнит вчерашний HRV,
+          и каждое утро говорит простым языком:
+          <span class="font-mono bg-white px-2 py-0.5 rounded border border-ink-900/10">«сегодня — легко, ты не восстановился»</span>
+          — и объясняет почему. Это и есть «правильное решение» в моём исполнении:
+          не угадать, а <b>понять</b>.
+        </p>
+        <div class="mt-10 invite-card">
+          <div class="eyebrow mb-2">📣 А если ты…</div>
+          <p class="text-lg text-ink-900/85 leading-relaxed">
+            …упёрся в плато и не понимаешь, почему больше часов не даёт результат,
+            или <b>возвращаешься после травмы</b> и боишься сломаться снова,
+            или тебе просто интересно, <b>что такое Ironman</b> и можно ли к нему подойти с умом —
+            <b class="text-ink-950">этот доклад для тебя тоже</b>. Подход универсальный:
+            как слушать своё тело через данные.
+          </p>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="do">
+            <summary>🎬 Действие</summary>
+            <div class="hint-body">Помолчи 3 секунды после трёх чисел в заголовке. Дай прочитать. Потом медленно — «2025 был мой год». Invite-card в конце — чуть акцентируй голосом: «если ты сейчас слушаешь и упёрся в плато или возвращаешься после травмы — этот доклад для тебя».</div>
+          </details>
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Меня зовут Радик, я бэкендер, мне 43, живу в Нови Саде. 2025-й был мой год — три PB, первый триатлон, первая велогонка. CTL дошёл до 70 — это много для любителя.»</p>
+              <p>«И в декабре меня свалил реактивный артрит. Месяц на сульфасалазине, форма развалилась до 11 — я не мог пробежать 5 км. В марте препарат отменили, я начал возвращаться. Сейчас CTL 19. До Ironman 70.3 в Белграде — 151 день. Нужно поднять до 75. И не сломаться снова — артрит рецидивирует на перегрузке.»</p>
+              <p>«В клубе есть Вася — тренируется в два раза меньше меня, финиширует на час быстрее. Не гены. Он решает каждый день, а я бегал по плану. Это и есть плато. В которое я упёрся ещё до травмы, только не замечал.»</p>
+              <p>«Я сделал себе AI-агента. Он знает мой артрит, читает мой HRV, и каждое утро объясняет, что делать сегодня. Расскажу, как он устроен и что реально дал.»</p>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А у тебя просто формы нет?</p>
+              <span class="a">После артрита — да, формы нет. Но плато я упёрся ещё при CTL 70. Оно универсально: после 2-3 лет без тренера 80% любителей туда приезжают.</span>
+              <p class="q">Q: Почему не нанять живого тренера?</p>
+              <span class="a">Онлайн-коуч стоит €150-300/мес. Видит тебя раз в неделю. AI видит каждый день, стоит дешевле. И — главное — <b>не заменяет</b> тренера. Объясняет данные. Решаешь ты.</span>
+              <p class="q">Q: Реактивный артрит — это что и это надолго?</p>
+              <span class="a">Аутоиммунная реакция после инфекции. У меня — воспаление голеностопа. Ремиссия с марта, препарат отменён. Триггеры: перегрузка, недосып, стресс. Поэтому агенту в систему вшита «не вари меня», он это учитывает.</span>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 02 DATA GAP -->
+    <section id="s02" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">02</span>
+          <span class="eyebrow">Проблема · у нас всех слишком много данных</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
+          У каждого на руке висит <b class="text-ink-950">биолаборатория</b>.
+          Но никто из нас её не читает.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Твои часы снимают пульс раз в секунду, HRV ночью, фазы сна, SpO2, стресс, температуру.
+          Terabyte данных за год. И ты смотришь на них так же, как смотришь на Grafana дашборд,
+          который никто не открывает: только когда что-то уже сломалось.
+        </p>
+        <div class="mt-12 grid md:grid-cols-3 gap-5">
+          <div class="glossary-card">
+            <div class="abbr">Часы</div>
+            <div class="expl">Garmin / Apple Watch / Polar. Пульс, HRV, сон, SpO2, VO2max, readiness — 24/7.</div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Сервисы</div>
+            <div class="expl">Strava, Intervals.icu, TrainingPeaks. Агрегируют тренировки, считают нагрузку.</div>
+          </div>
+          <div class="glossary-card accent">
+            <div class="abbr">Решения</div>
+            <div class="expl">А их принимает… никто. Чаще всего — автопилот: «сегодня по плану бег, побежали».</div>
+          </div>
+        </div>
+        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Вот этот разрыв — <b class="text-ink-950">data-to-decision gap</b> — и закрывает AI.
+          Он не измеряет лучше. Он читает то, что уже измерено, и <b>объясняет тебе человеческим языком</b>,
+          что с этим делать.
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Поднимите руки — у кого на руке часы. [пауза]. Теперь — кто открывал свой HRV-график за последнюю неделю? [пауза].»</p>
+              <p>«Вот и ответ. Данные у всех. Решения — ни у кого. AI закрывает этот разрыв — не тем, что он умнее врача, а тем, что он читает каждый день и говорит простыми словами.»</p>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А Garmin же уже даёт readiness-score?</p>
+              <span class="a">Даёт число 0-100. Но число — не решение. Не объясняет <b>почему</b> и не связывает с твоим планом на сегодня. AI — связывает.</span>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 03 GLOSSARY -->
+    <section id="s03" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">03</span>
+          <span class="eyebrow">Ликбез · 3 минуты про метрики</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Прежде чем про AI — минутка про <b class="text-ink-950">железо</b>.
+          Это полезно даже если ты не бегаешь.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Эти четыре метрики снимают твои часы. Они универсальны — работают для бегуна, пловца,
+          хоккеиста, программиста, который только что отрелизил фичу.
+        </p>
+        <div class="mt-12 grid md:grid-cols-2 gap-5">
+          <div class="glossary-card">
+            <div class="abbr">HRV</div>
+            <div class="full">Heart Rate Variability — вариабельность сердечного ритма</div>
+            <div class="expl">Интервалы между ударами сердца <b>неодинаковые</b>. Здоровое сердце «дышит» — интервалы гуляют. Высокий HRV = нервная система в порядке. Низкий — ты в стрессе, не спал, болеешь, перетренировался. <b>Главная метрика recovery.</b></div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">RHR</div>
+            <div class="full">Resting Heart Rate — пульс в покое</div>
+            <div class="expl">Утром лёжа. У тренированного — 40-55. Если вырос на 5-10 от твоей нормы — тело борется: болезнь, усталость, стресс. Дешёвый и очень честный сигнал.</div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">TSS</div>
+            <div class="full">Training Stress Score — стресс от тренировки</div>
+            <div class="expl">Интеграл интенсивности × длительности. Лёгкая пробежка 30 мин = 30 TSS. Гоночная десятка = 100+ TSS. Нужно, чтобы ставить в цифры: «сколько я сегодня себе вкатил».</div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">CTL / ATL / TSB</div>
+            <div class="full">Fitness · Fatigue · Form</div>
+            <div class="expl"><b>CTL</b> — насколько ты в форме (долгое среднее TSS за 42 дня). <b>ATL</b> — насколько ты устал (за 7 дней). <b>TSB = CTL − ATL</b> — свежесть. Минус = уставший. Ноль = рабочий. Плюс = свежий, готов к гонке.</div>
+          </div>
+        </div>
+        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Эти четыре штуки — <b class="text-ink-950">словарь</b> между тобой и твоим телом.
+          Agent читает их каждое утро и говорит: «вчера вкатил 120 TSS, HRV упал на 15%,
+          RHR +8 → <b>сегодня не геройствуй</b>». Всё.
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Четыре слова. HRV, пульс в покое, TSS, CTL/ATL/TSB. За 3 минуты объясню каждое, и дальше презентация будет понятнее.»</p>
+              <p>«Главное, что унести: HRV — это не "пульс". Это сигнал нервной системы. Если у тебя с утра HRV ниже твоей нормы на 15-20% — это флаг. Даже если ты не бегун — не надо сегодня драться с боссом на митинге, просто отложи сложный разговор.»</p>
+            </div>
+          </details>
+          <details class="do">
+            <summary>🎬 Действие</summary>
+            <div class="hint-body">Задержись на HRV-карточке дольше всех. Это подготовка к секции 04.</div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 04 HRV DEEP -->
+    <section id="s04" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">04</span>
+          <span class="eyebrow">HRV · самая полезная метрика, которую никто не смотрит</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          HRV — это не «пульс». Это <b class="text-ink-950">сигнал нервной системы</b>.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Между ударами сердца — разный промежуток. У здорового, отдохнувшего человека эти
+          промежутки «гуляют»: дыхание, вагус-нерв, парасимпатика работают. У уставшего,
+          больного, стрессующего — сердце стучит <b>ровно</b>. И это плохо. Это значит,
+          что тело в режиме «выживать», не «жить».
+        </p>
+        <div class="mt-12 grid md:grid-cols-2 gap-6">
+          <div class="hrv-side bad">
+            <div class="side-header">
+              <div class="side-label">Устал</div>
+              <div class="side-rmssd"><b>28</b>ms RMSSD</div>
+            </div>
+            <svg class="ecg-wave" viewBox="0 0 300 80" preserveAspectRatio="none">
+              <path class="ecg-path" d="M0,40 L30,40 L35,20 L40,60 L45,30 L50,40 L90,40 L95,20 L100,60 L105,30 L110,40 L150,40 L155,20 L160,60 L165,30 L170,40 L210,40 L215,20 L220,60 L225,30 L230,40 L270,40 L275,20 L280,60 L285,30 L290,40 L300,40"/>
+            </svg>
+            <div class="gaps-label">R-R интервалы — одинаковые</div>
+            <div class="gaps-row">
+              <div class="gap-bar" style="width:14%">28</div>
+              <div class="gap-bar" style="width:14%">27</div>
+              <div class="gap-bar" style="width:15%">29</div>
+              <div class="gap-bar" style="width:14%">28</div>
+              <div class="gap-bar" style="width:14%">28</div>
+              <div class="gap-bar" style="width:14%">27</div>
+            </div>
+            <div class="side-caption">Сердце стучит «как метроном» — парасимпатика подавлена.</div>
+            <div class="verdict">Сегодня: лёгкая активность или отдых.</div>
+          </div>
+          <div class="hrv-side good">
+            <div class="side-header">
+              <div class="side-label">Восстановился</div>
+              <div class="side-rmssd"><b>68</b>ms RMSSD</div>
+            </div>
+            <svg class="ecg-wave" viewBox="0 0 300 80" preserveAspectRatio="none">
+              <path class="ecg-path" d="M0,40 L22,40 L27,15 L32,65 L37,30 L42,40 L78,40 L83,15 L88,65 L93,30 L98,40 L148,40 L153,15 L158,65 L163,30 L168,40 L194,40 L199,15 L204,65 L209,30 L214,40 L266,40 L271,15 L276,65 L281,30 L286,40 L300,40"/>
+            </svg>
+            <div class="gaps-label">R-R интервалы — гуляют</div>
+            <div class="gaps-row">
+              <div class="gap-bar" style="width:12%">52</div>
+              <div class="gap-bar" style="width:19%">82</div>
+              <div class="gap-bar" style="width:14%">61</div>
+              <div class="gap-bar" style="width:10%">44</div>
+              <div class="gap-bar" style="width:21%">91</div>
+              <div class="gap-bar" style="width:16%">70</div>
+            </div>
+            <div class="side-caption">Сердце «дышит» — тело в балансе, можно грузить.</div>
+            <div class="verdict">Сегодня: можно жёсткую тренировку.</div>
+          </div>
+        </div>
+        <div class="mt-10 invite-card">
+          <div class="eyebrow mb-2">💡 Что с этим делать тебе — даже если ты не бегаешь</div>
+          <p class="text-lg text-ink-900/85 leading-relaxed">
+            Открой приложение часов, найди HRV-график. Запомни свою «норму» за неделю.
+            Если утром видишь, что HRV <b>ниже нормы на 15-20%</b> — это не случайность.
+            Это сигнал: не спал, простыл, стресс, алкоголь. <b class="text-ink-950">Не надо сегодня геройствовать</b> —
+            ни на тренировке, ни на сложной презентации, ни в драке с CEO. Отдохни. Тело скажет спасибо.
+          </p>
+        </div>
+
+        <!-- Level 2: HRV DURING training · DFA-alpha1 -->
+        <div class="mt-20 pt-10 border-t border-ink-900/10">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-xs font-mono tracking-widest text-accent-600 uppercase">04 · часть 2</span>
+            <span class="eyebrow">А теперь — HRV <b class="text-ink-950">прямо на тренировке</b></span>
+          </div>
+          <h3 class="text-2xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
+            Resting HRV говорит <span class="text-ink-900/60">«готов ли я сегодня».</span><br/>
+            DFA-α1 говорит <b class="text-ink-950">«в какой зоне я бегу прямо сейчас»</b>.
+          </h3>
+          <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            То же самое HRV, но уже не ночью в покое, а <b>по ходу тренировки</b>. Из R-R интервалов
+            я считаю показатель <b class="text-ink-950">DFA-α1</b> (detrended fluctuation analysis, короткая шкала).
+            Это одно число, которое говорит, насколько «сложная» сейчас работа для нервной системы.
+          </p>
+
+          <div class="mt-6 inline-flex items-center gap-2 text-sm font-mono px-3 py-2 rounded-lg bg-accent-50 text-accent-700 border border-accent-200">
+            <span>⚠️</span>
+            <span>Обязательно <b>нагрудный пульсометр</b> (Garmin HRM-Pro, Polar H10). С запястья R-R не снимешь — точности не хватает.</span>
+          </div>
+
+          <!-- three thresholds -->
+          <div class="mt-10 grid md:grid-cols-3 gap-5">
+            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-3xl font-bold text-emerald-600">α1 &gt; 1.0</span>
+              </div>
+              <div class="mt-2 text-sm font-semibold text-ink-950">Лёгкая аэробика · Z1-Z2</div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                Парасимпатика ещё работает, сердце «дышит». Здесь жгут жир и строят базу.
+                На такой интенсивности можно <b>много и долго</b> без штрафа.
+              </p>
+            </div>
+            <div class="rounded-2xl border-2 border-accent-400 bg-accent-50/40 p-6">
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-3xl font-bold text-accent-700">α1 ≈ 0.75</span>
+              </div>
+              <div class="mt-2 text-sm font-semibold text-ink-950">HRVT1 · аэробный порог (AeT)</div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                Переход из жирового метаболизма в углеводный. Классическая «зона 2/3».
+                Соответствует лактатному порогу LT1 — долго тут уже тяжело, но ещё терпимо.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-3xl font-bold text-rose-600">α1 ≈ 0.50</span>
+              </div>
+              <div class="mt-2 text-sm font-semibold text-ink-950">HRVT2 · анаэробный порог (LT2)</div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                Парасимпатика полностью отключилась. Выше этого — работа в долг. На гонке 70.3
+                большую часть бежишь <b>чуть ниже HRVT2</b>, иначе взорвёшься.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ra / Da -->
+          <div class="mt-6 grid md:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-ink-900/10 bg-gradient-to-br from-violet-50 to-white p-6">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-2xl font-bold text-violet-700">Ra</span>
+                <span class="text-sm font-semibold text-ink-950">Readiness · %</span>
+              </div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                По первым 15 минутам разминки смотрю, какая мощность (на веле) или скорость (в беге)
+                соответствует стабильной α1. Сравниваю с базовой линией за 14 дней.
+                <b class="text-ink-950">Ra &gt; +5%</b> — свежий, <b>&lt; −5%</b> — недовосстановился.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-ink-900/10 bg-gradient-to-br from-violet-50 to-white p-6">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-2xl font-bold text-violet-700">Da</span>
+                <span class="text-sm font-semibold text-ink-950">Durability · %</span>
+              </div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                Сравниваю α1 в первой и второй половине длинной тренировки (≥40 мин).
+                Если ближе к концу работаешь на той же α1 при <b>меньшей</b> мощности — ноги сели.
+                Это ключевая метрика для long-distance: <b class="text-ink-950">на Ironman выигрывает тот, у кого Da не падает</b>.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-xl bg-ink-950/[0.03] border border-ink-900/5 px-5 py-4 font-mono text-xs text-ink-900/70 leading-relaxed">
+            <span class="text-accent-600">pipeline:</span>
+            FIT-файл с часов → RR-интервалы → artifact correction (Lipponen&nbsp;&amp;&nbsp;Tarvainen 2019) →
+            скользящее окно 2 мин → DFA-α1 timeseries → линейная интерполяция HR при α1=0.75 и α1=0.50 →
+            HRVT1 / HRVT2 в bpm и мощности
+          </div>
+
+          <p class="mt-6 text-base text-ink-900/65 max-w-3xl leading-relaxed italic">
+            Gronwald 2020 показал, что α1 линейно отслеживает интенсивность. Rogers 2021 —
+            что пороги α1=0.75 и 0.5 совпадают с лактатными порогами в пределах погрешности.
+            Красиво: вместо кровавого теста с иголкой — один нагрудник.
+          </p>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Вот так выглядят удары уставшего сердца и восстановленного. Уставшее — ровное. Восстановленное — "гуляет".»</p>
+              <p>«Это не ерунда для биохакеров. Это НАСА, военные, олимпийские сборные — все следят за HRV. Теперь — и твои часы умеют. Просто открой график.»</p>
+              <p>«И — самое главное. Если у тебя сегодня HRV упал — не надо в этот день решать большие вопросы. Отложи сложный разговор. Тело говорит "я не в ресурсе". Слушай.»</p>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А какие часы мерят HRV?</p>
+              <span class="a">Garmin ночью (Body Battery / HRV status), Apple Watch (Breathe, Mindfulness), Whoop, Oura-кольцо. Любые с оптическим пульсометром.</span>
+              <p class="q">Q: А норма какая?</p>
+              <span class="a">Индивидуальная. Мужчины 25-45 обычно 30-70ms RMSSD. Важно НЕ абсолютное число, а <b>отклонение от твоего среднего за неделю/месяц</b>.</span>
+              <p class="q">Q: Почему на запястье не работает?</p>
+              <span class="a">Оптический пульсометр «сглаживает» сигнал и теряет миллисекунды между ударами. А DFA-α1 считается именно по R-R с точностью до миллисекунды. Нужен ЭКГ-контакт — только нагрудник.</span>
+              <p class="q">Q: Тест с лактатом тогда зачем?</p>
+              <span class="a">Для элитного спорта — всё ещё золотой стандарт. Но для любителя α1-пороги совпадают в пределах 5 ударов/мин. Для принятия бытовых решений — достаточно.</span>
+            </div>
+          </details>
+          <details class="say">
+            <summary>🎤 Вслух · часть 2 (DFA-α1)</summary>
+            <div class="hint-body">
+              <p>«Resting HRV — это утренний вопрос: готов ли я сегодня. А есть ещё HRV прямо на тренировке. Из тех же R-R интервалов считается одно число — DFA-α1.»</p>
+              <p>«Это, по сути, "насколько сложная сейчас работа для нервной системы". Выше единицы — ты на лёгкой. Около 0.75 — аэробный порог. Около 0.5 — анаэробный, всё, ты в долг работаешь.»</p>
+              <p>«И вот что классно: раньше чтобы найти свои пороги, нужно было идти в лабораторию, пальцы колоть на лактат. А тут — надел нагрудник, пробежал 40 минут, агент всё посчитал. Бесплатно.»</p>
+              <p>«Ra и Da — производные от α1. Ra — свежий я сегодня или нет, по разминке. Da — сели ли у меня ноги к концу длинной. Для Ironman это критично: выигрывает тот, у кого durability не падает.»</p>
+            </div>
+          </details>
+          <details class="sources">
+            <summary>🔗 Источники (DFA-α1)</summary>
+            <div class="hint-body">
+              <p>Gronwald et al. 2020 — «DFA-α1 as an intensity biomarker in exercise»</p>
+              <p>Rogers et al. 2021 — «DFA-α1 as a non-invasive method for aerobic/anaerobic threshold detection»</p>
+              <p>Lipponen &amp; Tarvainen 2019 — artifact correction на R-R</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- ZONES + PROGRESS intermission -->
+    <section id="s-zones" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono tracking-widest text-accent-600 uppercase">04 → 05 · зоны</span>
+          <span class="eyebrow">От порогов к <b class="text-ink-950">живым</b> тренировочным зонам</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Зоны, по которым ты тренируешься,
+          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">должны меняться</span>.
+          Иначе ты бежишь «как 3 месяца назад».
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Пороги из DFA-α1 (или из классического ramp-теста) превращаются в <b class="text-ink-950">5-7 зон интенсивности</b> —
+          Z1 восстановление, Z2 аэробная база, Z3 темпо, Z4 порог, Z5 VO2max. Каждая зона —
+          своя физиологическая цель. Структурированная неделя атлета это <b>микс</b> зон,
+          и попасть надо точно, иначе тренировка «не туда».
+        </p>
+
+        <!-- zones strip -->
+        <div class="mt-10 rounded-2xl border border-ink-900/10 bg-white overflow-hidden">
+          <div class="grid grid-cols-5 text-center">
+            <div class="py-4 px-2 bg-emerald-50/70 border-r border-ink-900/5">
+              <div class="font-mono text-xs text-emerald-700 font-semibold">Z1</div>
+              <div class="text-[11px] text-ink-900/60 mt-1">recovery</div>
+            </div>
+            <div class="py-4 px-2 bg-lime-50/70 border-r border-ink-900/5">
+              <div class="font-mono text-xs text-lime-700 font-semibold">Z2</div>
+              <div class="text-[11px] text-ink-900/60 mt-1">база · жир</div>
+            </div>
+            <div class="py-4 px-2 bg-amber-50/80 border-r border-ink-900/5">
+              <div class="font-mono text-xs text-amber-700 font-semibold">Z3</div>
+              <div class="text-[11px] text-ink-900/60 mt-1">темпо</div>
+            </div>
+            <div class="py-4 px-2 bg-orange-100/80 border-r border-ink-900/5">
+              <div class="font-mono text-xs text-orange-700 font-semibold">Z4</div>
+              <div class="text-[11px] text-ink-900/60 mt-1">порог</div>
+            </div>
+            <div class="py-4 px-2 bg-rose-100/80">
+              <div class="font-mono text-xs text-rose-700 font-semibold">Z5</div>
+              <div class="text-[11px] text-ink-900/60 mt-1">VO2max</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-10 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Проблема: зоны <b class="text-ink-950">устаревают</b>. Ты прогрессируешь — пороги сдвигаются вверх.
+          Если их не обновлять, твоя «лёгкая Z2» превращается в тяжёлую Z3, а «жёсткая Z4» становится
+          мусорной Z3. Агент <b>следит, чтобы зоны всегда были актуальны</b> — и делает это двумя способами.
+        </p>
+
+        <!-- two approaches -->
+        <div class="mt-8 grid md:grid-cols-2 gap-5">
+          <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-mono tracking-widest uppercase text-ink-900/50">способ 1 · классика</span>
+            </div>
+            <h3 class="text-xl font-semibold text-ink-950">Ramp test</h3>
+            <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+              Короткий жёсткий протокол: 6-минутные ступени, пульс/мощность растёт до
+              <b class="text-ink-950">отказа</b>. По последним 20 минутам — определяется LTHR (беговой)
+              или FTP (велосипедный). Точно, но тяжело — делается раз в <b>6-8 недель</b>.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">gold standard</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">раз в квартал</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-rose-50 text-rose-700">надо убиться</span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink-900/5 text-xs font-mono text-ink-900/50">
+              MCP: <code class="text-accent-700">create_ramp_test_tool</code> → агент генерит протокол → пушит в часы
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-accent-400 bg-accent-50/30 p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-mono tracking-widest uppercase text-accent-700">способ 2 · пассивно</span>
+            </div>
+            <h3 class="text-xl font-semibold text-ink-950">DFA-α1 из обычной тренировки</h3>
+            <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+              После каждого длинного кросса 40+ мин в нагруднике — агент выгребает
+              α1-timeseries из FIT-файла и <b class="text-ink-950">вычисляет текущие HRVT1 / HRVT2</b>.
+              Ничего специально делать не надо: живёшь, бегаешь — зоны обновляются сами.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">passive</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">каждую неделю</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">ноль лишних усилий</span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-accent-900/10 text-xs font-mono text-ink-900/50">
+              MCP: <code class="text-accent-700">get_activity_hrv</code> → HRVT1/HRVT2 → <code class="text-accent-700">update_zones</code> → пуш в Intervals.icu
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl bg-emerald-50/50 border border-emerald-200/50 px-5 py-3 text-sm text-emerald-900/80">
+          ⚡ Зоны в твоих часах <b>всегда свежие</b>. Каждая тренировка — под твою <b>сегодняшнюю</b> форму, а не «форму трёхмесячной давности».
+        </div>
+
+        <!-- PROGRESS block -->
+        <div class="mt-20 pt-10 border-t border-ink-900/10">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-xs font-mono tracking-widest text-violet-600 uppercase">прогресс</span>
+            <span class="eyebrow text-violet-600">Как увидеть, что ты <b class="text-ink-950">реально</b> прогрессируешь</span>
+          </div>
+          <h3 class="text-2xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
+            Настоящий прогресс — это когда
+            <b class="text-ink-950">тот же пульс</b>, но
+            <span class="bg-gradient-to-r from-violet-600 to-accent-600 text-transparent bg-clip-text">быстрее</span>.
+          </h3>
+          <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            Скорость ± — капризная метрика: зависит от ветра, рельефа, усталости, настроения.
+            А вот <b class="text-ink-950">efficiency = скорость / пульс</b> — честная. Если она растёт,
+            значит сердце за удар прокачивает больше кислорода. Аэробная база толстеет.
+            Это и есть адаптация — фундамент, без которого на 70.3 далеко не уедешь.
+          </p>
+
+          <p class="mt-4 text-base text-ink-900/60 max-w-3xl leading-relaxed">
+            И тут важная штука: у меня в агенте уже <b class="text-ink-950">больше 3 лет</b> тренировок.
+            Каждая пробежка, каждый HR-сэмпл — в базе. Это значит, агент сравнивает меня не с «прошлым месяцем»,
+            а с собой <b>на старте, полтора года назад, год назад, три месяца назад</b>. Тренд виден на настоящем горизонте.
+          </p>
+
+          <!-- before/after activity cards -->
+          <div class="mt-10 grid md:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-mono tracking-widest uppercase text-ink-900/50">когда только начинал</div>
+                <div class="text-[11px] font-mono text-ink-900/40">сен 2022 · 3.5 года назад</div>
+              </div>
+              <div class="mt-3 text-base font-semibold text-ink-950">Long run · 12 км</div>
+              <div class="mt-5 grid grid-cols-3 gap-3">
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink-900/40">HR avg</div>
+                  <div class="text-2xl font-semibold text-ink-950 mt-1">145</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink-900/40">Pace</div>
+                  <div class="text-2xl font-semibold text-ink-950 mt-1">5:45</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink-900/40">EF</div>
+                  <div class="text-2xl font-semibold text-ink-900/50 mt-1">1.35</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border-2 border-violet-400 bg-gradient-to-br from-violet-50 to-white p-6">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-mono tracking-widest uppercase text-violet-700">сегодня</div>
+                <div class="text-[11px] font-mono text-violet-700/60">17 апр 2026</div>
+              </div>
+              <div class="mt-3 text-base font-semibold text-ink-950">Long run · 12 км</div>
+              <div class="mt-5 grid grid-cols-3 gap-3">
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink-900/40">HR avg</div>
+                  <div class="text-2xl font-semibold text-ink-950 mt-1">145</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink-900/40">Pace</div>
+                  <div class="text-2xl font-semibold text-violet-700 mt-1">4:55</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink-900/40">EF</div>
+                  <div class="text-2xl font-semibold text-violet-700 mt-1">1.59 <span class="text-xs">↑18%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-8 text-base text-ink-900/65 max-w-3xl leading-relaxed">
+            Пульс — тот же. Темп — <b class="text-ink-950">на 50 секунд быстрее</b> на километр. Efficiency +18% за три с половиной года.
+            Вот это и есть прогресс — а не «я пробежал 5 км за 22 минуты, потому что выспался и надел новые кроссовки».
+          </p>
+
+          <div class="mt-6 rounded-xl bg-ink-950/[0.03] border border-ink-900/5 px-5 py-4 font-mono text-xs text-ink-900/70 leading-relaxed">
+            <span class="text-accent-600">MCP:</span>
+            <code class="text-accent-700">get_efficiency_trend(sport='run', days=1200)</code>
+            — агент строит EF-тренд на всю историю (3+ года) и сам подмечает:
+            «скорость стоит в моменте, но EF растёт — база крепнет, это <b class="text-ink-900">хороший</b> застой».
+          </div>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Из HRV-порогов делаются зоны. Это пять-семь коридоров интенсивности — от восстановительной трусцы до VO2max. Каждая зона делает со сном своё.»</p>
+              <p>«Главная проблема зон в том, что они устаревают. У тебя сдвинулся LTHR на 5 ударов — и то, что было "лёгкой двойкой", стало "тяжёлой тройкой". Ты вроде бегаешь по плану, а организм получает не ту нагрузку.»</p>
+              <p>«Поэтому зоны надо держать живыми. Классика — ramp-test раз в два месяца. Но это тяжело, и люди забивают. Я к стандартному добавил второй путь: из каждого длинного прогона в нагруднике агент выковыривает α1-пороги и молча обновляет зоны в Intervals.icu. Живёшь, бегаешь — зоны свежие.»</p>
+              <p>«Теперь про прогресс. Все смотрят на время 5-ки или на пейс. Но это врёт: ты мог выспаться, мог быть попутный ветер. Честная метрика — EF, efficiency. Это скорость делить на пульс. Если на одном и том же пульсе ты бежишь быстрее — сердце прокачивает больше крови. Это физиологическая адаптация, фундамент выносливости.»</p>
+              <p>«Тут пример из моей истории. У меня в агенте больше 3 лет данных. Три с половиной года назад, когда начинал, HR 145 был 5:45 на км. Сегодня HR 145 — 4:55. Пульс тот же. Темп на 50 секунд быстрее. EF выросла на 18%. Это прогресс, которого в моменте ты не видишь, а на длинной дистанции — железный.»</p>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А ramp-test точнее, чем DFA-α1?</p>
+              <span class="a">Да, в единичной точке. Но ramp-test раз в два месяца + устаревание = минус. DFA-α1 менее точен, но обновляется еженедельно и в сумме даёт более свежую картинку. В идеале — оба.</span>
+              <p class="q">Q: Почему EF, а не просто пейс?</p>
+              <span class="a">Пейс зависит от внешних условий. EF нормализован на пульс — это физиологический сигнал. Рост EF = рост капилляризации, ударного объёма, митохондриальной плотности. Это <b>нельзя симулировать</b> настроением.</span>
+              <p class="q">Q: На вело тоже работает?</p>
+              <span class="a">Да, там ещё чище — power/HR вместо speed/HR. В коде это <code>get_efficiency_trend(sport='bike')</code>, отдельно считает Pa:Hr decoupling — уход мощности от пульса во второй половине тренировки.</span>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 05 CTL/ATL -->
+    <section id="s05" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">05</span>
+          <span class="eyebrow">Fitness − Fatigue = Form</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Как стать сильнее к нужной дате:
+          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">ramp + taper</span>.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Тело тренируется на суперкомпенсации: ты нагружаешь → отдыхаешь → становишься сильнее.
+          Модель Banister этому даёт форму: <b>форма = фитнес − усталость</b>.
+          Задача тренировочного цикла — <b class="text-ink-950">накопить фитнес без того, чтобы усталость перевесила</b>.
+        </p>
+        <div class="mt-10 max-w-4xl">
+          <svg viewBox="0 0 700 260" class="w-full">
+            <defs>
+              <linearGradient id="ctlgrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- axes (заканчиваются на гонке — график пустой после неё) -->
+            <line x1="40" y1="220" x2="620" y2="220" stroke="rgba(10,14,26,0.15)" stroke-width="1"/>
+            <line x1="40" y1="20" x2="40" y2="220" stroke="rgba(10,14,26,0.15)" stroke-width="1"/>
+            <!-- CTL (фитнес, 42д): плавный монотонный рост через базу → билд, пик ~1 неделя в тейпере, небольшое снижение в день гонки -->
+            <path d="M40,205 C130,200 230,185 330,155 C430,120 510,78 570,58 C595,58 610,60 620,62 L620,220 L40,220 Z" fill="url(#ctlgrad)"/>
+            <path d="M40,205 C130,200 230,185 330,155 C430,120 510,78 570,58 C595,58 610,60 620,62" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+            <!-- taper band: последние 2 недели до гонки -->
+            <rect x="560" y="20" width="60" height="200" fill="rgba(255,140,59,0.12)"/>
+            <line x1="560" y1="20" x2="560" y2="220" stroke="rgba(255,140,59,0.55)" stroke-width="1" stroke-dasharray="2,3"/>
+            <!-- ATL (усталость, 7д): зубчатая кривая с микроциклами 3-нагрузка-1-восстановление. Пики стоят выше CTL, троуги идут на/у CTL (ATL >= CTL через весь билд, по физиологии 7д vs 42д). Растущая амплитуда через базу → билд → пик ATL ~3 недели до гонки, затем спад в тейпере с пересечением ниже CTL в день гонки (положительный TSB = peak form). -->
+            <polyline points="40,200 70,188 95,200 125,178 155,192 185,163 215,180 245,135 275,165 310,110 345,138 380,75 415,108 450,48 485,80 515,60 545,62 575,65 600,68 620,72" fill="none" stroke="#ff8c3b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- пик ATL маркер -->
+            <circle cx="450" cy="48" r="4" fill="#ff8c3b"/>
+            <text x="458" y="42" font-family="JetBrains Mono" font-size="10" fill="#d84c00" font-weight="700">пик ATL</text>
+            <!-- TSB > 0 аннотация: ATL ниже CTL в тейпере = положительный Training Stress Balance -->
+            <text x="575" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#15803d" font-weight="700">TSB &gt; 0</text>
+            <text x="575" y="101" text-anchor="middle" font-family="Inter" font-size="10" fill="rgba(10,14,26,0.55)">свежий, готов</text>
+            <!-- race marker на правом краю (график заканчивается здесь) -->
+            <line x1="620" y1="30" x2="620" y2="220" stroke="rgba(34,197,94,0.55)" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <circle cx="620" cy="62" r="7" fill="#16a34a"/>
+            <text x="608" y="55" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#15803d" font-weight="700">ГОНКА</text>
+            <text x="608" y="69" text-anchor="end" font-family="Inter" font-size="11" fill="rgba(10,14,26,0.6)">пик формы</text>
+            <!-- taper bracket -->
+            <path d="M562,205 L562,211 M562,208 L618,208 M618,205 L618,211" stroke="#d84c00" stroke-width="1.5" fill="none"/>
+            <text x="590" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#d84c00" font-weight="700">тейпер · 2н</text>
+            <!-- legend -->
+            <circle cx="50" cy="30" r="5" fill="#8b5cf6"/>
+            <text x="62" y="34" font-family="Inter" font-size="12" fill="rgba(10,14,26,0.75)">CTL (фитнес, 42 дня)</text>
+            <circle cx="240" cy="30" r="5" fill="#ff8c3b"/>
+            <text x="252" y="34" font-family="Inter" font-size="12" fill="rgba(10,14,26,0.75)">ATL (усталость, 7 дней)</text>
+            <!-- x-axis labels (график заканчивается на гонке) -->
+            <text x="40" y="240" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">t-90</text>
+            <text x="320" y="240" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">t-45</text>
+            <text x="620" y="240" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">гонка</text>
+          </svg>
+        </div>
+        <p class="mt-10 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Это та же история, что и с релизом продукта. Нельзя релизить в понедельник,
+          если всю ночь фиксил баги. Нельзя бежать гонку, если вчера убил ноги на тренировке.
+          Taper — это недели разгрузки перед стартом. <b class="text-ink-950">Агент следит за этой кривой автоматически</b>
+          и говорит тебе: «ты накопил фитнес, пора отдыхать — гонка через 14 дней».
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Фитнес растёт медленно, усталость быстро. Форма = фитнес минус усталость. Задача — привести форму в плюс к дате гонки.»</p>
+              <p>«Это математика, она работает 40 лет. Banister 1975. Но никто из нас её не смотрит, потому что лень считать. Агент считает за тебя.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 06 SMART TRAINING -->
+    <section id="s06" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">06</span>
+          <span class="eyebrow">Разум vs привычка</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Тренироваться с умом —
+          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">это принимать решения</span>.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Каждое утро триатлет отвечает себе на один вопрос: <b>что я делаю сегодня?</b>
+          Плохой ответ — «план говорит бег». Хороший ответ — «на плане бег, но HRV упал,
+          я не спал, вчера было жёстко → сегодня Z1 30 минут вместо интервалов».
+        </p>
+        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Этот хороший ответ требует: посмотреть 5 метрик, прикинуть 3 варианта, выбрать.
+          Каждое утро. До работы. В 6:30. <b>Нет.</b> Никто это делать не будет.
+          А AI — будет.
+        </p>
+        <div class="mt-12 grid md:grid-cols-2 gap-6">
+          <div class="compare-col before">
+            <div class="lbl">Без агента</div>
+            <ul class="list-none p-0 m-0">
+              <li>План сказал — бегу.</li>
+              <li>Я устал? Ну, надо терпеть.</li>
+              <li>Если плохо — остановлюсь по дороге.</li>
+              <li>Результат не растёт, не понимаю почему.</li>
+              <li>Планку продавливаю часами, а не умом.</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <div class="lbl">С агентом</div>
+            <ul class="list-none p-0 m-0">
+              <li>Агент видит: HRV −18%, сон 5ч.</li>
+              <li>Предлагает: заменить интервалы на Z1.</li>
+              <li>Объясняет: «через 10 дней гонка, лучше свежим».</li>
+              <li>Я соглашаюсь — или спорю, и он объясняет.</li>
+              <li>Каждая тренировка — <b>осознанная</b>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Ключевое слово — РЕШЕНИЕ. Каждая тренировка — это маленький выбор. AI не отнимает у тебя выбор. Он даёт тебе контекст, чтобы выбор был осознанным.»</p>
+              <p>«И он не заменяет тренера. Он ДОБАВЛЯЕТ ежедневный слой контекста, которого раньше просто физически не существовало.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 07 BEFORE/AFTER -->
+    <section id="s07" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">07</span>
+          <span class="eyebrow">Мой агент · что я сделал</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Каждое утро — одно сообщение в Telegram.
+          <b class="text-ink-950">На человеческом языке.</b>
+        </h2>
+        <div class="mt-12 grid md:grid-cols-2 gap-10 items-start">
+          <div>
+            <div class="phone mx-auto md:mx-0">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="gif-placeholder">
+                  <div class="play-dot"></div>
+                  <div>GIF: утренний отчёт<br/>в Telegram-боте</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; opacity:0.5;">→ pitch/assets/morning.gif</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow mb-3">Что внутри отчёта</div>
+            <ul class="space-y-3 text-ink-900/80 leading-relaxed">
+              <li><b class="text-ink-950">Рекавери-скор</b> (0-100) — собранная оценка готовности.</li>
+              <li><b class="text-ink-950">HRV и RHR</b> — что с нервной системой и пульсом.</li>
+              <li><b class="text-ink-950">Сон</b> — сколько фактически, фазы.</li>
+              <li><b class="text-ink-950">План на сегодня</b> — и <b>одобрение или коррекция</b>.</li>
+              <li><b class="text-ink-950">Почему</b> — на 2-3 предложения, простым языком.</li>
+            </ul>
+            <p class="mt-8 text-ink-900/70 leading-relaxed">
+              Это не «dashboard с метриками». Это <b>письмо от тренера</b>,
+              который у тебя в кармане. Можно спросить уточняющее в чате — ответит.
+              Можно не согласиться — объяснит свои аргументы.
+            </p>
+          </div>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="do">
+            <summary>🎬 Действие</summary>
+            <div class="hint-body">Показать GIF, сказать «вот буквально то что я получаю каждое утро в 6:30, до кофе».</div>
+          </details>
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Вот буквально то, что я получаю каждое утро. Я открываю телегу, читаю 30 секунд, понимаю что со мной происходит, и иду принимать душ. Никаких дашбордов, никаких Garmin Connect.»</p>
+              <p>«Ключевое — это НЕ табличка с метриками. Это СЛОВА. На русском. "Вчера было жёстко, сегодня лучше Z1". Всё.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 08 AUTONOMOUS AGENT -->
+    <section id="s08" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">08</span>
+          <span class="eyebrow">Главная идея · агент сам решает, что взять</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Claude —
+          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">не ответчик на вопросы</span>.
+          Он <b class="text-ink-950">исследователь</b>.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Я спрашиваю бота в чате: «как я сегодня?». Дальше происходит вот что:
+        </p>
+        <div class="mt-12 space-y-4 max-w-4xl">
+          <div class="arch-node">
+            <span class="tag">Шаг 1 · Claude думает</span>
+            «Радик спросил про состояние. Чтобы ответить, мне нужны HRV, сон, вчерашняя тренировка,
+            recovery score, план на сегодня. У меня есть тулы — возьму их».
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-node">
+            <span class="tag">Шаг 2 · вызывает тулы параллельно</span>
+            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_hrv_analysis</code> +
+            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_recovery</code> +
+            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_garmin_sleep</code> +
+            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_training_load</code> +
+            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_scheduled_workouts</code>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-node">
+            <span class="tag">Шаг 3 · смотрит на результат, решает: достаточно?</span>
+            «HRV упал на 18%, сон 5ч, план на сегодня — интервалы. Данных хватает.
+            Могу не делать лишние запросы».
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-node">
+            <span class="tag">Шаг 4 · отвечает по-человечески</span>
+            «Ты не выспался, HRV просел. Интервалы сегодня сломают тебя впустую.
+            Предлагаю Z1 30 мин или отдых. Решай ты».
+          </div>
+        </div>
+        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Я не пишу «возьми из базы HRV и сон». Я пишу <b>«как я?»</b>. Агент сам решает,
+          куда ходить, сколько брать и <b>когда данных достаточно</b>. Это и есть agentic AI —
+          не чат-бот, а ассистент, который <b class="text-ink-950">умеет исследовать</b>.
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Это и есть главный wow для меня. Я не программирую "если HRV ниже X — скажи Y". Я даю Claude набор инструментов — и он сам строит логику.»</p>
+              <p>«Это принципиальное отличие от обычного чат-бота. Обычный отвечает по тренировочным данным, которые ты ему в промпт запихал. Этот — ИДЁТ И ДОСТАЁТ сам, именно то, что ему нужно для твоего конкретного вопроса.»</p>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А сколько тулов Claude зовёт за один вопрос?</p>
+              <span class="a">От 1 до 10. Зависит от вопроса. «Как я?» = 4-5. «Расскажи про прогресс за 3 месяца» = 7-8. «Покажи последнюю тренировку» = 1-2.</span>
+              <p class="q">Q: А если Claude галлюцинирует и зовёт ерунду?</p>
+              <span class="a">Тулы возвращают typed DTO из реальной базы. Claude не может «придумать» HRV — он его ЧИТАЕТ. Галлюцинация возможна только в интерпретации, и промпт явно просит не выдумывать.</span>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 09 LIVE CHAT -->
+    <section id="s09" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">09</span>
+          <span class="eyebrow">Живой чат · спрашиваю, он отвечает</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Всегда можно <b class="text-ink-950">задать уточняющий</b>.
+          И <b class="text-ink-950">не согласиться</b>.
+        </h2>
+        <div class="mt-12 grid md:grid-cols-2 gap-10 items-start">
+          <div>
+            <div class="phone mx-auto md:mx-0">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="gif-placeholder">
+                  <div class="play-dot"></div>
+                  <div>GIF: живой чат<br/>вопрос → tool_use → ответ</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; opacity:0.5;">→ pitch/assets/chat.gif</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow mb-3">Что я у него спрашиваю каждый день</div>
+            <ul class="space-y-3 text-ink-900/80 leading-relaxed">
+              <li>«Как я? Можно сегодня длинную?»</li>
+              <li>«Что с моим decoupling, растёт эффективность?»</li>
+              <li>«Поменяй план: сегодня вместо бега — вело».</li>
+              <li>«Сгенерируй мне тренировку на 40 минут в Z2».</li>
+              <li>«Когда мне лучше ставить гонку, есть 8 недель».</li>
+              <li>«Почему ты вчера сказал отдыхать?»</li>
+            </ul>
+            <p class="mt-8 text-ink-900/70 leading-relaxed">
+              Он отвечает в чате, создаёт тренировку в Intervals.icu одним нажатием,
+              объясняет решение. Если я не согласен — возражаю словами, он аргументирует.
+              <b class="text-ink-950">Это диалог, а не команды.</b>
+            </p>
+          </div>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="do">
+            <summary>🎬 Действие</summary>
+            <div class="hint-body">Если хочешь — здесь live demo с телефоном. Но GIF-а достаточно.</div>
+          </details>
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Это не командная строка. Это диалог. Я могу спорить, уточнять, менять решение. И главное — я ВСЕГДА контролирую. Тренировка не создаётся, пока я не нажму кнопку "отправить".»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 10 WHAT IS MCP -->
+    <section id="s10" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">10</span>
+          <span class="eyebrow">MCP · Model Context Protocol · 3 минуты</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          MCP —
+          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">это REST для AI-агентов</span>.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Anthropic в конце 2024 опубликовал открытый протокол: как AI-модели «говорят» с инструментами.
+          Сервер объявляет тулы (JSON schema), клиент их зовёт через HTTP. Это как REST,
+          только для AI. И это меняет правила игры.
+        </p>
+        <div class="mt-12 grid md:grid-cols-3 gap-5">
+          <div class="glossary-card">
+            <div class="abbr">Tool</div>
+            <div class="full">Функция с JSON-схемой</div>
+            <div class="expl">Сервер говорит: «у меня есть <code>get_hrv_analysis(days)</code>». AI понимает, когда и как её звать.</div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Server</div>
+            <div class="full">Твой код, который знает предметку</div>
+            <div class="expl">Python/TS/что угодно. Поднимаешь HTTP-endpoint, отдаёшь список тулов, обрабатываешь вызовы.</div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Client</div>
+            <div class="full">AI + runtime</div>
+            <div class="expl">Claude Desktop, Cursor, ChatGPT, мой Telegram-бот — любой, кто умеет MCP. Модель получает тулы в каждом запросе.</div>
+          </div>
+        </div>
+        <div class="mt-12 invite-card">
+          <div class="eyebrow mb-2">💡 Почему это важно</div>
+          <p class="text-lg text-ink-900/85 leading-relaxed">
+            Мой MCP-сервер работает с <b>моим Telegram-ботом</b>. Но с ним же может говорить
+            <b>Claude Desktop</b>. И <b>Cursor</b>. И любой будущий AI-клиент. Я написал данные ОДИН раз —
+            пользуются ВСЕ. Это стандарт, который развяжет AI-экосистему как REST развязал web.
+          </p>
+        </div>
+
+        <div class="mt-6 invite-card">
+          <div class="eyebrow mb-2">🧠 + Skill · чтобы агент знал, кто я</div>
+          <p class="text-lg text-ink-900/85 leading-relaxed">
+            MCP — это <i>что агент умеет</i>. <b>Skill</b> — это <i>кто атлет</i>.
+            Небольшой markdown-файл <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">triathlon-coach/SKILL.md</code>
+            — мой возраст, артрит, триггеры, цели на сезон, правила «не вари меня». Агент подгружает
+            его в контекст и говорит со мной <b>как со мной</b>, а не с безликим юзером.
+            Jey про это рассказывал — это тот же механизм.
+          </p>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Аналогия: в 2000 году у каждого был свой кривой SOAP-endpoint, и интегрироваться с кем-то было боль. Потом пришёл REST, и всё щёлкнуло. Вот MCP — это REST момент для AI-тулинга.»</p>
+              <p>«Я пишу один MCP-сервер. Его может звать Claude в моём боте. Его может звать Cursor у меня в IDE. Его может звать твой будущий агент. Один API — все клиенты.»</p>
+              <p>«Коротко про Skills — Jey уже рассказывал, не буду повторять. У меня это SKILL.md на 200 строк: возраст, артрит, что делать если HRV красный, как говорить, какие гонки впереди. Без этого агент был бы просто чат-ботом с тулами. С этим — он понимает, что у меня артрит и перегруз = рецидив.»</p>
+            </div>
+          </details>
+          <details class="sources">
+            <summary>🔗 Источники</summary>
+            <div class="hint-body">
+              <p><a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> — спека</p>
+              <p><a href="https://github.com/modelcontextprotocol">github.com/modelcontextprotocol</a> — SDK Python, TS, Java</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 11 ARCHITECTURE -->
+    <section id="s11" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">11</span>
+          <span class="eyebrow">Архитектура · как это собрано</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Ничего экзотического. <b class="text-ink-950">Python, Postgres, HTTP.</b>
+        </h2>
+        <div class="mt-12 bg-white shadow-sm rounded-2xl p-8 border border-ink-900/10">
+          <div class="grid md:grid-cols-5 gap-3 items-center">
+            <div class="arch-node"><span class="tag">User</span>Telegram / Mini App</div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node"><span class="tag">Bot + Agent</span>Python · Claude Sonnet 4.6</div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node"><span class="tag">MCP server</span>49 тулов · Bearer-auth</div>
+          </div>
+          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
+            <div></div>
+            <div></div>
+            <div class="arch-arrow">↑</div>
+            <div></div>
+            <div class="arch-arrow">↓</div>
+          </div>
+          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
+            <div class="arch-node"><span class="tag">Devices</span>Garmin → Intervals.icu</div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node"><span class="tag">Skill · SKILL.md</span>Возраст · артрит · цели · правила</div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node"><span class="tag">DB</span>Postgres · 29 таблиц</div>
+          </div>
+          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div class="arch-arrow">↑</div>
+          </div>
+          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div class="arch-node"><span class="tag">Sync workers</span>Dramatiq · Redis</div>
+          </div>
+        </div>
+        <div class="mt-12 grid md:grid-cols-2 gap-8 max-w-5xl">
+          <div>
+            <div class="eyebrow mb-3">Что унесёт технарь</div>
+            <ul class="space-y-3 text-ink-900/80 leading-relaxed list-disc list-inside">
+              <li><b>Multi-tenant по-честному:</b> per-user MCP-token, context-vars для изоляции.</li>
+              <li><b>Privacy by design:</b> health-данные остаются в моём Postgres. Claude видит только нужные метрики через MCP-tools — никогда сырые записи.</li>
+              <li><b>Streamable HTTP + SSE:</b> стрим tool_use событий в реальном времени.</li>
+              <li><b>Dual sync/async ORM:</b> один метод работает и в воркере, и в FastAPI.</li>
+              <li><b>Prompt caching + tool-filtering:</b> −75% токенов на простых вопросах.</li>
+              <li><b>Dry-run на опасных тулах:</b> preview в чате, submit по кнопке.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="eyebrow mb-3">Что получает пользователь</div>
+            <ul class="space-y-3 text-ink-900/80 leading-relaxed list-disc list-inside">
+              <li>Telegram-бот: /morning, /workout, свободный чат.</li>
+              <li>Web-app (Mini App): сегодня / план / активности / дашборд.</li>
+              <li>Один AI на всех — Claude Sonnet 4.6 без локальных моделей.</li>
+              <li>OAuth-коннект к Intervals.icu в пару кликов.</li>
+              <li>Multi-language: русский / английский.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Ничего нового. Python, FastAPI, Postgres, Redis, Dramatiq. Доски для каждого. Единственная "магия" — MCP-слой между ботом и данными, и per-user изоляция через context-vars.»</p>
+              <p>«Это важно, потому что показывает: чтобы сделать собственного AI-агента, не нужно быть ML-инженером. Нужно знать HTTP, базу и немного промпт-инжиниринг.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 12 STACK + CODE -->
+    <section id="s12" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">12</span>
+          <span class="eyebrow">Стек · что под капотом</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Boring stack. <b class="text-ink-950">Всё open source.</b>
+        </h2>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <span class="stack-chip">🐍 Python 3.12</span>
+          <span class="stack-chip">⚡ FastAPI</span>
+          <span class="stack-chip">🤖 Claude Sonnet 4.6</span>
+          <span class="stack-chip">🔌 MCP SDK</span>
+          <span class="stack-chip">🧠 Claude Skills</span>
+          <span class="stack-chip">🐘 PostgreSQL 16</span>
+          <span class="stack-chip">📦 SQLAlchemy + Alembic</span>
+          <span class="stack-chip">🧰 Dramatiq + Redis</span>
+          <span class="stack-chip">📱 python-telegram-bot</span>
+          <span class="stack-chip">⚛️ React 18 + Vite</span>
+          <span class="stack-chip">🎨 Tailwind CSS</span>
+          <span class="stack-chip">🐳 Docker Compose</span>
+          <span class="stack-chip">👁 Sentry</span>
+        </div>
+        <h3 class="mt-16 text-xl font-semibold tracking-tight">Как выглядит MCP-тул на Python</h3>
+        <p class="mt-3 text-ink-900/60 max-w-3xl">Декоратор — и всё. Агент сам поймёт, когда его звать.</p>
+        <div class="mt-6 code-block max-w-3xl"><span class="cm"># mcp_server/tools/wellness.py</span>
+<span class="kw">@mcp</span>.tool()
+<span class="kw">@sentry_tool</span>  <span class="cm"># auto span + error capture</span>
+<span class="kw">async def</span> <span class="fn">get_hrv_analysis</span>(days: <span class="kw">int</span> = <span class="str">14</span>) -&gt; HrvAnalysisDTO:
+    <span class="str">"""HRV baseline + today's reading + status (green/yellow/red)."""</span>
+    user_id = get_current_user_id()  <span class="cm"># from MCP auth context</span>
+    <span class="kw">return await</span> HrvAnalysis.for_user(user_id, days=days)</div>
+        <p class="mt-6 text-ink-900/70 leading-relaxed max-w-3xl">
+          Docstring становится description для AI. Type hints → JSON schema.
+          Аутентификация по Bearer-токену, <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">user_id</code>
+          берётся из context-vars — клиент его не подменит. Безопасно и прозрачно.
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Вот весь тул. Три строки кода. Docstring → описание для AI. Type hints → схема. Декоратор — авторизация и мониторинг.»</p>
+              <p>«Именно поэтому MCP такой кайфовый — писать новый инструмент для агента занимает минуты, а не дни.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM intermission -->
+    <section id="s-ecosystem" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-gradient-to-br from-white via-white to-ink-900/[0.02]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono tracking-widest text-accent-600 uppercase">экосистема</span>
+          <span class="eyebrow">Работает с тем устройством, которое у тебя уже есть</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Агенту <span class="text-ink-900/60">всё равно,</span>
+          на чём ты тренируешься.
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Данные он берёт из <b class="text-ink-950">Intervals.icu</b> — универсального хаба,
+          к которому подключаются часы, кольца, велостанки и приложения. Подключил один раз —
+          и всё, что ты носишь или на чём катаешь, <b class="text-ink-950">уже кормит агента</b>.
+        </p>
+
+        <!-- BRAND GRID -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+
+          <!-- Garmin (real SVG) -->
+          <div class="brand-card group" style="--brand:#007CC3">
+            <div class="brand-logo">
+              <svg viewBox="0 0 800 215" preserveAspectRatio="xMidYMid meet" class="w-28 h-10" style="fill:var(--brand)" aria-label="Garmin">
+                <path d="M208.076 108.935c-1.325-2.667-4.853-4.845-7.84-4.845h-6.066c-2.98 0-6.467 2.203-7.756 4.89l-48.106 100.502c-1.337 2.658.116 4.562 3.102 4.562h11.117c4.389 0 6.4-1.996 7.588-4.441 1.191-2.445 3.842-7.762 4.35-8.846.685-1.467 2.8-2.366 5.78-2.363l51.76.027c2.983.006 4.9.573 5.783 2.336.576 1.148 3.221 5.93 4.521 8.539 1.312 2.609 3.514 4.748 7.79 4.748h16.13c2.983 0 4.29-2.264 3.216-4.367-1.08-2.107-51.37-100.742-51.37-100.742zm-30.392 73.937c-2.98 0-4.384-2.22-3.13-4.917l18.956-40.611c1.262-2.705 3.302-2.686 4.532.018l18.456 40.61c1.23 2.709-.2 4.928-3.177 4.928l-35.637-.028zm402.114-73.16v99.705c0 2.745 2.438 4.627 5.424 4.627h13.146c2.98 0 5.42-1.904 5.42-4.887v-99.646c0-2.986-1.926-5.418-4.906-5.418h-13.66c-2.986-.003-5.424 1.832-5.424 5.619zm-220.294 62.452c-1.713-2.441-.772-5.136 2.08-5.988 0 0 11.359-3.4 16.796-8.275 5.44-4.89 8.174-11.948 8.174-21.148 0-6.016-1.052-11.073-3.146-15.188-2.094-4.104-5.097-7.463-9.003-10.033-3.907-2.584-8.583-4.48-14.03-5.667-5.452-1.182-12.81-1.527-12.81-1.527a288.075 288.075 0 0 0-10.833-.247H282.14c-2.978 0-5.418 2.432-5.418 5.418v99.649c0 2.985 2.438 4.887 5.418 4.887h12.919c2.982 0 5.42-1.904 5.42-4.887 0 0 .009-39.635.033-39.635.022 0 .036-.021.036-.049 0-.033 24.49-.061 24.49-.061 2.978 0 6.824 1.992 8.548 4.432l25.423 35.797c2.362 3.17 4.609 4.402 7.59 4.402h16.887c2.982 0 3.45-2.812 2.418-4.272-1.022-1.452-26.4-37.608-26.4-37.608zm-10.28-20.239c-3.346.77-7.111.924-7.111.924a298.6 298.6 0 0 1-10.833.236h-25.306c-2.983 0-5.421-2.441-5.421-5.421v-20.19c0-2.982 2.438-5.42 5.42-5.42h25.306c2.983 0 7.855.107 10.833.232 0 0 3.766.148 7.111.921 3.345.772 6 1.849 7.941 3.239 1.95 1.4 3.342 3.041 4.184 4.929.83 1.888 1.253 3.942 1.253 6.187 0 2.233-.423 4.301-1.253 6.185-.842 1.888-2.233 3.528-4.184 4.928-1.941 1.4-4.595 2.491-7.94 3.25zM741.2 104.09c-2.98 0-5.391 1.964-5.391 4.837l.033 63.74c0 2.988-1.688 3.666-3.757 1.519l-63.823-66.2c-2.072-2.147-5.104-3.896-9.19-3.896h-12.002c-3.773 0-5.426 2.014-5.426 4.054v101.927c0 2.034 1.937 3.974 4.923 3.974h12.022c2.974 0 5.06-1.621 5.06-4.367 0-1.377.062-67.148.062-67.148 0-2.98 1.686-3.66 3.749-1.508l66.549 69.183c2.114 2.116 4.682 3.841 9.25 3.841h9.03c2.986 0 5.424-2.438 5.424-5.421v-99.112c0-2.986-2.438-5.418-5.423-5.418H741.2v-.005zm-260.214 62.152c-1.447 2.604-3.83 2.596-5.257-.014l-31.198-57.293c-1.325-2.659-4.045-4.845-7.836-4.845h-16.92c-2.982 0-5.426 2.432-5.426 5.418v99.522c0 2.977 1.959 5.014 5.426 5.014h10.518c2.985 0 5.136-1.882 5.136-4.757 0-1.378.044-72.384.157-72.384.116 0 38.939 72.364 38.939 72.364 1.406 2.626 4.856 2.638 6.289.022 0 0 39.142-72.18 39.258-72.18.122 0 .078 70.104.078 72.177 0 2.878 2.299 4.757 5.284 4.757h12.114c2.985 0 5.418-1.486 5.418-5.421V109.51a5.427 5.427 0 0 0-5.418-5.418h-16.22c-4.14 0-6.63 2.111-8.11 4.703l-32.233 57.447zM0 158.97c0 53.693 54.92 56.416 65.931 56.416 36.445 0 51.846-9.848 52.485-10.273 2.279-1.29 5.055-3.891 5.055-8.764v-37.061a6.204 6.204 0 0 0-6.197-6.195H71.488c-3.423 0-5.67 2.781-5.67 6.195v3.838c0 3.42 2.247 6.209 5.67 6.209H97.97a4.636 4.636 0 0 1 4.635 4.632s-.025 16.245-.025 17.274c-5.232 2.136-29.062 9.098-48.208 4.532-27.775-6.644-29.94-29.558-29.94-36.422 0-5.761 1.728-34.62 35.839-37.539 27.61-2.363 45.794 8.784 45.974 8.894 3.245 1.682 6.604.483 8.414-2.953.008-.027 3.445-6.98 3.445-6.98 1.43-2.861.948-5.828-2.543-8.196-.233-.133-19.589-10.628-49.623-10.628C1.847 101.952 0 153.134 0 158.97z"/>
+                <path d="M735.133 76.612l-71.92-.003c-2.636 0-4.9-1.312-6.216-3.594-1.317-2.283-1.317-4.895.002-7.178l35.963-62.251C694.278 1.306 696.538 0 699.177 0c2.634 0 4.897 1.306 6.214 3.586l35.957 62.254c1.322 2.283 1.322 4.897.003 7.18-1.318 2.28-3.582 3.592-6.218 3.592z"/>
+              </svg>
+            </div>
+            <div class="brand-name">Garmin</div>
+            <div class="brand-type">часы</div>
+          </div>
+
+          <!-- Polar (wordmark with accent) -->
+          <div class="brand-card" style="--brand:#F6192A">
+            <div class="brand-logo">
+              <span class="brand-wordmark font-bold tracking-wider" style="color:#0a0a0a">POLAR<span style="color:var(--brand)">.</span></span>
+            </div>
+            <div class="brand-name">Polar</div>
+            <div class="brand-type">часы</div>
+          </div>
+
+          <!-- Suunto -->
+          <div class="brand-card" style="--brand:#0B0B0B">
+            <div class="brand-logo"><span class="brand-wordmark font-bold tracking-widest" style="color:var(--brand)">SUUNTO</span></div>
+            <div class="brand-name">Suunto</div>
+            <div class="brand-type">часы</div>
+          </div>
+
+          <!-- Coros -->
+          <div class="brand-card" style="--brand:#000000">
+            <div class="brand-logo">
+              <span class="brand-wordmark font-semibold" style="color:var(--brand); letter-spacing: 0.15em">C<span style="color:#ff4b1f">◆</span>ROS</span>
+            </div>
+            <div class="brand-name">Coros</div>
+            <div class="brand-type">часы</div>
+          </div>
+
+          <!-- Amazfit -->
+          <div class="brand-card" style="--brand:#E04C40">
+            <div class="brand-logo"><span class="brand-wordmark font-bold lowercase" style="color:#0a0a0a">amazfit</span></div>
+            <div class="brand-name">Amazfit</div>
+            <div class="brand-type">часы</div>
+          </div>
+
+          <!-- Huawei (real SVG) -->
+          <div class="brand-card" style="--brand:#C8102E">
+            <div class="brand-logo">
+              <svg viewBox="0 0 24 24" class="w-9 h-9" style="fill:var(--brand)" aria-label="Huawei">
+                <path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.17.56-.26 1.06-.18 1.5v.01c.09.58.36.91.36.91 1.33 1.98 5.9 2.77 6.86 2.92h.01s.03.01.04 0c.05-.01.08-.05.08-.1v-.02l-.01-.03c-.07-.21-.7-1.92-2.84-3.19.07 0 2.36.85 4.98 1.85.04.01.08 0 .11-.03.01-.03.04-.07.02-.12-.03-.07-.83-1.89-4.83-4.42 0 0 3.82 2.1 5.06 2.69.04.02.09.01.11-.02.01-.04.04-.08.02-.13-.02-.07-.44-.96-2.1-2.3zm10.6-11.68S18.48 7.91 18.58 9.78v.35c-.08 1.51-1.22 2.4-1.22 2.4-1.83 1.79-6.26 4.04-7.3 4.55 0 0-.06.03-.1-.01l-.02-.04v-.04c2.84-6.19 6.69-10.85 6.69-10.85zm-5.98 12.46c.02-.08.1-.08.1-.08l7.38.26c-.8 1.43-2.15 2.53-3.56 2.2-.96-.25-3.16-1.78-3.88-2.3-.06-.05-.04-.09-.04-.09zm-.08-.78c3.24-2.19 9.52-5.54 9.52-5.54.17.56.26 1.06.18 1.5v.01c-.09.58-.36.91-.36.91-1.33 1.98-5.9 2.77-6.86 2.92h-.01s-.03.01-.04 0c-.05-.01-.08-.05-.08-.1v-.02l.01-.03c.07-.21.7-1.92 2.84-3.19-.07 0-2.36.85-4.98 1.85-.04.01-.08 0-.11-.03-.01-.03-.04-.07-.02-.12.03-.07.83-1.89 4.83-4.42 0 0-3.82 2.1-5.06 2.69-.04.02-.09.01-.11-.02-.01-.04-.04-.08-.02-.13.02-.07.44-.96 2.1-2.3z"/>
+              </svg>
+            </div>
+            <div class="brand-name">Huawei</div>
+            <div class="brand-type">часы</div>
+          </div>
+
+        </div>
+
+        <p class="mt-10 text-sm text-ink-900/50 text-center max-w-2xl mx-auto">
+          Список и категории — с <a href="https://intervals.icu" class="underline decoration-ink-900/20 hover:decoration-ink-900/60" target="_blank" rel="noopener">intervals.icu</a>. Логотипы принадлежат своим брендам.
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Часто спрашивают: "а это только для Garmin?" Нет. Всё, что подключается к Intervals.icu — работает. Polar, Suunto, Coros, Wahoo, Apple Watch через приложение, кольцо Oura, браслет Whoop, гребной Concept2, Zwift на станке — всё кормит агента.»</p>
+              <p>«Мне не пришлось писать интеграции. Intervals.icu уже большой хаб со своим рынком — я просто читаю их API. Это даёт агенту "бесплатно" десятки источников данных.»</p>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А Apple Watch?</p>
+              <span class="a">Напрямую нет, но через HealthFit / RunGap / SyncMyTracks данные улетают в Strava или сразу в Intervals.icu. Работает.</span>
+              <p class="q">Q: А если у меня нет Intervals.icu?</p>
+              <span class="a">Регистрация бесплатна. 30 дней триал, потом ~$5/мес. Если нужен только агент — регистрации хватит и на базовом тарифе.</span>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 13 ML — NOW AND NEXT -->
+    <section id="s13" class="relative py-24 md:py-28 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">13</span>
+          <span class="eyebrow">ML · что работает сейчас — и куда иду</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Сейчас — <b class="text-ink-950">классика</b> и принятие решений.
+          <span class="block mt-3">Дальше — <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">цифровой двойник</span>.</span>
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Здесь нет LSTM, нет transformer'ов, нет GPU. В продакшене — простые статистические модели
+          и временные ряды 1970-2016 годов. Поверх них — <b>LLM как decision-maker</b>.
+          И именно этой комбинации хватает, чтобы агент каждый день принимал обоснованные решения.
+        </p>
+
+        <h3 class="mt-14 text-xl font-semibold tracking-tight">Что реально крутится в проде</h3>
+        <p class="mt-2 text-ink-900/60 max-w-3xl">Пять слоёв, все в <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">data/metrics.py</code>. Без numpy — почти везде <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">statistics</code> stdlib.</p>
+
+        <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="glossary-card">
+            <div class="abbr">Banister (1975)</div>
+            <div class="full">Impulse-response модель восстановления</div>
+            <div class="expl">
+              <code class="font-mono text-xs">R(t+1) = R(t) + (100−R) · (1−e^(−1/τ)) − k·ESS</code>.
+              В дни без тренировки — экспоненциальный возврат к 100%. В тренировочные — нагрузка пропорционально тянет вниз.
+              τ≈2 дня, k≈0.1. Плюс TRIMP как ESS:
+              <code class="font-mono text-xs">duration · HRr · 0.64 · e^(1.92·HRr)</code>.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">HRV dual baseline</div>
+            <div class="full">Flatt & Esco 2016 + Kiviniemi</div>
+            <div class="expl">
+              Два алгоритма параллельно: сегодняшний RMSSD vs 7-дневный mean ± асимметричные SD-границы (реагирует быстро);
+              7-дневный mean vs 60-дневный mean ± симметричные ±0.5 SD (ловит хроническую усталость). Классификатор: green/yellow/red.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Weighted recovery</div>
+            <div class="full">4-сигнальный score 0-100</div>
+            <div class="expl">
+              Линейная комбинация: RMSSD 35% + Banister 25% + RHR 20% + Sleep 20%. Пропущенные сигналы — renormalise.
+              Категории: excellent &gt;85, good &gt;70, moderate &gt;40, low ≤40 → маппятся в рекомендацию (zone2_ok / zone1_long / zone1_short / skip).
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Linear trends</div>
+            <div class="full">Least squares regression</div>
+            <div class="expl">
+              <code class="font-mono text-xs">np.polyfit(x, y, 1)</code> по окну 7-30 дней. Наклон + R² → направление (rising / stable / falling / declining_fast).
+              Работает для HRV, RHR, CTL, веса, efficiency. Простой, понятный, пороги калибруются.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Ramp-rate predict</div>
+            <div class="full">Линейная экстраполяция CTL</div>
+            <div class="expl">
+              Беру 15 последних дней CTL → ramp/week как <code class="font-mono text-xs">(newest − oldest) / (days/7)</code> → экстраполирую до target.
+              «Когда я доберусь до CTL 75 при текущем темпе?» — это вот оно. Честно и достаточно для плана.
+            </div>
+          </div>
+          <div class="glossary-card accent">
+            <div class="abbr">🧠 LLM as glue</div>
+            <div class="full">Claude как decision-maker</div>
+            <div class="expl">
+              Все числа выше — это <b>вход</b>. Claude читает их через MCP, учитывает контекст из SKILL.md (артрит, цели, триггеры),
+              и пишет на русском почему сегодня — skip. Это не ML, это reasoning поверх ML.
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-20 text-xl font-semibold tracking-tight">Куда иду дальше · digital twin</h3>
+        <p class="mt-2 text-ink-900/60 max-w-3xl">У меня накапливается история: 180 дней HRV, сна, тренировок, recovery, races. Можно обучить модель, которая <b>симулирует меня</b>.</p>
+
+        <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glossary-card">
+            <div class="abbr">Predict recovery</div>
+            <div class="expl">Персональная модель на моей истории: «если сегодня 120 TSS → через 48 часов HRV = X ± σ, recovery = Z ± σ». Bayesian или per-user Banister с выученными k и τ.<br><span class="text-ink-900/50">Горизонт: 1 день.</span></div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Progression coach</div>
+            <div class="expl">Что менять в тренировках, чтобы прогрессировать. XGBoost + SHAP на моей истории PB по LTHR / FTP / pace. Ключевые фичи — объём, <b>поляризация зон</b> (Z1+Z2 / Z3 / Z4+Z5), recovery. SHAP выдаёт топ-3 фактора: «сократи серую зону — быстрее придёт следующий PB».<br><span class="text-ink-900/50">Горизонт: недели-месяцы.</span></div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">Predict race time</div>
+            <div class="expl">По текущему CTL, VO2max, efficiency и истории гонок — время на половинке через N недель. Градиентный бустинг или простая линейная с feature engineering.<br><span class="text-ink-900/50">Горизонт: 2-5 месяцев.</span></div>
+          </div>
+          <div class="glossary-card accent">
+            <div class="abbr">What-if симулятор</div>
+            <div class="expl">Прогон 10 вариантов плана на 8 недель. Argmax по «предсказанный результат минус риск». Та же идея, что у OpenAI — foundation-модель, только персональная, на данных одного человека.</div>
+          </div>
+        </div>
+
+        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Это уже не «ассистент». Это <b class="text-ink-950">персональная модель меня</b>,
+          на которой можно тестировать стратегии до того, как рисковать телом. Для человека
+          за 40, после артрита — это не вишенка, это необходимость.
+        </p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Меня иногда спрашивают — а где у тебя ML? Отвечаю честно: классика. Banister модель 1975 года, Flatt-Esco 2016, линейные регрессии, weighted score. Всё в одном файле metrics.py, без numpy почти — statistics stdlib. Это важно — не потому что я не хотел нейронку, а потому что на моих объёмах данных классика работает и её можно объяснить.»</p>
+              <p>«Поверх классики — LLM. Claude читает все эти числа через MCP и принимает решение. Это не ML, это reasoning layer. Но именно комбинация "простая модель + LLM сверху" даёт эффект, который раньше требовал тренера.»</p>
+              <p>«А дальше — digital twin. У меня накапливается история. Хочу построить три модели на своих данных: предсказывать recovery на завтра, понять <b>что менять в тренировках, чтобы прогрессировать</b>, и прикидывать результат гонки за несколько месяцев. Для прогрессии отдельно: Ryan Anderson на данных Strava показал, что главный предиктор PB — поляризация зон (меньше серой, больше лёгкой и жёсткой). У меня такая же фича есть — считается прямо из activity_details. XGBoost + SHAP на моих 180 днях — и модель покажет топ-3 рычага.»</p>
+              <p>«Поверх всех трёх — what-if симулятор: прогнать 10 вариантов плана на 8 недель, выбрать тот, где результат максимум, а риск минимум. Для меня это критично — я не молод, сломаться второй раз не хочу.»</p>
+            </div>
+          </details>
+          <details class="open">
+            <summary>🟡 Открытые вопросы</summary>
+            <div class="hint-body">
+              <ul>
+                <li>Какую архитектуру брать? LSTM? Transformer? Простая per-user Banister с выученными k, τ?</li>
+                <li>Для progression coach — 5-15 PB за год: хватит ли XGBoost, или нужен Bayesian prior / pooling между атлетами?</li>
+                <li>Сколько данных реально нужно? 180 дней хватит или надо 365+?</li>
+                <li>Как валидировать — time-series cross-val или hold-out отдельная гонка?</li>
+                <li>Где тренировать — локально на Mac или облачный GPU на час в неделю?</li>
+              </ul>
+            </div>
+          </details>
+          <details class="ifask">
+            <summary>💬 Если спросят</summary>
+            <div class="hint-body">
+              <p class="q">Q: А почему не LLM с reasoning прямо на сырых данных?</p>
+              <span class="a">LLM плохо считает числа и не умеет в экспоненциальные модели без помощи. Поэтому — сначала классика превращает сырые HRV/пульс/сон в агрегированные метрики (recovery score, CTL, trend direction), потом LLM их читает и принимает решение. Разделение труда.</span>
+              <p class="q">Q: Baseline — это не ML, это статистика.</p>
+              <span class="a">Согласен. Но граница размытая. Flatt-Esco — это модель, и она fit'ится на данных конкретного человека. Banister — это модель с параметрами k, τ, которые можно учить. Называй как хочешь, работает.</span>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 14 COMMUNITY & INVITATION -->
+    <section id="s14" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="num-badge">14</span>
+          <span class="eyebrow">Приглашение · это открытая штука</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Это не только моё.
+          <b class="text-ink-950">Это можно попробовать.</b>
+        </h2>
+        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Ботом уже пользуются несколько ребят из моего клуба и друзья. Они приносят идеи,
+          которые я сам бы не придумал: кто-то хочет трекать питание и вес, кто-то — open water
+          плавание, кто-то — еженедельный wrap-up «что получилось, что провалено». Каждая идея —
+          новый MCP-тул. Это живой проект, который <b class="text-ink-950">не замена</b> Humango
+          или живого тренера, а дополнение здесь-и-сейчас, где ты видишь свои данные и <b>понимаешь зачем</b>.
+        </p>
+
+        <div class="mt-12 rounded-2xl p-8 md:p-10 bg-gradient-to-br from-accent-500/10 via-violet-500/10 to-violet-600/10 border border-accent-500/30">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="max-w-xl">
+              <div class="eyebrow mb-2">🎟 Хочешь попробовать прямо сейчас</div>
+              <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">
+                Зайди на
+                <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="underline decoration-accent-500 decoration-2 underline-offset-4 hover:text-accent-600 transition">endurai.me</a>
+                и введи код
+                <span class="font-mono bg-white px-2.5 py-1 rounded-lg border border-ink-900/15 text-ink-950 inline-block mt-1">heyenduro</span>
+              </h3>
+              <p class="mt-4 text-ink-900/75 leading-relaxed">
+                Это демо-доступ в read-only режиме на моих реальных данных: сегодняшний recovery,
+                план недели, активности, дашборд. Посмотри, что видит агент каждое утро —
+                и что я вижу в ответ.
+              </p>
+            </div>
+            <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="shrink-0 inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition whitespace-nowrap">
+              Открыть демо
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="invite-card">
+            <div class="eyebrow mb-2">📉 Уперся в плато</div>
+            <p class="text-ink-900/85 leading-relaxed">
+              Бегаешь 2-3 года, больше часов — тот же результат, а то и хуже. Задай вопрос
+              в чате — покажу, как бот отлавливает перетрен, когда надо отдохнуть вместо «ещё одной тренировки»,
+              и как из этого начинают расти PB.
+            </p>
+          </div>
+          <div class="invite-card">
+            <div class="eyebrow mb-2">🩹 Возвращаюсь после травмы</div>
+            <p class="text-ink-900/85 leading-relaxed">
+              Я прошёл это в 2026-м. Расскажу, как бот помогает не убиться повторно:
+              скип-дни по recovery, adapted-версии тренировок, красные флаги по HRV.
+              Работает для бега, вело, плавания.
+            </p>
+          </div>
+          <div class="invite-card">
+            <div class="eyebrow mb-2">🏊 Интересен Ironman</div>
+            <p class="text-ink-900/85 leading-relaxed">
+              Половинка Ironman — 1.9 км плавания, 90 км вело, 21 км бег. Это реально.
+              Напиши в чате или в личку — расскажу с чего начать, сколько месяцев подготовки,
+              что купить и что <b>не</b> покупать. С умом, а не от жадности.
+            </p>
+          </div>
+          <div class="invite-card">
+            <div class="eyebrow mb-2">🔧 Хочу собрать своего агента</div>
+            <p class="text-ink-900/85 leading-relaxed">
+              Код на GitHub, архитектура в CLAUDE.md, MCP-тулы — пример паттерна для любой
+              предметки. Идеи пиши — превращаю в GitHub issue, хороший use case вкатываю в продукт.
+              Бери, форкай, адаптируй.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4 justify-center text-ink-900/70">
+          <span class="text-sm">Или просто следи за дорогой к Ironman:</span>
+          <a href="https://www.strava.com/athletes/127939106" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-ink-900/15 hover:border-[#fc4c02] hover:bg-[#fc4c02]/5 hover:text-[#fc4c02] transition text-ink-900">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+            <span class="font-medium">Follow me on Strava</span>
+          </a>
+        </div>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="do">
+            <summary>🎬 Действие</summary>
+            <div class="hint-body">Этот слайд показать не быстро. На нём делается «включение» аудитории. Притормози на каждой карточке по 5-7 секунд — даёшь слушателю узнать себя в одной из четырёх ролей. Четыре карточки — четыре разных «ты».</div>
+          </details>
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Это не только моё. Ботом уже пользуются несколько ребят из моего клуба и друзья — приносят идеи, которые я сам бы не придумал. Каждая идея — новый MCP-тул. Это не замена Humango или тренера — это ДОПОЛНЕНИЕ здесь-и-сейчас, где ты понимаешь что делаешь и зачем.»</p>
+              <p>«Если хотите потрогать прямо сейчас — зайдите на <b>endurai.me</b>, введите код <b>heyenduro</b>. Это демо-доступ на моих данных, read-only. Посмотрите сегодняшний recovery, план недели, дашборд — увидите буквально то, что вижу я каждое утро.»</p>
+              <p>«Если ты упёрся в плато или возвращаешься после травмы — напиши в чате или в личку, реально помогу. Если тебе интересен Ironman и ты думаешь "я бы, наверное, не смог" — пиши, расскажу как смог я, в 43, после артрита. И если кто-то хочет строить своего агента на MCP — код открыт, идеи записываем в issues.»</p>
+              <p>«И ещё — если хочешь просто посмотреть со стороны как оно идёт: подпишись на меня в Strava. CTL, километраж, гонки — всё публично. Это и есть accountability: я рассказал на докладе — значит, должен довести до финиша 15 сентября.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- 15 CLOSE -->
+    <section id="s15" class="relative py-24 md:py-32 border-t border-ink-900/5">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="flex items-center gap-3 mb-8 justify-center">
+          <span class="num-badge">15</span>
+          <span class="eyebrow">Финал · одна мысль</span>
+        </div>
+        <blockquote class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight">
+          AI <b class="text-ink-950">не заменяет</b> тренера.
+          <span class="block mt-6 bg-gradient-to-r from-accent-600 via-violet-500 to-violet-600 text-transparent bg-clip-text">
+            Он читает твои данные, объясняет их,
+          </span>
+          <span class="block">и предлагает решение.</span>
+          <span class="block mt-6 text-ink-950">Решаешь — ты.</span>
+        </blockquote>
+        <p class="mt-12 text-lg text-ink-900/70 leading-relaxed">
+          Кайф от бега — это когда ты понимаешь <b class="text-ink-950">зачем</b> ты сегодня бежишь.
+          Это знание — теперь есть. Осталось — выйти на улицу.
+        </p>
+        <p class="mt-10 text-base text-ink-900/65">
+          Попробовать: <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="text-accent-600 font-medium hover:underline">endurai.me</a>
+          · код <span class="font-mono bg-white px-2 py-0.5 rounded border border-ink-900/10 text-ink-950">heyenduro</span>
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-3 justify-center">
+          <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition">
+            Открыть демо
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://github.com/radikkhaziev/triathlon-agent/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.17.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.48 3.18-1.17 3.18-1.17.63 1.6.23 2.78.11 3.07.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.22 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+            Код на GitHub
+          </a>
+          <a href="https://www.strava.com/athletes/127939106" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-[#fc4c02] hover:bg-[#fc4c02]/5 hover:text-[#fc4c02] transition text-ink-900">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+            Follow on Strava
+          </a>
+          <a href="#s01" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900">
+            В начало
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </a>
+        </div>
+        <p class="mt-20 text-sm text-ink-900/45">Спасибо. Вопросы?</p>
+
+        <!-- SPEAKER:START -->
+        <aside class="speaker-notes">
+          <details class="do">
+            <summary>🎬 Действие</summary>
+            <div class="hint-body">Пауза 4 секунды после «решаешь — ты». Потом «спасибо» — и вопросы.</div>
+          </details>
+          <details class="say">
+            <summary>🎤 Вслух</summary>
+            <div class="hint-body">
+              <p>«Если унести одну мысль с этого доклада — возьмите вот эту: AI сейчас не заменяет специалиста. Он читает, объясняет, предлагает. Решение всегда за тобой.»</p>
+              <p>«И второе — если ты упёрся в плато, или возвращаешься после чего-то, или у тебя просто в голове сидит "Ironman — это не про меня" — напиши в чате или в личку. Я сам в 43, после артрита, нацелен на финиш 15 сентября. Это делается. С умом.»</p>
+              <p>«И если прямо сейчас хочется потрогать — endurai.me, код heyenduro. Это мои реальные данные в read-only: что агент увидел сегодня, что я увидел в ответ. Код на GitHub, Strava в открытом доступе.»</p>
+            </div>
+          </details>
+        </aside>
+        <!-- SPEAKER:END -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 border-t border-ink-900/5">
+      <div class="max-w-6xl mx-auto px-6 text-center text-sm text-ink-900/45">
+        EndurAI · внутренний доклад для AI-форума
+      </div>
+    </footer>
+
+    <script>
+      function toggleNotes() {
+        const body = document.body;
+        const btn = document.getElementById('toggleNotes');
+        body.classList.toggle('notes-hidden');
+        btn.textContent = body.classList.contains('notes-hidden') ? '👁 Show notes' : '👁 Hide notes';
+      }
+    </script>
+  </body>
+</html>
