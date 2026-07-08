@@ -3,18 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EndurAI · how AI makes running smarter and more fun</title>
-    <meta name="description" content="A talk on Claude, MCP and a personal AI coach — for anyone who wants to train with data and actually enjoy it." />
-
-    <!--
-      SPEAKER NOTES — HOW TO REMOVE BEFORE PUBLISHING
-      All presenter-only content is wrapped between markers:
-        <!-- SPEAKER:START -->  ...  <!-- SPEAKER:END -->
-      To strip for public version:
-        a) Click "👁 Hide notes" in nav (runtime), OR
-        b) Delete every <aside class="speaker-notes">, OR
-        c) Regex-delete between SPEAKER:START and SPEAKER:END markers.
-    -->
+    <title>Endurai · Analytics for Endurance Sport</title>
+    <meta name="description" content="Handout for the Endurai talk — the key metrics of endurance sport, where the industry is going, and how analytics helps you make decisions." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,110 +40,31 @@
         background-size: 44px 44px;
         mask-image: radial-gradient(ellipse at top, black 40%, transparent 80%);
       }
-      .phone { aspect-ratio:9/19.5; max-width:390px; border-radius:42px;
-        background:linear-gradient(180deg,#0f1422 0%,#05070d 100%); padding:10px;
-        box-shadow: 0 30px 60px -15px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.06) inset; }
-      .phone-screen { width:100%; height:100%; border-radius:32px; overflow:hidden;
-        background:#0a0e1a; position:relative; }
-      .phone-notch { position:absolute; top:8px; left:50%; transform:translateX(-50%);
-        width:80px; height:18px; border-radius:999px; background:#000; z-index:10; }
-      .gif-placeholder { position:absolute; inset:0; display:flex; flex-direction:column;
-        align-items:center; justify-content:center; gap:14px;
-        background:linear-gradient(135deg,#111725 0%,#1c2335 40%,#111725 100%);
-        color:rgba(255,255,255,.55); font-size:12px; text-align:center; padding:24px; }
-      .gif-placeholder::before { content:""; position:absolute; inset:0;
-        background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);
-        animation:shimmer 2.6s linear infinite; }
-      @keyframes shimmer { 0% { transform:translateX(-100%); } 100% { transform:translateX(100%); } }
-      .play-dot { width:44px; height:44px; border-radius:999px; background:rgba(255,255,255,.08);
-        display:flex; align-items:center; justify-content:center;
-        box-shadow:0 0 0 1px rgba(255,255,255,.1) inset; }
-      .play-dot::after { content:""; width:0; height:0;
-        border-left:11px solid rgba(255,255,255,.75);
-        border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px; }
 
       .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
         font-size:12px; letter-spacing:.02em; background:rgba(10,14,26,.04);
         border:1px solid rgba(10,14,26,.08); color:rgba(10,14,26,.75); }
       .pill-dot { width:6px; height:6px; border-radius:999px; background:#22c55e;
         box-shadow:0 0 8px rgba(34,197,94,.5); }
-      .fade-divider { height:1px; background:linear-gradient(90deg, transparent, rgba(10,14,26,.12), transparent); }
       .eyebrow { font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#ff8c3b; font-weight:600; }
       .num-badge { width:34px; height:34px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;
         font-family:'JetBrains Mono',ui-monospace; font-size:13px; font-weight:500;
         background:linear-gradient(135deg,#ff8c3b 0%,#8b5cf6 100%); color:white; }
 
-      .code-block { font-family:'JetBrains Mono',ui-monospace; font-size:13px; line-height:1.6;
-        background:#05070d; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:20px 22px;
-        color:rgba(255,255,255,.78); overflow-x:auto;
-        white-space:pre; tab-size:4; }
-      .code-block .kw { color:#a78bfa; }
-      .code-block .str { color:#ffb347; }
-      .code-block .fn { color:#7dd3fc; }
-      .code-block .cm { color:rgba(255,255,255,.35); }
-
-      .stack-chip { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px;
-        background:#fff; border:1px solid rgba(10,14,26,.1); font-size:14px; color:rgba(10,14,26,.85);
-        transition:all .2s ease; box-shadow:0 1px 2px rgba(10,14,26,.04); }
-      .stack-chip:hover { background:#fff7ed; border-color:rgba(255,140,59,.55); transform:translateY(-1px); }
-
-      .arch-node { border-radius:14px; border:1px solid rgba(10,14,26,.1); background:#fff;
-        padding:14px 16px; font-size:14px; color:rgba(10,14,26,.9);
-        box-shadow:0 1px 3px rgba(10,14,26,.04); }
-      .arch-node .tag { font-size:11px; color:rgba(10,14,26,.5); text-transform:uppercase;
-        letter-spacing:.12em; display:block; margin-bottom:4px; }
-      .arch-arrow { color:rgba(10,14,26,.35); font-family:'JetBrains Mono',ui-monospace; font-size:14px;
-        display:flex; align-items:center; justify-content:center; }
-
       .glossary-card { border-radius:14px; padding:18px 20px; background:#fff;
-        border:1px solid rgba(10,14,26,.1); box-shadow:0 1px 3px rgba(10,14,26,.04); }
+        border:1px solid rgba(10,14,26,.08); box-shadow:0 1px 3px rgba(10,14,26,.04); }
       .glossary-card .abbr { font-family:'JetBrains Mono',ui-monospace; font-size:20px; font-weight:700;
-        color:#0a0e1a; letter-spacing:.04em; }
+        color:#0a0e1a; letter-spacing:.02em; }
       .glossary-card .full { font-size:13px; color:rgba(10,14,26,.55); margin-top:2px; }
       .glossary-card .expl { font-size:14px; color:rgba(10,14,26,.78); margin-top:10px; line-height:1.5; }
       .glossary-card.accent { background:#fff7ed; border-color:rgba(255,140,59,.35); }
 
-      aside.speaker-notes { margin-top:40px; padding:18px 20px 6px; border-radius:14px;
-        background:rgba(254,243,199,.25); border:1px dashed rgba(202,138,4,.45); position:relative; }
-      aside.speaker-notes::before { content:"SPEAKER NOTES · delete before publishing";
-        position:absolute; top:-10px; left:16px; background:#fafaf7; padding:2px 10px;
-        font-family:'JetBrains Mono',ui-monospace; font-size:10px; letter-spacing:.18em;
-        color:#a16207; font-weight:700; }
-      aside.speaker-notes details { margin-top:10px; border-radius:4px 10px 10px 4px;
-        border-left:3px solid transparent; background:#fff; overflow:hidden; }
-      aside.speaker-notes details.say     { border-left-color:#f46b1a; background:#fff7ed; }
-      aside.speaker-notes details.do      { border-left-color:#7c3aed; background:#eef2ff; }
-      aside.speaker-notes details.ifask   { border-left-color:#15803d; background:#f0fdf4; }
-      aside.speaker-notes details.open    { border-left-color:#ca8a04; background:#fefce8; }
-      aside.speaker-notes details.sources { border-left-color:rgba(10,14,26,.3); background:#f8fafc; }
-      aside.speaker-notes details > summary { cursor:pointer; list-style:none; padding:10px 16px;
-        font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700;
-        display:flex; align-items:center; justify-content:space-between; gap:10px; user-select:none;
-        color:rgba(10,14,26,.75); }
-      aside.speaker-notes details > summary::-webkit-details-marker { display:none; }
-      aside.speaker-notes details > summary::marker { content:""; }
-      aside.speaker-notes details > summary::after { content:"▸"; font-size:12px; opacity:.5;
-        transition:transform .18s ease; font-weight:400; }
-      aside.speaker-notes details[open] > summary::after { transform:rotate(90deg); }
-      aside.speaker-notes details.say > summary     { color:#d84c00; }
-      aside.speaker-notes details.do > summary      { color:#6d28d9; }
-      aside.speaker-notes details.ifask > summary   { color:#15803d; }
-      aside.speaker-notes details.open > summary    { color:#a16207; }
-      aside.speaker-notes details.sources > summary { color:rgba(10,14,26,.55); }
-      aside.speaker-notes .hint-body { padding:0 16px 14px; font-size:14px; line-height:1.6;
-        color:rgba(10,14,26,.82); }
-      aside.speaker-notes .hint-body p { margin-top:8px; }
-      aside.speaker-notes .hint-body p:first-child { margin-top:0; }
-      aside.speaker-notes .hint-body .q { font-weight:600; margin-top:10px; color:#0a0e1a; }
-      aside.speaker-notes .hint-body .q:first-child { margin-top:0; }
-      aside.speaker-notes .hint-body .a { display:block; margin-top:4px; padding-left:12px;
-        border-left:2px solid rgba(21,128,61,.4); color:rgba(10,14,26,.72); }
-      aside.speaker-notes .hint-body ul { margin:0; padding-left:18px; }
-      aside.speaker-notes .hint-body li { margin-top:4px; }
-      aside.speaker-notes .hint-body a { color:#d84c00; text-decoration:none;
-        border-bottom:1px dotted rgba(244,107,26,.35); }
-      aside.speaker-notes .hint-body code { font-family:'JetBrains Mono',ui-monospace; font-size:12px; color:#d84c00; }
-      body.notes-hidden aside.speaker-notes { display:none; }
+      .invite-card { border-radius:18px; background:linear-gradient(135deg, #fff7ed 0%, #f3e8ff 100%);
+        border:1px solid rgba(255,140,59,.3); padding:28px; }
+
+      .story-card { border-radius:18px; background:#fff; border:1px dashed rgba(10,14,26,.2); padding:24px 28px; }
+      .story-card .story-tag { font-family:'JetBrains Mono',ui-monospace; font-size:11px; letter-spacing:.18em;
+        text-transform:uppercase; color:#8b5cf6; font-weight:600; }
 
       .hrv-side { border-radius:18px; padding:20px 24px; border:1px solid rgba(10,14,26,.1);
         background:#fff; display:flex; flex-direction:column; gap:14px;
@@ -185,43 +96,58 @@
       .hrv-side .verdict { font-size:13px; font-weight:600; margin-top:auto; padding-top:8px;
         border-top:1px dashed rgba(10,14,26,.12); color:rgba(10,14,26,.82); }
 
-      .compare-col { border-radius:14px; padding:20px 22px; border:1px solid rgba(10,14,26,.1);
-        background:#fff; box-shadow:0 1px 3px rgba(10,14,26,.04); }
-      .compare-col.before { border-color:rgba(220,38,38,.3); background:#fef2f2; }
-      .compare-col.after  { border-color:rgba(22,163,74,.3);  background:#f0fdf4; }
-      .compare-col .lbl { font-family:'JetBrains Mono',ui-monospace; font-size:10px; letter-spacing:.2em;
-        text-transform:uppercase; margin-bottom:10px; font-weight:700; }
-      .compare-col.before .lbl { color:#dc2626; }
-      .compare-col.after  .lbl { color:#15803d; }
-      .compare-col li { margin-top:8px; padding-left:22px; position:relative; font-size:14px;
-        color:rgba(10,14,26,.82); }
-      .compare-col.before li::before { content:"✗"; position:absolute; left:0; color:#dc2626; font-weight:700; }
-      .compare-col.after  li::before { content:"✓"; position:absolute; left:0; color:#15803d; font-weight:700; }
+      .traffic-card { border-radius:14px; padding:18px 20px; border:1px solid rgba(10,14,26,.08); background:#fff; }
+      .traffic-card .light { width:14px; height:14px; border-radius:999px; display:inline-block; }
+      .traffic-card.green  { background:#f0fdf4; border-color:rgba(22,163,74,.3); }
+      .traffic-card.yellow { background:#fefce8; border-color:rgba(202,138,4,.3); }
+      .traffic-card.red    { background:#fef2f2; border-color:rgba(220,38,38,.3); }
+      .traffic-card.green  .light { background:#22c55e; box-shadow:0 0 10px rgba(34,197,94,.5); }
+      .traffic-card.yellow .light { background:#eab308; box-shadow:0 0 10px rgba(234,179,8,.5); }
+      .traffic-card.red    .light { background:#ef4444; box-shadow:0 0 10px rgba(239,68,68,.5); }
 
       .top-nav { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
         background:rgba(250,250,247,.82); border-bottom:1px solid rgba(10,14,26,.08); }
 
-      .invite-card { border-radius:18px; background:linear-gradient(135deg, #fff7ed 0%, #f3e8ff 100%);
-        border:1px solid rgba(255,140,59,.3); padding:28px; }
+      .arch-node { border-radius:14px; border:1px solid rgba(10,14,26,.1); background:#fff;
+        padding:12px 16px; font-size:14px; color:rgba(10,14,26,.85); text-align:center;
+        box-shadow:0 1px 3px rgba(10,14,26,.04); }
+      .arch-node .tag { display:block; font-family:'JetBrains Mono',ui-monospace; font-size:10px;
+        color:rgba(10,14,26,.5); text-transform:uppercase; letter-spacing:.12em; margin-bottom:4px; }
+      .arch-arrow { color:rgba(10,14,26,.35); font-family:'JetBrains Mono',ui-monospace;
+        font-size:16px; flex-shrink:0; }
 
-      /* Ecosystem brand grid */
-      .brand-card { border-radius:16px; background:#fff; border:1px solid rgba(10,14,26,.08);
-        padding:18px 14px 14px; display:flex; flex-direction:column; align-items:center; gap:10px;
-        transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-        position:relative; overflow:hidden; min-height:130px; }
-      .brand-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
-        background:var(--brand, rgba(10,14,26,.2)); opacity:0; transition:opacity .2s ease; }
-      .brand-card:hover { border-color:rgba(10,14,26,.2); transform:translateY(-2px);
-        box-shadow:0 8px 24px -12px rgba(10,14,26,.15); }
-      .brand-card:hover::before { opacity:.8; }
-      .brand-logo { flex:1; display:flex; align-items:center; justify-content:center;
-        min-height:48px; width:100%; }
-      .brand-wordmark { font-size:17px; line-height:1; white-space:nowrap;
-        font-family:'Inter', system-ui, sans-serif; }
-      .brand-name { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px;
-        font-weight:600; color:rgba(10,14,26,.85); letter-spacing:.02em; }
-      .brand-type { font-size:10px; color:rgba(10,14,26,.5); letter-spacing:.05em;
-        text-transform:lowercase; }
+      .code-block { font-family:'JetBrains Mono',ui-monospace; font-size:13px; line-height:1.6;
+        background:#05070d; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:20px 22px;
+        color:rgba(255,255,255,.78); overflow-x:auto;
+        white-space:pre; tab-size:4; }
+      .code-block .kw { color:#a78bfa; }
+      .code-block .str { color:#ffb347; }
+      .code-block .fn { color:#7dd3fc; }
+      .code-block .cm { color:rgba(255,255,255,.35); }
+
+      details.tool-cat { border-radius:14px; border:1px solid rgba(10,14,26,.08); background:#fff;
+        box-shadow:0 1px 3px rgba(10,14,26,.04); }
+      details.tool-cat > summary { cursor:pointer; list-style:none; padding:14px 18px;
+        display:flex; align-items:center; justify-content:space-between; gap:10px;
+        font-weight:600; font-size:14px; color:#0a0e1a; }
+      details.tool-cat > summary::-webkit-details-marker { display:none; }
+      details.tool-cat > summary .cnt { font-family:'JetBrains Mono',ui-monospace; font-size:11px;
+        font-weight:500; color:rgba(10,14,26,.55); background:rgba(10,14,26,.05);
+        padding:2px 8px; border-radius:999px; }
+      details.tool-cat > summary .arr { font-size:12px; opacity:.5; transition:transform .15s ease; }
+      details.tool-cat[open] > summary .arr { transform:rotate(90deg); }
+      details.tool-cat ul { list-style:none; margin:0; padding:8px 0 12px;
+        border-top:1px dashed rgba(10,14,26,.08); }
+      .tool-row { display:flex; gap:10px; padding:6px 18px; font-size:13px; align-items:baseline; }
+      .tool-row code { font-family:'JetBrains Mono',ui-monospace; font-size:12px; color:#d84c00;
+        white-space:nowrap; }
+      .tool-row span { color:rgba(10,14,26,.6); }
+
+      details.eng-block { border-radius:14px; border:1px dashed rgba(10,14,26,.2); background:#fff; }
+      details.eng-block > summary { cursor:pointer; list-style:none; padding:14px 18px;
+        font-weight:600; font-size:14px; color:#0a0e1a; }
+      details.eng-block > summary::-webkit-details-marker { display:none; }
+      details.eng-block > .eng-body { padding:0 18px 18px; }
     </style>
   </head>
 
@@ -231,1669 +157,892 @@
     <div class="top-nav">
       <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
         <div class="flex items-center gap-2.5 flex-shrink-0">
-          <a href="#top" class="flex items-center" aria-label="EndurAI">
-            <img src="logos/endurai.svg" alt="EndurAI" class="h-8 w-auto block"/>
+          <a href="#top" class="flex items-center" aria-label="Endurai">
+            <img src="logos/endurai.svg" alt="Endurai" class="h-8 w-auto block"/>
           </a>
-          <span class="text-ink-900/40 text-sm hidden sm:inline">· AI Forum</span>
+          <span class="text-ink-900/40 text-sm hidden sm:inline">· handout</span>
         </div>
-        <div class="hidden lg:flex items-center gap-1 text-sm text-ink-900/60 font-mono overflow-x-auto">
-          <a href="#s01" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">01 Hook</a>
-          <a href="#s04" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">04 HRV</a>
-          <a href="#s07" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">07 Agent</a>
-          <a href="#s10" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">10 MCP</a>
-          <a href="#s14" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">14 You</a>
-        </div>
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <div class="hidden sm:flex items-center gap-0.5 text-xs font-mono rounded-lg border border-ink-900/15 overflow-hidden">
-            <a href="index-ru.html" class="px-2.5 py-1.5 text-ink-900/60 hover:bg-ink-900/5 transition">RU</a>
-            <span class="px-2.5 py-1.5 bg-ink-900/5 text-ink-900 font-semibold">EN</span>
-          </div>
-          <!-- SPEAKER:START -->
-          <button id="toggleNotes" onclick="toggleNotes()" class="text-xs px-3 py-1.5 rounded-lg border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/80">
-            👁 Hide notes
-          </button>
-          <!-- SPEAKER:END -->
+        <div class="hidden md:flex items-center gap-1 text-sm text-ink-900/60 font-mono overflow-x-auto">
+          <a href="#s01" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">01 Two groups</a>
+          <a href="#s02" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">02 Recovery</a>
+          <a href="#s03" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">03 Workout</a>
+          <a href="#s04" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">04 Trends</a>
+          <a href="#s05" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">05 Under the hood</a>
+          <a href="#s06" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">06 Features</a>
+          <a href="#s07" class="px-2 py-1 rounded hover:bg-ink-900/5 hover:text-ink-900 whitespace-nowrap">07 The point</a>
         </div>
       </nav>
     </div>
 
-    <!-- HERO -->
-    <header class="hero-bg relative overflow-hidden">
+    <!-- HERO · 1 Introduction -->
+    <header id="top" class="hero-bg relative overflow-hidden">
       <div class="absolute inset-0 grid-bg pointer-events-none"></div>
       <div class="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-28">
         <div class="flex items-center gap-3 mb-6 flex-wrap">
-          <span class="pill"><span class="pill-dot"></span> Internal AI Forum</span>
-          <span class="pill text-ink-900/70">Claude · MCP · Python</span>
-          <span class="pill text-ink-900/70">~25 min</span>
+          <span class="pill"><span class="pill-dot"></span> Makai Labs talk</span>
+          <span class="pill text-ink-900/70">Endurance sport · Metrics · AI</span>
         </div>
         <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.02] max-w-4xl">
-          How
-          <span class="bg-gradient-to-r from-accent-600 via-violet-500 to-violet-600 text-transparent bg-clip-text">AI</span>
-          helps me
-          <span class="block">make the right call —</span>
-          every day — and actually progress.
+          <span class="bg-gradient-to-r from-accent-600 via-violet-500 to-violet-600 text-transparent bg-clip-text">Endurai</span>
+          — analytics for endurance sport that helps you make decisions
         </h1>
-        <p class="mt-8 text-lg md:text-xl text-ink-900/70 max-w-2xl leading-relaxed">
-          2025 — three PBs, first triathlon, first 77 km road race. December —
-          reactive arthritis. Fitness dropped from <b class="text-ink-950">CTL 70 down to 11</b>.
-          It looked like the end of my season. I had to decide something every day —
-          and decide it <b class="text-ink-950">smartly</b>.
-        </p>
-        <p class="mt-4 text-lg text-ink-900/70 max-w-2xl leading-relaxed">
-          This talk is about the AI agent I built on Claude, MCP and Skills,
-          which every morning helps me make that call: today — push, today —
-          recover, today — skip. And how those daily calls compound into real
-          progress toward <b class="text-ink-950">Ironman 70.3</b> in 151 days.
+        <ul class="mt-8 space-y-3 text-lg md:text-xl text-ink-900/70 max-w-2xl leading-relaxed">
+          <li>Training gives you a lot of data: sleep, heart rate, load.</li>
+          <li>Data alone is not a decision.</li>
+          <li>Endurai turns the data into a simple daily answer:
+            <b class="text-ink-950">what to do today.</b></li>
+        </ul>
+        <p class="mt-6 text-base text-ink-900/55 max-w-2xl leading-relaxed">
+          This page is a handout for the talk: all key terms in one place,
+          easy to check later.
         </p>
         <div class="mt-10 flex flex-wrap gap-3">
-          <a href="#s01" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition">
-            Let's go
+          <a href="https://bot.endurai.me/login" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition">
+            Open the live demo
             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
           </a>
-          <a href="#s10" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/90">
-            Jump to MCP
-          </a>
-          <a href="#s14" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/90">
-            I want to try it
+          <a href="#s01" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900/90">
+            Read the handout
           </a>
         </div>
+        <p class="mt-4 text-sm text-ink-900/55 max-w-2xl">
+          The demo is rebuilt <b class="text-ink-950">every day</b> from my real training data.
+        </p>
         <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl">
-          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">1:48</div><div class="text-sm text-ink-900/50 mt-1">Half-marathon PB (Novi Sad, 2025)</div></div>
-          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">70→19</div><div class="text-sm text-ink-900/50 mt-1">CTL before arthritis and today</div></div>
-          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">151</div><div class="text-sm text-ink-900/50 mt-1">days to Ironman 70.3 Belgrade</div></div>
-          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">49</div><div class="text-sm text-ink-900/50 mt-1">MCP tools the agent has</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">2</div><div class="text-sm text-ink-900/50 mt-1">groups of metrics: recovery &amp; workout</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">0–100</div><div class="text-sm text-ink-900/50 mt-1">morning Recovery Score</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">80/20</div><div class="text-sm text-ink-900/50 mt-1">the Norwegian training split</div></div>
+          <div><div class="text-3xl md:text-4xl font-semibold tracking-tight">3</div><div class="text-sm text-ink-900/50 mt-1">numbers that describe your form</div></div>
         </div>
       </div>
     </header>
 
-    <!-- 01 HOOK -->
+    <!-- 01 TWO GROUPS · 2 -->
     <section id="s01" class="relative py-24 md:py-28 border-t border-ink-900/5">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-8">
           <span class="num-badge">01</span>
-          <span class="eyebrow">Hook · 90 sec · my story in three numbers</span>
+          <span class="eyebrow">The map · two groups of metrics</span>
         </div>
         <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          November 2025 — half-marathon in <b class="text-ink-950">1:48:28</b>.
-          December — <b class="text-ink-950">reactive arthritis</b>.
-          Now — <b class="text-ink-950">151 days</b> to Ironman.
+          Everything Endurai knows about an athlete fits into
+          <b class="text-ink-950">two groups of numbers</b>.
         </h2>
         <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          2025 was my year: three run PBs, first triathlon, first 77 km road race.
-          Fitness — <b>CTL 70</b>, lifetime peak. Then a month on sulfasalazine,
-          and CTL crashed to 11. I couldn't even run 5 km.
+          Two groups — two questions:
+          <b class="text-ink-950">"how ready am I today?"</b> and
+          <b class="text-ink-950">"what is my training doing to me?"</b>
         </p>
-        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          That was the <b class="text-ink-950">worst moment</b>. The season with Ironman
-          in September could have been over before it started. I had to do something —
-          or just quit and skip the year. I didn't want to quit.
-        </p>
-        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          I came back in March. And the question isn't "how do I start" — I've been running
-          for years. The question is <b class="text-ink-950">how do I make the right call every
-          single day</b>: push or recover, run or skip, how long, how hard. So that CTL grows
-          from 19 to 75 by September 15 — and the arthritis doesn't come back. Because it will,
-          the moment I overload. Guaranteed.
-        </p>
-        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          There's a guy at my club. Trains 6 hours a week, runs the half-marathon an hour faster than me.
-          He's not training more — he's <b>making better calls every day</b>.
-          I was just running the plan. That's the plateau I hit long before the arthritis —
-          I just didn't see it.
-        </p>
-        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          So I built myself an AI agent. It reads my watch, knows about the arthritis,
-          remembers yesterday's HRV, and every morning tells me in plain language:
-          <span class="font-mono bg-white px-2 py-0.5 rounded border border-ink-900/10">"take it easy today, you didn't recover"</span>
-          — and explains why. That's what "making the right call" looks like for me:
-          not guessing — <b>understanding</b>.
-        </p>
-        <div class="mt-10 invite-card">
-          <div class="eyebrow mb-2">📣 And if you…</div>
-          <p class="text-lg text-ink-900/85 leading-relaxed">
-            …are stuck on a plateau and can't figure out why more hours aren't giving more results,
-            or you're <b>coming back from injury</b> and scared of breaking again,
-            or you're simply curious <b>what Ironman really is</b> and whether you could approach it
-            smartly — <b class="text-ink-950">this talk is for you too</b>. The approach is universal:
-            how to listen to your body through data.
-          </p>
+        <div class="mt-12 grid md:grid-cols-2 gap-6">
+          <div class="glossary-card">
+            <div class="abbr">🌙 Recovery metrics</div>
+            <div class="full">Measured while you sleep</div>
+            <div class="expl">
+              How ready is the body <b>today</b>? Sleep, resting heart rate, heart rate
+              variability — all captured overnight by a fitness watch, no effort required.
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">Sleep</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">RHR</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">HRV</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">→ Recovery Score</span>
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">🏃 Workout metrics</div>
+            <div class="full">Measured while you train</div>
+            <div class="expl">
+              What is training <b>doing to you</b>? Load per session, fitness vs fatigue
+              over time, how well the intensity is distributed — and even your training
+              zones, computed without a lab.
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">TSS</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">CTL / ATL / TSB</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">Polarization</span>
+              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">DFA-α1</span>
+            </div>
+          </div>
         </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="do">
-            <summary>🎬 Action</summary>
-            <div class="hint-body">Pause 3 seconds after the three numbers in the headline. Let them land. Then slowly — "2025 was my year". On the invite-card at the end, lean in: "if you're listening and you're stuck on a plateau or coming back from injury — this talk is for you".</div>
-          </details>
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"My name is Radik, I'm a backend engineer, 43, based in Novi Sad. 2025 was my year — three PBs, first triathlon, first bike race. CTL reached 70 — which is a lot for an amateur."</p>
-              <p>"Then in December reactive arthritis took me down. A month on sulfasalazine, fitness collapsed to 11 — I couldn't run 5 km. In March the drug was stopped, I started coming back. CTL is now 19. 151 days to Ironman 70.3 Belgrade. I need to get to 75. And not break again — arthritis flares up on overload."</p>
-              <p>"There's a guy at my club. Trains half as much as me, finishes an hour faster. It's not genetics. He makes decisions every day; I was running a plan. That's the plateau — the one I hit long before the injury, I just didn't see it."</p>
-              <p>"So I built an AI agent. It knows about my arthritis, reads my HRV, and every morning explains what to do today. Let me show you how it works and what it's actually given me."</p>
-            </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: Isn't this just "you lost fitness"?</p>
-              <span class="a">Post-arthritis, yes — fitness is gone. But I hit the plateau back at CTL 70. It's universal: after 2-3 years without a coach, 80% of amateurs end up there.</span>
-              <p class="q">Q: Why not hire a human coach?</p>
-              <span class="a">An online coach costs €150-300/month. Sees you once a week. The AI sees me every day, costs less. And — this matters — it <b>doesn't replace</b> a coach. It explains data. You decide.</span>
-              <p class="q">Q: What's reactive arthritis — is it a forever thing?</p>
-              <span class="a">An autoimmune reaction after an infection. For me — ankle inflammation. In remission since March, drug discontinued. Triggers: overload, lack of sleep, stress. So "don't overload him" is baked into the agent's system prompt — it takes this into account.</span>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
       </div>
     </section>
 
-    <!-- 02 DATA GAP -->
+    <!-- 02 RECOVERY METRICS · 3 -->
     <section id="s02" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-8">
           <span class="num-badge">02</span>
-          <span class="eyebrow">Problem · we all have too much data</span>
+          <span class="eyebrow">Recovery metrics · measured while you sleep</span>
         </div>
-        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Everyone has a <b class="text-ink-950">bio-lab</b> strapped to their wrist.
-          And nobody reads it.
+        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
+          Three signals, all measured in your sleep:
+          <b class="text-ink-950">sleep itself, RHR and HRV</b>.
         </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          Your watch samples heart rate every second, HRV overnight, sleep phases, SpO2, stress, temperature.
-          A terabyte of data a year. And you look at it the same way you look at a Grafana dashboard
-          nobody opens: only after something breaks.
-        </p>
-        <div class="mt-12 grid md:grid-cols-3 gap-5">
-          <div class="glossary-card">
-            <div class="abbr">Watches</div>
-            <div class="expl">Garmin / Apple Watch / Polar. Heart rate, HRV, sleep, SpO2, VO2max, readiness — 24/7.</div>
+
+        <!-- Sleep -->
+        <div class="mt-14 grid md:grid-cols-3 gap-6 items-start">
+          <div class="md:col-span-2">
+            <h3 class="text-2xl font-semibold tracking-tight">Sleep — simple and very important</h3>
+            <p class="mt-4 text-lg text-ink-900/70 leading-relaxed">
+              The first recovery metric is the most obvious one: <b class="text-ink-950">sleep
+              time and sleep quality</b>. Every fitness watch tracks both. It's the
+              foundation everything else builds on.
+            </p>
           </div>
-          <div class="glossary-card">
-            <div class="abbr">Services</div>
-            <div class="expl">Strava, Intervals.icu, TrainingPeaks. Aggregate workouts, compute load.</div>
-          </div>
-          <div class="glossary-card accent">
-            <div class="abbr">Decisions</div>
-            <div class="expl">Made by… nobody. Usually autopilot: "today's a run day, let's go".</div>
+          <div class="story-card">
+            <div class="story-tag">Fun fact</div>
+            <p class="mt-3 text-sm text-ink-900/75 leading-relaxed">
+              Elite marathon runners sleep about <b class="text-ink-950">12 hours a day</b>.
+              At a marathon you see the runners from Kenya only on the race route — and
+              nowhere else in the city. They really do go to sleep.
+            </p>
           </div>
         </div>
-        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          This gap — the <b class="text-ink-950">data-to-decision gap</b> — is exactly what AI closes.
-          It doesn't measure better. It reads what's already measured and <b>explains to you in plain language</b>
-          what to do with it.
-        </p>
 
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"Quick question — if you're wearing a watch right now, mentally raise your hand. [pause]. Now — who has actually opened their HRV chart this past week? [pause]."</p>
-              <p>"That's the answer. Everyone has the data. Nobody has the decisions. AI closes that gap — not because it's smarter than a doctor, but because it reads the data every day and talks to you in plain words."</p>
+        <!-- RHR -->
+        <div class="mt-16 pt-10 border-t border-ink-900/10">
+          <h3 class="text-2xl font-semibold tracking-tight">RHR — Resting Heart Rate</h3>
+          <p class="mt-4 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            How many times your heart beats per minute while you sleep. Every tracker can
+            measure it — no magic. If you train and add load gradually, this number
+            <b class="text-ink-950">goes down</b>: the heart works better, one beat pumps
+            more blood. And if one morning it's well above your usual — the body is
+            fighting something: fatigue, stress, a hard day.
+          </p>
+        </div>
+
+        <!-- HRV -->
+        <div class="mt-16 pt-10 border-t border-ink-900/10">
+          <h3 class="text-2xl font-semibold tracking-tight">HRV — Heart Rate Variability</h3>
+          <p class="mt-4 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            Interesting even if you don't do any sport. Your heart is
+            <b class="text-ink-950">not a metronome</b>: the time between beats is always a
+            little different — 900&nbsp;ms, then 920, then 880. That variation is HRV.
+            And here is the surprise: <b class="text-ink-950">more variation is better</b>.
+            High HRV — the body is relaxed and ready. Low HRV — it still carries
+            yesterday's stress: a hard workout, bad sleep, a rough day at work.
+          </p>
+          <div class="mt-10 grid md:grid-cols-2 gap-6">
+            <div class="hrv-side bad">
+              <div class="side-header">
+                <div class="side-label">Stressed</div>
+                <div class="side-rmssd"><b>28</b>ms RMSSD</div>
+              </div>
+              <svg class="ecg-wave" viewBox="0 0 300 80" preserveAspectRatio="none">
+                <path class="ecg-path" d="M0,40 L30,40 L35,20 L40,60 L45,30 L50,40 L90,40 L95,20 L100,60 L105,30 L110,40 L150,40 L155,20 L160,60 L165,30 L170,40 L210,40 L215,20 L220,60 L225,30 L230,40 L270,40 L275,20 L280,60 L285,30 L290,40 L300,40"/>
+              </svg>
+              <div class="gaps-label">Beat-to-beat intervals — uniform</div>
+              <div class="gaps-row">
+                <div class="gap-bar" style="width:14%">28</div>
+                <div class="gap-bar" style="width:14%">27</div>
+                <div class="gap-bar" style="width:15%">29</div>
+                <div class="gap-bar" style="width:14%">28</div>
+                <div class="gap-bar" style="width:14%">28</div>
+                <div class="gap-bar" style="width:14%">27</div>
+              </div>
+              <div class="side-caption">The heart ticks like a metronome — the body is still under load.</div>
+              <div class="verdict">Today: easy activity or rest.</div>
             </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: Doesn't Garmin already give a readiness score?</p>
-              <span class="a">It gives a 0-100 number. But a number is not a decision. It doesn't explain <b>why</b> and doesn't tie back to today's plan. AI ties it all together.</span>
+            <div class="hrv-side good">
+              <div class="side-header">
+                <div class="side-label">Recovered</div>
+                <div class="side-rmssd"><b>68</b>ms RMSSD</div>
+              </div>
+              <svg class="ecg-wave" viewBox="0 0 300 80" preserveAspectRatio="none">
+                <path class="ecg-path" d="M0,40 L22,40 L27,15 L32,65 L37,30 L42,40 L78,40 L83,15 L88,65 L93,30 L98,40 L148,40 L153,15 L158,65 L163,30 L168,40 L194,40 L199,15 L204,65 L209,30 L214,40 L266,40 L271,15 L276,65 L281,30 L286,40 L300,40"/>
+              </svg>
+              <div class="gaps-label">Beat-to-beat intervals — varying</div>
+              <div class="gaps-row">
+                <div class="gap-bar" style="width:12%">52</div>
+                <div class="gap-bar" style="width:19%">82</div>
+                <div class="gap-bar" style="width:14%">61</div>
+                <div class="gap-bar" style="width:10%">44</div>
+                <div class="gap-bar" style="width:21%">91</div>
+                <div class="gap-bar" style="width:16%">70</div>
+              </div>
+              <div class="side-caption">The heart "breathes" — the body is in balance, you can push.</div>
+              <div class="verdict">Today: a hard session is fine.</div>
             </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
+          </div>
+
+          <div class="mt-10 grid md:grid-cols-3 gap-6 items-start">
+            <div class="md:col-span-2">
+              <p class="text-lg text-ink-900/70 leading-relaxed">
+                One catch: there is <b class="text-ink-950">no "good" HRV number for
+                everyone</b>. Two healthy people can differ 3×, and both are fine. Only
+                your own baseline matters. Endurai compares every morning against your
+                personal baseline — an average of your recent HRV. To make the baseline
+                reliable, the system needs about three weeks of data at the start. The
+                answer is a simple traffic light:
+              </p>
+              <div class="mt-6 grid sm:grid-cols-3 gap-4">
+                <div class="traffic-card green">
+                  <span class="light"></span>
+                  <div class="mt-2 text-sm font-semibold text-ink-950">Green</div>
+                  <div class="mt-1 text-sm text-ink-900/65">Train hard — all good.</div>
+                </div>
+                <div class="traffic-card yellow">
+                  <span class="light"></span>
+                  <div class="mt-2 text-sm font-semibold text-ink-950">Yellow</div>
+                  <div class="mt-1 text-sm text-ink-900/65">Be careful — go easy.</div>
+                </div>
+                <div class="traffic-card red">
+                  <span class="light"></span>
+                  <div class="mt-2 text-sm font-semibold text-ink-950">Red</div>
+                  <div class="mt-1 text-sm text-ink-900/65">Reduce load today.</div>
+                </div>
+              </div>
+            </div>
+            <div class="story-card">
+              <div class="story-tag">A bit of history</div>
+              <p class="mt-3 text-sm text-ink-900/75 leading-relaxed">
+                HRV as a method was developed about <b class="text-ink-950">30 years ago in
+                a Finnish laboratory</b>. Since then it became hugely popular — first in
+                medicine, then in sport. And it works not only for recovery: the same
+                signal is used <b>during</b> the workout — more on that below.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recovery Score -->
+        <div class="mt-16 invite-card">
+          <div class="eyebrow mb-2">☀️ The morning result</div>
+          <p class="text-lg text-ink-900/85 leading-relaxed">
+            Sleep + RHR + HRV = one <b class="text-ink-950">Recovery Score from 0 to 100</b>.
+            One number each morning: ready or not.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- 03 GLOSSARY -->
+    <!-- 03 WORKOUT METRICS · 4 -->
     <section id="s03" class="relative py-24 md:py-28 border-t border-ink-900/5">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-8">
           <span class="num-badge">03</span>
-          <span class="eyebrow">Glossary · 3 minutes on the metrics</span>
+          <span class="eyebrow">Workout metrics · what training does to you</span>
         </div>
         <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Before the AI — a minute on the <b class="text-ink-950">fundamentals</b>.
-          Useful even if you don't run.
+          Load, fitness, form, intensity —
+          <b class="text-ink-950">the numbers that show where your training is taking you</b>.
         </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          These four metrics are captured by your watch. They're universal — they work for a runner,
-          a swimmer, a hockey player, or an engineer who just shipped a release.
-        </p>
-        <div class="mt-12 grid md:grid-cols-2 gap-5">
-          <div class="glossary-card">
-            <div class="abbr">HRV</div>
-            <div class="full">Heart Rate Variability</div>
-            <div class="expl">The intervals between heartbeats are <b>not equal</b>. A healthy heart "breathes" — intervals vary. High HRV = your nervous system is fine. Low HRV = stress, missed sleep, illness, overtraining. <b>The key recovery metric.</b></div>
+
+        <!-- TSS -->
+        <div class="mt-14">
+          <h3 class="text-2xl font-semibold tracking-tight">TSS — Training Stress Score</h3>
+          <p class="mt-4 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            Every workout gets one number: how hard it was. There are different algorithms
+            for different sports, but the idea is simple:
+            <b class="text-ink-950">100 points = your maximum effort for one hour</b>.
+            That makes a swim, a ride and a run comparable with each other.
+          </p>
+        </div>
+
+        <!-- CTL / ATL / TSB -->
+        <div class="mt-16 pt-10 border-t border-ink-900/10">
+          <h3 class="text-2xl font-semibold tracking-tight">CTL / ATL / TSB — Fitness, Fatigue, Form</h3>
+          <div class="mt-6 grid md:grid-cols-3 gap-5">
+            <div class="glossary-card">
+              <div class="abbr">CTL</div>
+              <div class="full">Fitness</div>
+              <div class="expl">Average TSS over the last <b>42 days</b>. Fitness grows slowly.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="abbr">ATL</div>
+              <div class="full">Fatigue</div>
+              <div class="expl">Average TSS over the last <b>7 days</b>. Fatigue comes fast.</div>
+            </div>
+            <div class="glossary-card accent">
+              <div class="abbr">TSB</div>
+              <div class="full">Form = Fitness − Fatigue</div>
+              <div class="expl">
+                <b>Very negative</b> — good training, but risky. <b>Around zero</b> — normal
+                work. <b>Positive</b> — fresh: what you want on race day.
+              </div>
+            </div>
           </div>
-          <div class="glossary-card">
-            <div class="abbr">RHR</div>
-            <div class="full">Resting Heart Rate</div>
-            <div class="expl">Measured lying down in the morning. For a trained person — 40-55. If it's 5-10 bpm above your baseline, your body is fighting something: illness, fatigue, stress. A cheap and very honest signal.</div>
+
+          <div class="mt-10 max-w-4xl">
+            <svg viewBox="0 0 700 260" class="w-full">
+              <defs>
+                <linearGradient id="ctlgrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".4"/>
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="220" x2="620" y2="220" stroke="rgba(10,14,26,0.15)" stroke-width="1"/>
+              <line x1="40" y1="20" x2="40" y2="220" stroke="rgba(10,14,26,0.15)" stroke-width="1"/>
+              <path d="M40,205 C130,200 230,185 330,155 C430,120 510,78 570,58 C595,58 610,60 620,62 L620,220 L40,220 Z" fill="url(#ctlgrad)"/>
+              <path d="M40,205 C130,200 230,185 330,155 C430,120 510,78 570,58 C595,58 610,60 620,62" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+              <rect x="560" y="20" width="60" height="200" fill="rgba(255,140,59,0.12)"/>
+              <line x1="560" y1="20" x2="560" y2="220" stroke="rgba(255,140,59,0.55)" stroke-width="1" stroke-dasharray="2,3"/>
+              <path d="M40,198 C100,185 180,155 260,120 C340,85 400,55 470,45 C510,42 550,55 580,65 C600,68 615,72 620,74" fill="none" stroke="#ff8c3b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="470" cy="45" r="4" fill="#ff8c3b"/>
+              <text x="478" y="39" font-family="JetBrains Mono" font-size="10" fill="#d84c00" font-weight="700">peak fatigue</text>
+              <text x="575" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#15803d" font-weight="700">TSB &gt; 0</text>
+              <text x="575" y="101" text-anchor="middle" font-family="Inter" font-size="10" fill="rgba(10,14,26,0.55)">fresh, ready</text>
+              <line x1="620" y1="30" x2="620" y2="220" stroke="rgba(34,197,94,0.55)" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <circle cx="620" cy="62" r="7" fill="#16a34a"/>
+              <text x="608" y="55" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#15803d" font-weight="700">RACE</text>
+              <text x="608" y="69" text-anchor="end" font-family="Inter" font-size="11" fill="rgba(10,14,26,0.6)">peak form</text>
+              <path d="M562,205 L562,211 M562,208 L618,208 M618,205 L618,211" stroke="#d84c00" stroke-width="1.5" fill="none"/>
+              <text x="590" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#d84c00" font-weight="700">taper · 2w</text>
+              <circle cx="50" cy="30" r="5" fill="#8b5cf6"/>
+              <text x="62" y="34" font-family="Inter" font-size="12" fill="rgba(10,14,26,0.75)">CTL (fitness, 42 days)</text>
+              <circle cx="240" cy="30" r="5" fill="#ff8c3b"/>
+              <text x="252" y="34" font-family="Inter" font-size="12" fill="rgba(10,14,26,0.75)">ATL (fatigue, 7 days)</text>
+              <text x="40" y="240" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">t-90</text>
+              <text x="320" y="240" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">t-45</text>
+              <text x="620" y="240" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">race</text>
+            </svg>
           </div>
-          <div class="glossary-card">
-            <div class="abbr">TSS</div>
-            <div class="full">Training Stress Score</div>
-            <div class="expl">An integral of intensity × duration. An easy 30 min run = 30 TSS. A 10K race = 100+ TSS. You need it to put a number on "how much load I took today".</div>
-          </div>
-          <div class="glossary-card">
-            <div class="abbr">CTL / ATL / TSB</div>
-            <div class="full">Fitness · Fatigue · Form</div>
-            <div class="expl"><b>CTL</b> — how fit you are (42-day rolling average of TSS). <b>ATL</b> — how tired you are (7-day). <b>TSB = CTL − ATL</b> — freshness. Negative = tired. Zero = working. Positive = fresh, ready to race.</div>
+
+          <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            The whole strategy in three numbers:
+            <b class="text-ink-950">fitness up, fatigue under control, form positive on
+            race day</b>.
+          </p>
+        </div>
+
+        <!-- Polarization -->
+        <div class="mt-16 pt-10 border-t border-ink-900/10">
+          <h3 class="text-2xl font-semibold tracking-tight">Polarization Index — the Norwegian method</h3>
+          <div class="mt-6 grid md:grid-cols-3 gap-6 items-start">
+            <div class="md:col-span-2">
+              <div class="rounded-2xl border border-ink-900/10 bg-white overflow-hidden">
+                <div class="flex h-16 text-center text-xs font-mono">
+                  <div class="flex flex-col items-center justify-center bg-emerald-50/80 border-r border-ink-900/5" style="width:80%">
+                    <div class="text-emerald-700 font-semibold">~80% low intensity</div>
+                    <div class="text-ink-900/50 mt-0.5">slow · long · for hours</div>
+                  </div>
+                  <div class="flex flex-col items-center justify-center bg-amber-50/80 border-r border-ink-900/5" style="width:6%">
+                    <div class="text-amber-700 font-semibold">gray</div>
+                  </div>
+                  <div class="flex flex-col items-center justify-center bg-rose-100/80" style="width:14%">
+                    <div class="text-rose-700 font-semibold">high</div>
+                    <div class="text-ink-900/50 mt-0.5">very hard</div>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-6 text-lg text-ink-900/70 leading-relaxed">
+                About <b class="text-ink-950">80% of training is low intensity</b>, the rest
+                is very high intensity — and almost nothing in the middle, the so-called
+                <b class="text-ink-950">gray zone</b>. Endurai tracks this as the
+                Polarization Index: how close the training split is to 80/20, and how much
+                time is wasted in the gray zone.
+              </p>
+            </div>
+            <div class="story-card">
+              <div class="story-tag">The story</div>
+              <p class="mt-3 text-sm text-ink-900/75 leading-relaxed">
+                Early 2000s: athletes from <b class="text-ink-950">Norway</b> dominate
+                endurance sport — cross-country skiing, biathlon and more. A sports
+                scientist from the USA came to watch their training, expecting elite
+                athletes to push hard in every session. He was very surprised: almost all their
+                training was slow and long. He published papers about it, and the
+                approach spread to every endurance sport — today it's known as the
+                <b class="text-ink-950">Norwegian method</b>.
+              </p>
+            </div>
           </div>
         </div>
-        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          These four are the <b class="text-ink-950">vocabulary of the conversation</b> between you and your body.
-          The agent reads them every morning and says: "yesterday you did 120 TSS, HRV dropped 15%,
-          RHR +8 → <b>don't push too hard today</b>." That's it.
-        </p>
 
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"Four words. HRV, resting HR, TSS, CTL/ATL/TSB. I'll explain each in 3 minutes, and the rest of the talk will make a lot more sense."</p>
-              <p>"The main takeaway: HRV isn't 'heart rate'. It's a signal of your nervous system. If your HRV in the morning is 15-20% below your baseline — that's a flag. Even if you're not a runner — don't pick a fight with your boss in a meeting today. Postpone the hard conversation."</p>
+        <!-- DFA-alpha1 -->
+        <div class="mt-16 pt-10 border-t border-ink-900/10">
+          <h3 class="text-2xl font-semibold tracking-tight">HRV again — finding your zones without a lab</h3>
+          <p class="mt-4 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            To calculate TSS and the other numbers correctly, an athlete needs
+            <b class="text-ink-950">training zones</b>. The classic way to find them is lab
+            testing — a mask, lactate from your finger, in a clinic. Expensive, and not
+            close to home. HRV helps here again — but this time
+            <b class="text-ink-950">during the workout</b>, not in sleep.
+          </p>
+          <p class="mt-4 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            The metric is called <b class="text-ink-950">DFA-α1</b>. In simple words: it
+            looks at how "organized" your heartbeats become while you ride or run. Easy
+            effort — the beats are chaotic, and that's good. As the effort grows, the
+            beats become more ordered, and DFA-α1 goes down.
+          </p>
+
+          <div class="mt-10 grid md:grid-cols-3 gap-5">
+            <div class="rounded-2xl border-2 border-accent-400 bg-accent-50/40 p-6" style="background:#fff7ed66">
+              <span class="font-mono text-3xl font-bold text-accent-600">α1 ≈ 0.75</span>
+              <div class="mt-2 text-sm font-semibold text-ink-950">First threshold · aerobic</div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                Below it — the easy zone, pure aerobic: the border of your 80% low-intensity
+                training. The fastest pace you can hold for a very long time. Or even simpler:
+                <b class="text-ink-950">the pace where you can still run and talk</b>.
+              </p>
             </div>
-          </details>
-          <details class="do">
-            <summary>🎬 Action</summary>
-            <div class="hint-body">Linger on the HRV card longest. It sets up section 04.</div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
+            <div class="rounded-2xl border border-ink-900/10 bg-amber-50/60 p-6">
+              <span class="font-mono text-3xl font-bold text-amber-600">gray zone</span>
+              <div class="mt-2 text-sm font-semibold text-ink-950">Between the thresholds</div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                The same zone the Norwegians avoid: too hard to be easy, too easy to be
+                hard. Time spent here is mostly wasted.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
+              <span class="font-mono text-3xl font-bold text-rose-600">α1 ≈ 0.5</span>
+              <div class="mt-2 text-sm font-semibold text-ink-950">Second threshold · anaerobic</div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                Above it — the hard zone, where fatigue comes fast. The hardest pace you can
+                hold for about one hour. Or even simpler:
+                <b class="text-ink-950">the pace where you can't talk anymore, only breathe</b>.
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+            So from one normal workout, without any lab, Endurai can estimate both
+            thresholds and <b class="text-ink-950">build your zones</b>. And the same HRV
+            signal gives two more metrics:
+          </p>
+
+          <div class="mt-6 grid md:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-ink-900/10 bg-gradient-to-br from-violet-50 to-white p-6">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-2xl font-bold text-violet-600">Ra</span>
+                <span class="text-sm font-semibold text-ink-950">Readiness</span>
+              </div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                During the warm-up: your power (bike) or speed (run) at the same HRV level,
+                compared with your baseline. More power at the same effort — well recovered.
+                Less — still tired. A recovery check from the <b class="text-ink-950">first
+                15 minutes of the workout</b>, not from sleep.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-ink-900/10 bg-gradient-to-br from-violet-50 to-white p-6">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-2xl font-bold text-violet-600">Da</span>
+                <span class="text-sm font-semibold text-ink-950">Durability</span>
+              </div>
+              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
+                First half vs second half of a long workout. Same power at the same effort
+                in the second half — endurance is strong. If it drops — fatigue is coming.
+                This is what decides long races: <b class="text-ink-950">not your top speed,
+                but how long you keep it</b>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="mt-16 rounded-2xl p-8 md:p-10 bg-gradient-to-br from-accent-500/10 via-violet-500/10 to-violet-600/10 border border-accent-500/30 text-center">
+          <div class="eyebrow mb-3">All the metrics, in one sentence</div>
+          <p class="text-2xl md:text-3xl font-semibold tracking-tight text-ink-950">
+            Sleep like a Kenyan. Move slowly like a Norwegian.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- 04 HRV DEEP -->
+    <!-- 04 TRENDS · 5 -->
     <section id="s04" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-8">
           <span class="num-badge">04</span>
-          <span class="eyebrow">HRV · the most useful metric nobody looks at</span>
+          <span class="eyebrow">Where the industry is going</span>
         </div>
         <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          HRV isn't "heart rate". It's a <b class="text-ink-950">signal from your nervous system</b>.
+          Two big trends: <b class="text-ink-950">personalization</b> and
+          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">AI</span>.
         </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          The intervals between heartbeats are different. In a healthy, recovered person those
-          intervals vary naturally — breathing, the vagus nerve, the parasympathetic system are all
-          working. In a tired, sick, stressed person the heart ticks <b>evenly</b>. That's bad.
-          It means the body is in "survival" mode, not "living" mode.
-        </p>
+
         <div class="mt-12 grid md:grid-cols-2 gap-6">
-          <div class="hrv-side bad">
-            <div class="side-header">
-              <div class="side-label">Tired</div>
-              <div class="side-rmssd"><b>28</b>ms RMSSD</div>
+          <div class="glossary-card">
+            <div class="abbr">1 · Personalization</div>
+            <div class="full">The average athlete does not exist</div>
+            <div class="expl">
+              A single training plan does not fit everyone. Classic plans are made for the
+              <b>average athlete</b> — but everyone is different: age, history, sleep, work,
+              stress. So the system should collect your data, find your own patterns, and
+              <b>correct the plan every single day</b> — not one plan for a year, but a plan
+              that adapts to you.
             </div>
-            <svg class="ecg-wave" viewBox="0 0 300 80" preserveAspectRatio="none">
-              <path class="ecg-path" d="M0,40 L30,40 L35,20 L40,60 L45,30 L50,40 L90,40 L95,20 L100,60 L105,30 L110,40 L150,40 L155,20 L160,60 L165,30 L170,40 L210,40 L215,20 L220,60 L225,30 L230,40 L270,40 L275,20 L280,60 L285,30 L290,40 L300,40"/>
-            </svg>
-            <div class="gaps-label">R-R intervals — uniform</div>
-            <div class="gaps-row">
-              <div class="gap-bar" style="width:14%">28</div>
-              <div class="gap-bar" style="width:14%">27</div>
-              <div class="gap-bar" style="width:15%">29</div>
-              <div class="gap-bar" style="width:14%">28</div>
-              <div class="gap-bar" style="width:14%">28</div>
-              <div class="gap-bar" style="width:14%">27</div>
-            </div>
-            <div class="side-caption">Heart ticks like a metronome — parasympathetic is suppressed.</div>
-            <div class="verdict">Today: easy activity or rest.</div>
           </div>
-          <div class="hrv-side good">
-            <div class="side-header">
-              <div class="side-label">Recovered</div>
-              <div class="side-rmssd"><b>68</b>ms RMSSD</div>
+          <div class="glossary-card accent">
+            <div class="abbr">2 · AI</div>
+            <div class="full">From numbers to decisions</div>
+            <div class="expl">
+              Charts don't decide for you. <b>A number is not a decision.</b> Every morning
+              the athlete has real questions: HRV is yellow — do the intervals or not?
+              Slept 5 hours — skip or go easy? A human answers because he knows <b>you</b>.
+              LLMs are good at exactly this: numbers + your context → a clear answer in
+              normal human words.
             </div>
-            <svg class="ecg-wave" viewBox="0 0 300 80" preserveAspectRatio="none">
-              <path class="ecg-path" d="M0,40 L22,40 L27,15 L32,65 L37,30 L42,40 L78,40 L83,15 L88,65 L93,30 L98,40 L148,40 L153,15 L158,65 L163,30 L168,40 L194,40 L199,15 L204,65 L209,30 L214,40 L266,40 L271,15 L276,65 L281,30 L286,40 L300,40"/>
-            </svg>
-            <div class="gaps-label">R-R intervals — varying</div>
-            <div class="gaps-row">
-              <div class="gap-bar" style="width:12%">52</div>
-              <div class="gap-bar" style="width:19%">82</div>
-              <div class="gap-bar" style="width:14%">61</div>
-              <div class="gap-bar" style="width:10%">44</div>
-              <div class="gap-bar" style="width:21%">91</div>
-              <div class="gap-bar" style="width:16%">70</div>
-            </div>
-            <div class="side-caption">Heart "breathes" — body is in balance, you can push.</div>
-            <div class="verdict">Today: a hard session is fine.</div>
           </div>
         </div>
-        <div class="mt-10 invite-card">
-          <div class="eyebrow mb-2">💡 What to do with this — even if you don't run</div>
-          <p class="text-lg text-ink-900/85 leading-relaxed">
-            Open your watch app, find the HRV chart. Note your "baseline" for the week.
-            If in the morning your HRV is <b>15-20% below baseline</b> — it's not a coincidence.
-            It's a signal: bad sleep, a cold, stress, alcohol. <b class="text-ink-950">Don't push yourself today</b> —
-            not in the gym, not in a tough presentation, not in an argument with the CEO. Rest. Your body will thank you.
-          </p>
-        </div>
 
-        <!-- Level 2: HRV DURING training · DFA-alpha1 -->
-        <div class="mt-20 pt-10 border-t border-ink-900/10">
-          <div class="flex items-center gap-3 mb-6">
-            <span class="text-xs font-mono tracking-widest text-accent-600 uppercase">04 · part 2</span>
-            <span class="eyebrow">And now — HRV <b class="text-ink-950">during the workout</b></span>
-          </div>
-          <h3 class="text-2xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
-            Resting HRV tells me <span class="text-ink-900/60">"am I ready today?"</span><br/>
-            DFA-α1 tells me <b class="text-ink-950">"what zone am I in right now?"</b>
-          </h3>
-          <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-            Same HRV, but not resting at night — computed <b>during the workout</b>. From the R-R
-            intervals I compute <b class="text-ink-950">DFA-α1</b> (detrended fluctuation analysis,
-            short-scale exponent). One number that tells me how "hard" the work is right now
-            for my nervous system.
-          </p>
-
-          <div class="mt-6 inline-flex items-center gap-2 text-sm font-mono px-3 py-2 rounded-lg bg-accent-50 text-accent-700 border border-accent-200">
-            <span>⚠️</span>
-            <span>Requires a <b>chest strap</b> (Garmin HRM-Pro, Polar H10). Wrist optical can't deliver R-R precision.</span>
-          </div>
-
-          <!-- three thresholds -->
-          <div class="mt-10 grid md:grid-cols-3 gap-5">
-            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
-              <div class="flex items-baseline gap-2">
-                <span class="font-mono text-3xl font-bold text-emerald-600">α1 &gt; 1.0</span>
-              </div>
-              <div class="mt-2 text-sm font-semibold text-ink-950">Easy aerobic · Z1-Z2</div>
-              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-                Parasympathetic is still active, heart "breathes". This is where you burn fat and
-                build the base. At this intensity you can go <b>long and often</b> without penalty.
-              </p>
-            </div>
-            <div class="rounded-2xl border-2 border-accent-400 bg-accent-50/40 p-6">
-              <div class="flex items-baseline gap-2">
-                <span class="font-mono text-3xl font-bold text-accent-700">α1 ≈ 0.75</span>
-              </div>
-              <div class="mt-2 text-sm font-semibold text-ink-950">HRVT1 · aerobic threshold (AeT)</div>
-              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-                Transition from fat to carbohydrate metabolism. Classic "zone 2/3".
-                Corresponds to LT1 — still manageable for a while, but getting hard.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
-              <div class="flex items-baseline gap-2">
-                <span class="font-mono text-3xl font-bold text-rose-600">α1 ≈ 0.50</span>
-              </div>
-              <div class="mt-2 text-sm font-semibold text-ink-950">HRVT2 · anaerobic threshold (LT2)</div>
-              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-                Parasympathetic is fully off. Above this you're burning into reserves. On a 70.3,
-                most of the race is <b>just below HRVT2</b> — go above and you blow up.
-              </p>
-            </div>
-          </div>
-
-          <!-- Ra / Da -->
-          <div class="mt-6 grid md:grid-cols-2 gap-5">
-            <div class="rounded-2xl border border-ink-900/10 bg-gradient-to-br from-violet-50 to-white p-6">
-              <div class="flex items-center gap-3">
-                <span class="font-mono text-2xl font-bold text-violet-700">Ra</span>
-                <span class="text-sm font-semibold text-ink-950">Readiness · %</span>
-              </div>
-              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-                From the first 15 minutes of warm-up I look at what power (on the bike) or pace
-                (in running) corresponds to stable α1. Compared against the 14-day baseline.
-                <b class="text-ink-950">Ra &gt; +5%</b> — fresh, <b>&lt; −5%</b> — under-recovered.
-              </p>
-            </div>
-            <div class="rounded-2xl border border-ink-900/10 bg-gradient-to-br from-violet-50 to-white p-6">
-              <div class="flex items-center gap-3">
-                <span class="font-mono text-2xl font-bold text-violet-700">Da</span>
-                <span class="text-sm font-semibold text-ink-950">Durability · %</span>
-              </div>
-              <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-                Compares α1 in the first half vs the second half of a long workout (≥40 min).
-                If toward the end you hit the same α1 at <b>lower</b> power — legs are gone.
-                This is the key metric for long-distance: <b class="text-ink-950">Ironman is won by whoever's Da doesn't fall</b>.
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 rounded-xl bg-ink-950/[0.03] border border-ink-900/5 px-5 py-4 font-mono text-xs text-ink-900/70 leading-relaxed">
-            <span class="text-accent-600">pipeline:</span>
-            FIT file from watch → R-R intervals → artifact correction (Lipponen&nbsp;&amp;&nbsp;Tarvainen 2019) →
-            2-min sliding window → DFA-α1 timeseries → linear interpolation of HR at α1=0.75 and α1=0.50 →
-            HRVT1 / HRVT2 in bpm and power
-          </div>
-
-          <p class="mt-6 text-base text-ink-900/65 max-w-3xl leading-relaxed italic">
-            Gronwald 2020 showed α1 tracks intensity linearly. Rogers 2021 — that the thresholds
-            α1=0.75 and 0.5 match the lactate thresholds within measurement error.
-            Elegant: instead of a painful lactate blood draw — a single chest strap.
-          </p>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"This is what the heartbeats of a tired person look like, and a recovered one. Tired — uniform. Recovered — varies."</p>
-              <p>"This isn't biohacker nonsense. NASA, the military, Olympic teams — they all track HRV. And now — your watch does too. Just open the chart."</p>
-              <p>"Most important point. If your HRV is down today — don't try to solve big problems. Postpone the hard conversation. Your body is saying 'I don't have the capacity'. Listen."</p>
-            </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: Which watches measure HRV?</p>
-              <span class="a">Garmin at night (Body Battery / HRV status), Apple Watch (Breathe, Mindfulness), Whoop, Oura ring. Any with an optical heart rate sensor.</span>
-              <p class="q">Q: What's the normal range?</p>
-              <span class="a">It's individual. Men 25-45 typically run 30-70ms RMSSD. What matters is NOT the absolute value but the <b>deviation from your weekly/monthly baseline</b>.</span>
-              <p class="q">Q: Why doesn't the wrist work?</p>
-              <span class="a">Optical sensors "smooth" the signal and lose milliseconds between beats. DFA-α1 is computed from R-R with millisecond accuracy. You need ECG contact — only a chest strap delivers that.</span>
-              <p class="q">Q: Why bother with the lactate test then?</p>
-              <span class="a">For elite sport — still the gold standard. But for amateurs, α1 thresholds match within ±5 bpm. For everyday decisions — that's enough.</span>
-            </div>
-          </details>
-          <details class="say">
-            <summary>🎤 Say · part 2 (DFA-α1)</summary>
-            <div class="hint-body">
-              <p>"Resting HRV is the morning question: am I ready today. Then there's HRV during the workout itself. From the same R-R intervals we compute one number — DFA-α1."</p>
-              <p>"It's essentially 'how hard is this work for the nervous system right now'. Above 1.0 — you're cruising. Around 0.75 — aerobic threshold. Around 0.5 — anaerobic, you're burning into reserves."</p>
-              <p>"Here's what's beautiful: to find your thresholds before, you had to go to a lab and get your fingers pricked for lactate. Now — strap on a chest strap, run 40 minutes, the agent computes everything. For free."</p>
-              <p>"Ra and Da are derivatives of α1. Ra — am I fresh today, from the warm-up. Da — did my legs die toward the end of the long session. For Ironman that's critical: the winner is whoever's durability doesn't fall."</p>
-            </div>
-          </details>
-          <details class="sources">
-            <summary>🔗 Sources (DFA-α1)</summary>
-            <div class="hint-body">
-              <p>Gronwald et al. 2020 — "DFA-α1 as an intensity biomarker in exercise"</p>
-              <p>Rogers et al. 2021 — "DFA-α1 as a non-invasive method for aerobic/anaerobic threshold detection"</p>
-              <p>Lipponen &amp; Tarvainen 2019 — artifact correction for R-R</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
+        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
+          Endurai is these two trends put together:
+          <b class="text-ink-950">your data + your context → a clear decision every day</b>,
+          in plain words.
+        </p>
       </div>
     </section>
 
-    <!-- ZONES + PROGRESS intermission -->
-    <section id="s-zones" class="relative py-24 md:py-28 border-t border-ink-900/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-xs font-mono tracking-widest text-accent-600 uppercase">04 → 05 · zones</span>
-          <span class="eyebrow">From thresholds to <b class="text-ink-950">living</b> training zones</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          The zones you train in
-          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">must change</span>.
-          Otherwise you're running like it's 3 months ago.
-        </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          DFA-α1 thresholds (or classical ramp-test ones) turn into <b class="text-ink-950">5-7 intensity zones</b> —
-          Z1 recovery, Z2 aerobic base, Z3 tempo, Z4 threshold, Z5 VO2max. Each zone has its own
-          physiological purpose. A structured training week is a <b>mix</b> of zones, and hitting
-          the right one matters — otherwise the session goes nowhere useful.
-        </p>
-
-        <!-- zones strip -->
-        <div class="mt-10 rounded-2xl border border-ink-900/10 bg-white overflow-hidden">
-          <div class="grid grid-cols-5 text-center">
-            <div class="py-4 px-2 bg-emerald-50/70 border-r border-ink-900/5">
-              <div class="font-mono text-xs text-emerald-700 font-semibold">Z1</div>
-              <div class="text-[11px] text-ink-900/60 mt-1">recovery</div>
-            </div>
-            <div class="py-4 px-2 bg-lime-50/70 border-r border-ink-900/5">
-              <div class="font-mono text-xs text-lime-700 font-semibold">Z2</div>
-              <div class="text-[11px] text-ink-900/60 mt-1">base · fat</div>
-            </div>
-            <div class="py-4 px-2 bg-amber-50/80 border-r border-ink-900/5">
-              <div class="font-mono text-xs text-amber-700 font-semibold">Z3</div>
-              <div class="text-[11px] text-ink-900/60 mt-1">tempo</div>
-            </div>
-            <div class="py-4 px-2 bg-orange-100/80 border-r border-ink-900/5">
-              <div class="font-mono text-xs text-orange-700 font-semibold">Z4</div>
-              <div class="text-[11px] text-ink-900/60 mt-1">threshold</div>
-            </div>
-            <div class="py-4 px-2 bg-rose-100/80">
-              <div class="font-mono text-xs text-rose-700 font-semibold">Z5</div>
-              <div class="text-[11px] text-ink-900/60 mt-1">VO2max</div>
-            </div>
-          </div>
-        </div>
-
-        <p class="mt-10 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          Problem: zones <b class="text-ink-950">go stale</b>. You progress — thresholds move up.
-          If you don't update them, your "easy Z2" becomes a hard Z3, and your "hard Z4" drops
-          into junk-effort Z3. The agent <b>keeps zones always current</b> — and does it two ways.
-        </p>
-
-        <!-- two approaches -->
-        <div class="mt-8 grid md:grid-cols-2 gap-5">
-          <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-[10px] font-mono tracking-widest uppercase text-ink-900/50">approach 1 · classic</span>
-            </div>
-            <h3 class="text-xl font-semibold text-ink-950">Ramp test</h3>
-            <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-              A short, brutal protocol: 6-minute stages, HR/power climbs until
-              <b class="text-ink-950">failure</b>. The last 20 minutes determine LTHR (running)
-              or FTP (cycling). Accurate, but painful — done every <b>6-8 weeks</b>.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">gold standard</span>
-              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">every 6-8 weeks</span>
-              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-rose-50 text-rose-700">you suffer</span>
-            </div>
-            <div class="mt-5 pt-4 border-t border-ink-900/5 text-xs font-mono text-ink-900/50">
-              MCP: <code class="text-accent-700">create_ramp_test_tool</code> → agent generates protocol → pushes to watch
-            </div>
-          </div>
-
-          <div class="rounded-2xl border-2 border-accent-400 bg-accent-50/30 p-6">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-[10px] font-mono tracking-widest uppercase text-accent-700">approach 2 · passive</span>
-            </div>
-            <h3 class="text-xl font-semibold text-ink-950">DFA-α1 from a regular workout</h3>
-            <p class="mt-3 text-sm text-ink-900/70 leading-relaxed">
-              After every long session of 40+ min with a chest strap — the agent pulls the
-              α1 timeseries from the FIT file and <b class="text-ink-950">computes current HRVT1 / HRVT2</b>.
-              No special effort: you just live and train — zones update themselves.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">passive</span>
-              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-ink-900/5 text-ink-900/60">every week</span>
-              <span class="text-[11px] font-mono px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">zero extra effort</span>
-            </div>
-            <div class="mt-5 pt-4 border-t border-accent-900/10 text-xs font-mono text-ink-900/50">
-              MCP: <code class="text-accent-700">get_activity_hrv</code> → HRVT1/HRVT2 → <code class="text-accent-700">update_zones</code> → push to Intervals.icu
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 rounded-xl bg-emerald-50/50 border border-emerald-200/50 px-5 py-3 text-sm text-emerald-900/80">
-          ⚡ Your watch zones are <b>always fresh</b>. Every workout is calibrated to your <b>current</b> fitness, not "fitness from three months ago".
-        </div>
-
-        <!-- PROGRESS block -->
-        <div class="mt-20 pt-10 border-t border-ink-900/10">
-          <div class="flex items-center gap-3 mb-6">
-            <span class="text-xs font-mono tracking-widest text-violet-600 uppercase">progress</span>
-            <span class="eyebrow text-violet-600">How to see you're <b class="text-ink-950">really</b> progressing</span>
-          </div>
-          <h3 class="text-2xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
-            Real progress is when
-            <b class="text-ink-950">same heart rate</b>, but
-            <span class="bg-gradient-to-r from-violet-600 to-accent-600 text-transparent bg-clip-text">faster</span>.
-          </h3>
-          <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-            Speed is a noisy metric: depends on wind, terrain, tiredness, mood.
-            But <b class="text-ink-950">efficiency = speed / heart rate</b> — that's honest. If it grows,
-            it means your heart pumps more oxygen per beat. Your aerobic base is thickening.
-            That's adaptation — the foundation you absolutely need to get anywhere on a 70.3.
-          </p>
-
-          <p class="mt-4 text-base text-ink-900/60 max-w-3xl leading-relaxed">
-            Here's something important: the agent already has <b class="text-ink-950">more than 3 years</b> of my training.
-            Every run, every HR sample — in the database. Which means the agent compares me not to "last month",
-            but to myself <b>at the start, 18 months ago, a year ago, three months ago</b>. The trend is visible on a real horizon.
-          </p>
-
-          <!-- before/after activity cards -->
-          <div class="mt-10 grid md:grid-cols-2 gap-5">
-            <div class="rounded-2xl border border-ink-900/10 bg-white p-6">
-              <div class="flex items-center justify-between">
-                <div class="text-xs font-mono tracking-widest uppercase text-ink-900/50">when I was starting out</div>
-                <div class="text-[11px] font-mono text-ink-900/40">Sep 2022 · 3.5 years ago</div>
-              </div>
-              <div class="mt-3 text-base font-semibold text-ink-950">Long run · 12 km</div>
-              <div class="mt-5 grid grid-cols-3 gap-3">
-                <div>
-                  <div class="text-[10px] font-mono uppercase text-ink-900/40">HR avg</div>
-                  <div class="text-2xl font-semibold text-ink-950 mt-1">145</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-mono uppercase text-ink-900/40">Pace</div>
-                  <div class="text-2xl font-semibold text-ink-950 mt-1">5:45</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-mono uppercase text-ink-900/40">EF</div>
-                  <div class="text-2xl font-semibold text-ink-900/50 mt-1">1.35</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border-2 border-violet-400 bg-gradient-to-br from-violet-50 to-white p-6">
-              <div class="flex items-center justify-between">
-                <div class="text-xs font-mono tracking-widest uppercase text-violet-700">today</div>
-                <div class="text-[11px] font-mono text-violet-700/60">Apr 17, 2026</div>
-              </div>
-              <div class="mt-3 text-base font-semibold text-ink-950">Long run · 12 km</div>
-              <div class="mt-5 grid grid-cols-3 gap-3">
-                <div>
-                  <div class="text-[10px] font-mono uppercase text-ink-900/40">HR avg</div>
-                  <div class="text-2xl font-semibold text-ink-950 mt-1">145</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-mono uppercase text-ink-900/40">Pace</div>
-                  <div class="text-2xl font-semibold text-violet-700 mt-1">4:55</div>
-                </div>
-                <div>
-                  <div class="text-[10px] font-mono uppercase text-ink-900/40">EF</div>
-                  <div class="text-2xl font-semibold text-violet-700 mt-1">1.59 <span class="text-xs">↑18%</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="mt-8 text-base text-ink-900/65 max-w-3xl leading-relaxed">
-            Heart rate — same. Pace — <b class="text-ink-950">50 seconds faster</b> per kilometre. Efficiency +18% over three and a half years.
-            That's progress — not "I ran 5 km in 22 minutes because I slept well and wore new shoes".
-          </p>
-
-          <div class="mt-6 rounded-xl bg-ink-950/[0.03] border border-ink-900/5 px-5 py-4 font-mono text-xs text-ink-900/70 leading-relaxed">
-            <span class="text-accent-600">MCP:</span>
-            <code class="text-accent-700">get_efficiency_trend(sport='run', days=1200)</code>
-            — agent builds the EF trend over the full history (3+ years) and spots it itself:
-            "speed plateaued this month, but EF keeps growing — base is getting stronger, it's a <b class="text-ink-900">good</b> plateau".
-          </div>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"HRV thresholds turn into zones. Five to seven intensity bands, from recovery jog to VO2max. Each zone has its own adaptation target."</p>
-              <p>"The main problem with zones is they go stale. Your LTHR shifts by 5 bpm — and what was 'easy zone 2' becomes 'hard zone 3'. You think you're following the plan, but your body is getting the wrong load."</p>
-              <p>"So zones have to be kept alive. Classic route — ramp test every two months. But it's painful, and people skip it. I added a second path: from every long run with a chest strap, the agent pulls α1 thresholds and silently updates zones in Intervals.icu. You just live and train — zones stay current."</p>
-              <p>"Now, on progress. Everyone looks at 5K time or pace. But those lie: you might have slept well, had a tailwind. The honest metric is EF, efficiency. Speed divided by heart rate. If at the same heart rate you're running faster — your heart is pumping more blood per beat. That's physiological adaptation, the bedrock of endurance."</p>
-              <p>"Example from my own history. The agent has more than 3 years of data on me. Three and a half years ago, HR 145 was a 5:45/km pace. Today HR 145 — 4:55. Heart rate the same. Pace 50 seconds faster. EF up 18%. That's progress you don't see day to day — but on a long horizon it's bulletproof."</p>
-            </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: Is a ramp test more accurate than DFA-α1?</p>
-              <span class="a">Yes, at a single point in time. But ramp test every two months + drift = stale. DFA-α1 is less precise per measurement, but updates weekly, so the aggregate picture is fresher. Ideally — both.</span>
-              <p class="q">Q: Why EF and not just pace?</p>
-              <span class="a">Pace depends on external conditions. EF is normalized to heart rate — a physiological signal. Growing EF = growing capillary density, stroke volume, mitochondrial density. It <b>can't be faked</b> with mood.</span>
-              <p class="q">Q: Does this work for cycling?</p>
-              <span class="a">Yes, even cleaner — power/HR instead of speed/HR. In code that's <code>get_efficiency_trend(sport='bike')</code>; it also computes Pa:Hr decoupling separately — how power drifts from HR in the second half of the session.</span>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 05 CTL/ATL -->
+    <!-- 05 UNDER THE HOOD · 6 -->
     <section id="s05" class="relative py-24 md:py-28 border-t border-ink-900/5">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-8">
           <span class="num-badge">05</span>
-          <span class="eyebrow">Fitness − Fatigue = Form</span>
+          <span class="eyebrow">Under the hood · how it's built</span>
         </div>
         <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          How to peak on the right day:
-          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">ramp + taper</span>.
+          One pipeline: <b class="text-ink-950">from the watch to a chat message</b>.
         </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          The body grows through supercompensation: you load → recover → come back stronger.
-          The Banister model puts a shape on this: <b>form = fitness − fatigue</b>.
-          The job of a training block is <b class="text-ink-950">to bank fitness without letting fatigue overshoot</b>.
-        </p>
-        <div class="mt-10 max-w-4xl">
-          <svg viewBox="0 0 700 260" class="w-full">
-            <defs>
-              <linearGradient id="ctlgrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".4"/>
-                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <!-- axes (end at race — chart is empty past the race) -->
-            <line x1="40" y1="220" x2="620" y2="220" stroke="rgba(10,14,26,0.15)" stroke-width="1"/>
-            <line x1="40" y1="20" x2="40" y2="220" stroke="rgba(10,14,26,0.15)" stroke-width="1"/>
-            <!-- CTL (fitness, 42d): smooth monotonic rise through base → build, peak ~1w into taper, slight dip at race day -->
-            <path d="M40,205 C130,200 230,185 330,155 C430,120 510,78 570,58 C595,58 610,60 620,62 L620,220 L40,220 Z" fill="url(#ctlgrad)"/>
-            <path d="M40,205 C130,200 230,185 330,155 C430,120 510,78 570,58 C595,58 610,60 620,62" fill="none" stroke="#8b5cf6" stroke-width="3"/>
-            <!-- taper band: last 2 weeks before race -->
-            <rect x="560" y="20" width="60" height="200" fill="rgba(255,140,59,0.12)"/>
-            <line x1="560" y1="20" x2="560" y2="220" stroke="rgba(255,140,59,0.55)" stroke-width="1" stroke-dasharray="2,3"/>
-            <!-- ATL (fatigue, 7d): smooth curve, rises above CTL during build, peaks ~3w before race, then descends through taper to below CTL at race day (positive TSB = peak form). -->
-            <path d="M40,198 C100,185 180,155 260,120 C340,85 400,55 470,45 C510,42 550,55 580,65 C600,68 615,72 620,74" fill="none" stroke="#ff8c3b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
-            <!-- ATL peak marker -->
-            <circle cx="470" cy="45" r="4" fill="#ff8c3b"/>
-            <text x="478" y="39" font-family="JetBrains Mono" font-size="10" fill="#d84c00" font-weight="700">peak ATL</text>
-            <!-- TSB > 0 annotation: ATL below CTL in taper = positive Training Stress Balance -->
-            <text x="575" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#15803d" font-weight="700">TSB &gt; 0</text>
-            <text x="575" y="101" text-anchor="middle" font-family="Inter" font-size="10" fill="rgba(10,14,26,0.55)">fresh, ready</text>
-            <!-- race marker at right edge (chart ends here) -->
-            <line x1="620" y1="30" x2="620" y2="220" stroke="rgba(34,197,94,0.55)" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <circle cx="620" cy="62" r="7" fill="#16a34a"/>
-            <text x="608" y="55" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#15803d" font-weight="700">RACE</text>
-            <text x="608" y="69" text-anchor="end" font-family="Inter" font-size="11" fill="rgba(10,14,26,0.6)">peak form</text>
-            <!-- taper bracket -->
-            <path d="M562,205 L562,211 M562,208 L618,208 M618,205 L618,211" stroke="#d84c00" stroke-width="1.5" fill="none"/>
-            <text x="590" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#d84c00" font-weight="700">taper · 2w</text>
-            <!-- legend -->
-            <circle cx="50" cy="30" r="5" fill="#8b5cf6"/>
-            <text x="62" y="34" font-family="Inter" font-size="12" fill="rgba(10,14,26,0.75)">CTL (fitness, 42 days)</text>
-            <circle cx="240" cy="30" r="5" fill="#ff8c3b"/>
-            <text x="252" y="34" font-family="Inter" font-size="12" fill="rgba(10,14,26,0.75)">ATL (fatigue, 7 days)</text>
-            <!-- x-axis labels (chart ends at race) -->
-            <text x="40" y="240" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">t-90</text>
-            <text x="320" y="240" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">t-45</text>
-            <text x="620" y="240" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="rgba(10,14,26,0.5)">race</text>
-          </svg>
-        </div>
-        <p class="mt-10 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          Same story as shipping a product. You can't launch on Monday if you spent the night fixing incidents.
-          You can't race if yesterday you fried your legs.
-          Taper is the unloading weeks before race day. <b class="text-ink-950">The agent tracks this curve automatically</b>
-          and tells you: "you've banked the fitness — time to rest, race is in 14 days."
-        </p>
 
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"Fitness grows slowly, fatigue fast. Form = fitness minus fatigue. The job is to push form positive by race day."</p>
-              <p>"This is math that's worked for 40 years. Banister 1975. But no one looks at it, because who wants to do the arithmetic? The agent does it for you."</p>
+        <!-- architecture flow -->
+        <div class="mt-12 bg-white rounded-2xl border border-ink-900/10 p-6 md:p-8">
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <div class="arch-node"><span class="tag">device</span>Garmin watch</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><span class="tag">data hub</span>Intervals.icu</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node"><span class="tag">core</span>Endurai<br/><span class="text-xs text-ink-900/50 font-mono">Python + PostgreSQL</span></div>
+            <span class="arch-arrow">↔</span>
+            <div class="arch-node"><span class="tag">tools</span>MCP · 54 tools</div>
+            <span class="arch-arrow">↔</span>
+            <div class="arch-node"><span class="tag">ai</span>Claude</div>
+            <span class="arch-arrow">↔</span>
+            <div class="arch-node"><span class="tag">interfaces</span>Telegram · Web · ML</div>
+          </div>
+          <p class="mt-6 text-sm text-ink-900/60 text-center max-w-2xl mx-auto">
+            No polling: Intervals.icu already collects data from Garmin and other devices,
+            and sends a webhook when a workout is uploaded. Each user connects his own
+            account via OAuth.
+          </p>
+        </div>
+
+        <!-- four layers -->
+        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glossary-card">
+            <div class="abbr">🖥 Web app</div>
+            <div class="full">The simple part</div>
+            <div class="expl">
+              React + FastAPI. Just shows the data: fitness chart (CTL / ATL / TSB),
+              workout details, race page. No AI, no decisions here.
             </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">🔌 MCP</div>
+            <div class="full">"REST for AI agents"</div>
+            <div class="expl">
+              An open standard from Anthropic. The AI never touches the database — it only
+              calls tools. Wellness, workouts, races, zones — everything is a tool.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">📈 ML</div>
+            <div class="full">XGBoost, retrained weekly</div>
+            <div class="expl">
+              Finish-time forecast with a range, progression analysis. The honest surprise:
+              the models are better at <b>finding your personal patterns</b> than at
+              predicting the future.
+            </div>
+          </div>
+          <div class="glossary-card accent">
+            <div class="abbr">💬 Telegram bot</div>
+            <div class="full">Where everything meets</div>
+            <div class="expl">
+              Morning, evening and weekly reports, free chat, mini web app. Works as an
+              <b>agent</b>: decides itself which tools to call — and remembers lasting
+              facts about you.
+            </div>
+          </div>
+        </div>
+
+        <!-- code snippet -->
+        <h3 class="mt-16 text-xl font-semibold tracking-tight">A tool is just a Python function</h3>
+        <p class="mt-2 text-ink-900/60 max-w-3xl">One decorator. The docstring becomes the description the AI reads.</p>
+        <div class="mt-5 code-block max-w-3xl"><span class="kw">@mcp</span>.tool()
+<span class="kw">async def</span> <span class="fn">get_recovery</span>(target_date: <span class="kw">str</span> | <span class="kw">None</span> = <span class="kw">None</span>) -&gt; <span class="kw">dict</span>:
+    <span class="str">"""Recovery score (0–100) for a given day."""</span>
+    user_id = get_current_user_id()
+    ...</div>
+
+        <!-- tools list -->
+        <h3 class="mt-16 text-xl font-semibold tracking-tight">All 54 tools the AI can call</h3>
+        <p class="mt-2 text-ink-900/60 max-w-3xl">Grouped by area. Expand a category — or type to filter.</p>
+        <input id="toolFilter" type="text" placeholder="filter tools…"
+          class="mt-5 w-full max-w-sm px-4 py-2.5 rounded-xl border border-ink-900/15 bg-white text-sm font-mono placeholder:text-ink-900/35 focus:outline-none focus:border-accent-500" />
+        <div id="toolGroups" class="mt-6 grid md:grid-cols-2 gap-4 items-start">
+          <details class="tool-cat">
+            <summary>Recovery &amp; wellness <span class="flex items-center gap-2"><span class="cnt">7</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>get_wellness</code><span>daily wellness snapshot</span></li>
+              <li class="tool-row"><code>get_wellness_range</code><span>wellness over a period</span></li>
+              <li class="tool-row"><code>get_recovery</code><span>recovery score (0–100)</span></li>
+              <li class="tool-row"><code>get_hrv_analysis</code><span>HRV status vs baseline</span></li>
+              <li class="tool-row"><code>get_rhr_analysis</code><span>resting heart rate vs baseline</span></li>
+              <li class="tool-row"><code>get_readiness_history</code><span>readiness trend</span></li>
+              <li class="tool-row"><code>get_weight_trend</code><span>body weight trend</span></li>
+            </ul>
           </details>
-        </aside>
-        <!-- SPEAKER:END -->
+          <details class="tool-cat">
+            <summary>Activities &amp; efficiency <span class="flex items-center gap-2"><span class="cnt">5</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>get_activities</code><span>list of activities</span></li>
+              <li class="tool-row"><code>get_activity_details</code><span>zones, intervals, details</span></li>
+              <li class="tool-row"><code>get_activity_hrv</code><span>DFA-α1, thresholds, Ra/Da</span></li>
+              <li class="tool-row"><code>get_efficiency_trend</code><span>cardiac drift trend</span></li>
+              <li class="tool-row"><code>get_personal_patterns</code><span>personal training patterns</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Training load &amp; analysis <span class="flex items-center gap-2"><span class="cnt">7</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>get_training_load</code><span>CTL / ATL / TSB</span></li>
+              <li class="tool-row"><code>get_weekly_summary</code><span>weekly training summary</span></li>
+              <li class="tool-row"><code>get_polarization_index</code><span>80/20 polarization</span></li>
+              <li class="tool-row"><code>get_progression_analysis</code><span>long-term progression</span></li>
+              <li class="tool-row"><code>predict_ctl</code><span>CTL forecast</span></li>
+              <li class="tool-row"><code>get_threshold_freshness</code><span>how fresh your thresholds are</span></li>
+              <li class="tool-row"><code>get_thresholds_history</code><span>history of threshold changes</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Zones &amp; thresholds <span class="flex items-center gap-2"><span class="cnt">3</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>get_zones</code><span>HR / power / pace zones</span></li>
+              <li class="tool-row"><code>update_zones</code><span>push updated zones to Intervals.icu</span></li>
+              <li class="tool-row"><code>create_ramp_test_tool</code><span>build a ramp test</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Workouts <span class="flex items-center gap-2"><span class="cnt">6</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>suggest_workout</code><span>generate a structured workout</span></li>
+              <li class="tool-row"><code>compose_workout</code><span>assemble a workout</span></li>
+              <li class="tool-row"><code>list_ai_workouts</code><span>list generated workouts</span></li>
+              <li class="tool-row"><code>remove_ai_workout</code><span>remove a generated workout</span></li>
+              <li class="tool-row"><code>get_scheduled_workouts</code><span>planned workouts</span></li>
+              <li class="tool-row"><code>get_workout_compliance</code><span>planned vs actual compliance</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Exercise &amp; workout cards <span class="flex items-center gap-2"><span class="cnt">6</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>create_exercise_card</code><span>create an exercise card</span></li>
+              <li class="tool-row"><code>update_exercise_card</code><span>update an exercise card</span></li>
+              <li class="tool-row"><code>list_exercise_cards</code><span>list exercise cards</span></li>
+              <li class="tool-row"><code>get_animation_guidelines</code><span>animation guidelines for cards</span></li>
+              <li class="tool-row"><code>list_workout_cards</code><span>list workout cards</span></li>
+              <li class="tool-row"><code>remove_workout_card</code><span>remove a workout card</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Races &amp; planning <span class="flex items-center gap-2"><span class="cnt">9</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>get_races</code><span>list of races</span></li>
+              <li class="tool-row"><code>suggest_race</code><span>propose a future race</span></li>
+              <li class="tool-row"><code>tag_race</code><span>mark an activity as a race</span></li>
+              <li class="tool-row"><code>update_race</code><span>edit a race</span></li>
+              <li class="tool-row"><code>delete_race_goal</code><span>remove a race goal</span></li>
+              <li class="tool-row"><code>get_goal_progress</code><span>progress toward a goal</span></li>
+              <li class="tool-row"><code>get_taper_plan</code><span>taper plan before a race</span></li>
+              <li class="tool-row"><code>generate_race_plan</code><span>full race execution plan</span></li>
+              <li class="tool-row"><code>get_race_projection</code><span>ML forecast of finish time</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Long-term memory <span class="flex items-center gap-2"><span class="cnt">5</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>save_fact</code><span>remember a lasting trait</span></li>
+              <li class="tool-row"><code>list_facts</code><span>list stored facts</span></li>
+              <li class="tool-row"><code>deactivate_fact</code><span>forget a fact</span></li>
+              <li class="tool-row"><code>reactivate_fact</code><span>restore a fact</span></li>
+              <li class="tool-row"><code>get_fact_metrics</code><span>memory metrics</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Training log <span class="flex items-center gap-2"><span class="cnt">1</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>get_training_log</code><span>training log entries</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>Mood tracking <span class="flex items-center gap-2"><span class="cnt">2</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>save_mood_checkin_tool</code><span>record a mood check-in</span></li>
+              <li class="tool-row"><code>get_mood_checkins_tool</code><span>read mood check-ins</span></li>
+            </ul>
+          </details>
+          <details class="tool-cat">
+            <summary>System <span class="flex items-center gap-2"><span class="cnt">3</span><span class="arr">▸</span></span></summary>
+            <ul>
+              <li class="tool-row"><code>create_github_issue</code><span>file a project issue</span></li>
+              <li class="tool-row"><code>get_github_issues</code><span>list project issues</span></li>
+              <li class="tool-row"><code>get_api_usage</code><span>API usage stats</span></li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- dev candy -->
+        <details class="eng-block mt-10 max-w-3xl">
+          <summary>🔧 For engineers · the <code class="font-mono text-sm">dual</code> decorator</summary>
+          <div class="eng-body">
+            <p class="text-sm text-ink-900/70 leading-relaxed">
+              The bot and the API are async; the background jobs are sync. Same database
+              objects, same logic. The <code class="font-mono text-xs bg-ink-900/5 px-1.5 py-0.5 rounded">dual</code>
+              decorator lets you write a method once — at call time it checks for a running
+              event loop and picks the sync or async path.
+            </p>
+            <div class="mt-4 code-block"><span class="kw">@classmethod</span>
+<span class="kw">@dual</span>
+<span class="kw">def</span> <span class="fn">get_active_athletes</span>(cls, *, session):
+    result = session.execute(select(cls).where(cls.is_active))
+    <span class="kw">return</span> list(result.scalars().all())
+
+<span class="cm"># sync context (background job):</span>
+users = User.get_active_athletes()
+
+<span class="cm"># async context (bot, API):</span>
+users = <span class="kw">await</span> User.get_active_athletes()</div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- 06 SMART TRAINING -->
+    <!-- 06 WHAT IT DOES · 7 -->
     <section id="s06" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
       <div class="max-w-6xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-8">
           <span class="num-badge">06</span>
-          <span class="eyebrow">Thinking vs autopilot</span>
+          <span class="eyebrow">Features · what it does</span>
         </div>
         <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Training smart —
-          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">is making decisions</span>.
+          Not a coach. <b class="text-ink-950">Analytics that does the everyday work.</b>
         </h2>
         <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          Every morning a triathlete answers one question: <b>what am I doing today?</b>
-          The bad answer — "the plan says run." The good answer — "the plan says run,
-          but HRV dropped, I didn't sleep, yesterday was brutal → today Z1 30 min instead of intervals."
-        </p>
-        <p class="mt-6 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          That good answer requires: scan 5 metrics, weigh 3 options, pick one.
-          Every morning. Before work. At 6:30am. <b>No.</b> No one does that.
-          But an AI will.
-        </p>
-        <div class="mt-12 grid md:grid-cols-2 gap-6">
-          <div class="compare-col before">
-            <div class="lbl">Without the agent</div>
-            <ul class="list-none p-0 m-0">
-              <li>Plan said run — I run.</li>
-              <li>Tired? Too bad, push through.</li>
-              <li>If it goes bad — I'll bail halfway.</li>
-              <li>Progress is flat, I don't know why.</li>
-              <li>I grind through hours instead of training with my head.</li>
-            </ul>
-          </div>
-          <div class="compare-col after">
-            <div class="lbl">With the agent</div>
-            <ul class="list-none p-0 m-0">
-              <li>Agent sees: HRV −18%, sleep 5h.</li>
-              <li>Suggests: swap intervals for Z1.</li>
-              <li>Explains: "race in 10 days, better fresh."</li>
-              <li>I agree — or push back, and it justifies itself.</li>
-              <li>Every session is <b>deliberate</b>.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"Key word — DECISION. Every session is a small choice. AI doesn't take the choice from you. It gives you the context so the choice is informed."</p>
-              <p>"And it doesn't replace a coach. It ADDS a daily layer of context that simply didn't exist before."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 07 BEFORE/AFTER -->
-    <section id="s07" class="relative py-24 md:py-28 border-t border-ink-900/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">07</span>
-          <span class="eyebrow">My agent · what I built</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Every morning — one Telegram message.
-          <b class="text-ink-950">In plain English.</b>
-        </h2>
-        <div class="mt-12 grid md:grid-cols-2 gap-10 items-start">
-          <div>
-            <div class="phone mx-auto md:mx-0">
-              <div class="phone-screen">
-                <div class="phone-notch"></div>
-                <div class="gif-placeholder">
-                  <div class="play-dot"></div>
-                  <div>GIF: morning report<br/>in the Telegram bot</div>
-                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; opacity:0.5;">→ pitch/assets/morning.gif</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="eyebrow mb-3">What's inside the report</div>
-            <ul class="space-y-3 text-ink-900/80 leading-relaxed">
-              <li><b class="text-ink-950">Recovery score</b> (0-100) — composite readiness number.</li>
-              <li><b class="text-ink-950">HRV and RHR</b> — nervous system and resting heart rate.</li>
-              <li><b class="text-ink-950">Sleep</b> — actual hours, stages.</li>
-              <li><b class="text-ink-950">Today's plan</b> — and <b>approval or adjustment</b>.</li>
-              <li><b class="text-ink-950">Why</b> — 2-3 sentences, plain language.</li>
-            </ul>
-            <p class="mt-8 text-ink-900/70 leading-relaxed">
-              This isn't a "metrics dashboard". It's <b>a letter from a coach</b>
-              sitting in your pocket. Ask a follow-up in chat — it answers.
-              Disagree — it argues its case.
-            </p>
-          </div>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="do">
-            <summary>🎬 Action</summary>
-            <div class="hint-body">Play the GIF, say "this is literally what I get every morning at 6:30, before coffee."</div>
-          </details>
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"This is literally what I get every morning. I open Telegram, read for 30 seconds, understand what's going on with me, and go shower. No dashboards, no Garmin Connect."</p>
-              <p>"The key — this is NOT a table of metrics. It's WORDS. In English. 'Yesterday was hard, today better Z1.' That's it."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 08 AUTONOMOUS AGENT -->
-    <section id="s08" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">08</span>
-          <span class="eyebrow">Big idea · the agent picks its own data</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Claude —
-          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">isn't a question-answerer</span>.
-          He's an <b class="text-ink-950">investigator</b>.
-        </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          I ask the bot in chat: "how am I today?". Here's what happens next:
-        </p>
-        <div class="mt-12 space-y-4 max-w-4xl">
-          <div class="arch-node">
-            <span class="tag">Step 1 · Claude thinks</span>
-            "Radik asked about state. To answer, I need HRV, sleep, yesterday's session,
-            recovery score, today's plan. I have tools — I'll grab them."
-          </div>
-          <div class="arch-arrow">↓</div>
-          <div class="arch-node">
-            <span class="tag">Step 2 · calls tools in parallel</span>
-            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_hrv_analysis</code> +
-            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_recovery</code> +
-            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_garmin_sleep</code> +
-            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_training_load</code> +
-            <code class="font-mono text-xs bg-ink-900/5 px-2 py-0.5 rounded">get_scheduled_workouts</code>
-          </div>
-          <div class="arch-arrow">↓</div>
-          <div class="arch-node">
-            <span class="tag">Step 3 · looks at the result, decides: enough?</span>
-            "HRV down 18%, sleep 5h, today's plan is intervals. Enough data.
-            No need for extra calls."
-          </div>
-          <div class="arch-arrow">↓</div>
-          <div class="arch-node">
-            <span class="tag">Step 4 · answers like a human</span>
-            "You didn't sleep, HRV is down. Intervals today will break you for nothing.
-            Suggest Z1 30 min or rest. You decide."
-          </div>
-        </div>
-        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          I don't write "fetch HRV and sleep from the DB". I write <b>"how am I?"</b>. The agent decides
-          where to go, how much to grab, and <b>when there's enough data</b>. That's agentic AI —
-          not a chat-bot, but an assistant that <b class="text-ink-950">knows how to investigate</b>.
+          Full picture from the system — <b class="text-ink-950">the decision stays with you</b>.
         </p>
 
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"This is the main wow for me. I don't program 'if HRV below X — say Y'. I give Claude a set of tools — and he builds the logic himself."</p>
-              <p>"This is the fundamental difference from a regular chat-bot. The regular one answers from training data you stuffed into the prompt. This one — GOES AND FETCHES on its own, exactly what it needs for your specific question."</p>
-            </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: How many tools does Claude call per question?</p>
-              <span class="a">1 to 10. Depends on the question. "How am I?" = 4-5. "Tell me about 3-month progress" = 7-8. "Show last workout" = 1-2.</span>
-              <p class="q">Q: What if Claude hallucinates and calls nonsense?</p>
-              <span class="a">Tools return typed DTOs from a real database. Claude can't "make up" HRV — he READS it. Hallucination is only possible in interpretation, and the prompt explicitly tells him not to invent.</span>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 09 LIVE CHAT -->
-    <section id="s09" class="relative py-24 md:py-28 border-t border-ink-900/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">09</span>
-          <span class="eyebrow">Live chat · I ask, it answers</span>
-        </div>
-        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
-          I can always <b class="text-ink-950">ask a follow-up</b>.
-          And <b class="text-ink-950">disagree</b>.
-        </h2>
-        <div class="mt-12 grid md:grid-cols-2 gap-10 items-start">
-          <div>
-            <div class="phone mx-auto md:mx-0">
-              <div class="phone-screen">
-                <div class="phone-notch"></div>
-                <div class="gif-placeholder">
-                  <div class="play-dot"></div>
-                  <div>GIF: live chat<br/>question → tool_use → answer</div>
-                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; opacity:0.5;">→ pitch/assets/chat.gif</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="eyebrow mb-3">What I ask it daily</div>
-            <ul class="space-y-3 text-ink-900/80 leading-relaxed">
-              <li>"How am I? Can I do a long one today?"</li>
-              <li>"What's up with my decoupling, is efficiency trending up?"</li>
-              <li>"Swap the plan: today bike instead of run."</li>
-              <li>"Generate a 40-min Z2 workout for me."</li>
-              <li>"When's the best slot to schedule a race? I have 8 weeks."</li>
-              <li>"Why did you say rest yesterday?"</li>
-            </ul>
-            <p class="mt-8 text-ink-900/70 leading-relaxed">
-              It answers in chat, creates the workout in Intervals.icu with one tap,
-              explains the call. If I disagree — I push back in words, it argues.
-              <b class="text-ink-950">This is a dialogue, not commands.</b>
-            </p>
-          </div>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="do">
-            <summary>🎬 Action</summary>
-            <div class="hint-body">If you want — live demo on the phone here. But the GIF is enough.</div>
-          </details>
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"This is not a command line. It's a dialogue. I can argue, clarify, change the decision. And the key — I'm ALWAYS in control. The workout isn't created until I tap 'send'."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 10 WHAT IS MCP -->
-    <section id="s10" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">10</span>
-          <span class="eyebrow">MCP · Model Context Protocol · 3 minutes</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          MCP —
-          <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">is REST for AI agents</span>.
-        </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          In late 2024 Anthropic published an open protocol: how AI models "talk" to tools.
-          The server declares tools (JSON schema), the client calls them over HTTP. Like REST,
-          only for AI. And it changes everything.
-        </p>
-        <div class="mt-12 grid md:grid-cols-3 gap-5">
+        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           <div class="glossary-card">
-            <div class="abbr">Tool</div>
-            <div class="full">A function with a JSON schema</div>
-            <div class="expl">The server says: "I have <code>get_hrv_analysis(days)</code>". The AI understands when and how to call it.</div>
-          </div>
-          <div class="glossary-card">
-            <div class="abbr">Server</div>
-            <div class="full">Your code that knows the domain</div>
-            <div class="expl">Python/TS/whatever. Stand up an HTTP endpoint, return the tool list, handle the calls.</div>
-          </div>
-          <div class="glossary-card">
-            <div class="abbr">Client</div>
-            <div class="full">AI + runtime</div>
-            <div class="expl">Claude Desktop, Cursor, ChatGPT, my Telegram bot — anyone who speaks MCP. The model gets the tools on every request.</div>
-          </div>
-        </div>
-        <div class="mt-12 invite-card">
-          <div class="eyebrow mb-2">💡 Why this matters</div>
-          <p class="text-lg text-ink-900/85 leading-relaxed">
-            My MCP server backs <b>my Telegram bot</b>. But the same server can be talked to by
-            <b>Claude Desktop</b>. And <b>Cursor</b>. And any future AI client. I wrote the data layer ONCE —
-            EVERYONE uses it. This is the standard that will unlock the AI ecosystem the way REST unlocked the web.
-          </p>
-        </div>
-
-        <div class="mt-6 invite-card">
-          <div class="eyebrow mb-2">🧠 + Skill · so the agent knows who I am</div>
-          <p class="text-lg text-ink-900/85 leading-relaxed">
-            MCP is <i>what the agent can do</i>. <b>Skill</b> is <i>who the athlete is</i>.
-            A small markdown file <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">triathlon-coach/SKILL.md</code>
-            — my age, arthritis, triggers, season goals, "don't cook me" rules. The agent loads
-            it into context and talks to me <b>as me</b>, not as some faceless user.
-            Jey mentioned this — same mechanism.
-          </p>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"Analogy: in 2000 everyone had their own crooked SOAP endpoint and integrating with anyone was a pain. Then REST showed up and it all clicked. MCP is the REST moment for AI tooling."</p>
-              <p>"I write one MCP server. It can be called by Claude in my bot. By Cursor in my IDE. By your future agent. One API — all the clients."</p>
-              <p>"Quick on Skills — Jey already covered this, I won't repeat. Mine is a 200-line SKILL.md: age, arthritis, what to do if HRV is red, how to talk, what races are coming. Without it the agent would just be a chat-bot with tools. With it — it understands that I have arthritis and overload = relapse."</p>
-            </div>
-          </details>
-          <details class="sources">
-            <summary>🔗 Sources</summary>
-            <div class="hint-body">
-              <p><a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> — spec</p>
-              <p><a href="https://github.com/modelcontextprotocol">github.com/modelcontextprotocol</a> — SDKs for Python, TS, Java</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 11 ARCHITECTURE -->
-    <section id="s11" class="relative py-24 md:py-28 border-t border-ink-900/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">11</span>
-          <span class="eyebrow">Architecture · how it's wired</span>
-        </div>
-        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Nothing exotic. <b class="text-ink-950">Python, Postgres, HTTP.</b>
-        </h2>
-        <div class="mt-12 bg-white shadow-sm rounded-2xl p-8 border border-ink-900/10">
-          <div class="grid md:grid-cols-5 gap-3 items-center">
-            <div class="arch-node"><span class="tag">User</span>Telegram / Mini App</div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-node"><span class="tag">Bot + Agent</span>Python · Claude Sonnet 4.6</div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-node"><span class="tag">MCP server</span>49 tools · Bearer auth</div>
-          </div>
-          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
-            <div></div>
-            <div></div>
-            <div class="arch-arrow">↑</div>
-            <div></div>
-            <div class="arch-arrow">↓</div>
-          </div>
-          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
-            <div class="arch-node"><span class="tag">Devices</span>Garmin → Intervals.icu</div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-node"><span class="tag">Skill · SKILL.md</span>Age · arthritis · goals · rules</div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-node"><span class="tag">DB</span>Postgres · 29 tables</div>
-          </div>
-          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div class="arch-arrow">↑</div>
-          </div>
-          <div class="grid md:grid-cols-5 gap-3 items-center mt-3">
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div class="arch-node"><span class="tag">Sync workers</span>Dramatiq · Redis</div>
-          </div>
-        </div>
-        <div class="mt-12 grid md:grid-cols-2 gap-8 max-w-5xl">
-          <div>
-            <div class="eyebrow mb-3">What an engineer takes away</div>
-            <ul class="space-y-3 text-ink-900/80 leading-relaxed list-disc list-inside">
-              <li><b>Honest multi-tenant:</b> per-user MCP token, context-vars for isolation.</li>
-              <li><b>Privacy by design:</b> health data stays in my Postgres. Claude sees only the metrics it needs for the call via MCP tools — never raw records.</li>
-              <li><b>Streamable HTTP + SSE:</b> tool_use events streaming in real time.</li>
-              <li><b>Dual sync/async ORM:</b> one method works in workers and in FastAPI.</li>
-              <li><b>Prompt caching + tool filtering:</b> −75% tokens on simple questions.</li>
-              <li><b>Dry-run on dangerous tools:</b> preview in chat, submit on button.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="eyebrow mb-3">What the user gets</div>
-            <ul class="space-y-3 text-ink-900/80 leading-relaxed list-disc list-inside">
-              <li>Telegram bot: /morning, /workout, free-form chat.</li>
-              <li>Web app (Mini App): today / plan / activities / dashboard.</li>
-              <li>One AI for everyone — Claude Sonnet 4.6, no local models.</li>
-              <li>OAuth connect to Intervals.icu in a couple of clicks.</li>
-              <li>Multi-language: Russian / English.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"Nothing new. Python, FastAPI, Postgres, Redis, Dramatiq. Familiar to everyone. The only 'magic' — the MCP layer between the bot and the data, and per-user isolation via context-vars."</p>
-              <p>"This matters because it shows: to build your own AI agent you don't need to be an ML engineer. You need HTTP, a database, and a bit of prompt engineering."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 12 STACK + CODE -->
-    <section id="s12" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">12</span>
-          <span class="eyebrow">Stack · under the hood</span>
-        </div>
-        <h2 class="text-3xl md:text-4xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Boring stack. <b class="text-ink-950">All open source.</b>
-        </h2>
-        <div class="mt-10 flex flex-wrap gap-3">
-          <span class="stack-chip">🐍 Python 3.12</span>
-          <span class="stack-chip">⚡ FastAPI</span>
-          <span class="stack-chip">🤖 Claude Sonnet 4.6</span>
-          <span class="stack-chip">🔌 MCP SDK</span>
-          <span class="stack-chip">🧠 Claude Skills</span>
-          <span class="stack-chip">🐘 PostgreSQL 16</span>
-          <span class="stack-chip">📦 SQLAlchemy + Alembic</span>
-          <span class="stack-chip">🧰 Dramatiq + Redis</span>
-          <span class="stack-chip">📱 python-telegram-bot</span>
-          <span class="stack-chip">⚛️ React 18 + Vite</span>
-          <span class="stack-chip">🎨 Tailwind CSS</span>
-          <span class="stack-chip">🐳 Docker Compose</span>
-          <span class="stack-chip">👁 Sentry</span>
-        </div>
-        <h3 class="mt-16 text-xl font-semibold tracking-tight">What an MCP tool looks like in Python</h3>
-        <p class="mt-3 text-ink-900/60 max-w-3xl">A decorator — that's it. The agent figures out when to call it.</p>
-        <div class="mt-6 code-block max-w-3xl"><span class="cm"># mcp_server/tools/wellness.py</span>
-<span class="kw">@mcp</span>.tool()
-<span class="kw">@sentry_tool</span>  <span class="cm"># auto span + error capture</span>
-<span class="kw">async def</span> <span class="fn">get_hrv_analysis</span>(days: <span class="kw">int</span> = <span class="str">14</span>) -&gt; HrvAnalysisDTO:
-    <span class="str">"""HRV baseline + today's reading + status (green/yellow/red)."""</span>
-    user_id = get_current_user_id()  <span class="cm"># from MCP auth context</span>
-    <span class="kw">return await</span> HrvAnalysis.for_user(user_id, days=days)</div>
-        <p class="mt-6 text-ink-900/70 leading-relaxed max-w-3xl">
-          The docstring becomes the description for the AI. Type hints → JSON schema.
-          Bearer-token auth, <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">user_id</code>
-          pulled from context-vars — the client can't spoof it. Safe and transparent.
-        </p>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"That's the whole tool. Three lines of code. Docstring → description for the AI. Type hints → schema. Decorator — auth and monitoring."</p>
-              <p>"That's why MCP feels so good — writing a new tool for the agent takes minutes, not days."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- ECOSYSTEM intermission -->
-    <section id="s-ecosystem" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-gradient-to-br from-white via-white to-ink-900/[0.02]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-xs font-mono tracking-widest text-accent-600 uppercase">ecosystem</span>
-          <span class="eyebrow">Works with whatever device you already own</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          The agent <span class="text-ink-900/60">doesn't care</span>
-          what you train on.
-        </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          Its data comes from <b class="text-ink-950">Intervals.icu</b> — a universal hub
-          that watches, rings, smart trainers and apps all plug into. Connect once —
-          and everything you wear or ride on is <b class="text-ink-950">already feeding the agent</b>.
-        </p>
-
-        <!-- BRAND GRID -->
-        <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-
-          <!-- Garmin (real SVG) -->
-          <div class="brand-card group" style="--brand:#007CC3">
-            <div class="brand-logo">
-              <svg viewBox="0 0 800 215" preserveAspectRatio="xMidYMid meet" class="w-28 h-10" style="fill:var(--brand)" aria-label="Garmin">
-                <path d="M208.076 108.935c-1.325-2.667-4.853-4.845-7.84-4.845h-6.066c-2.98 0-6.467 2.203-7.756 4.89l-48.106 100.502c-1.337 2.658.116 4.562 3.102 4.562h11.117c4.389 0 6.4-1.996 7.588-4.441 1.191-2.445 3.842-7.762 4.35-8.846.685-1.467 2.8-2.366 5.78-2.363l51.76.027c2.983.006 4.9.573 5.783 2.336.576 1.148 3.221 5.93 4.521 8.539 1.312 2.609 3.514 4.748 7.79 4.748h16.13c2.983 0 4.29-2.264 3.216-4.367-1.08-2.107-51.37-100.742-51.37-100.742zm-30.392 73.937c-2.98 0-4.384-2.22-3.13-4.917l18.956-40.611c1.262-2.705 3.302-2.686 4.532.018l18.456 40.61c1.23 2.709-.2 4.928-3.177 4.928l-35.637-.028zm402.114-73.16v99.705c0 2.745 2.438 4.627 5.424 4.627h13.146c2.98 0 5.42-1.904 5.42-4.887v-99.646c0-2.986-1.926-5.418-4.906-5.418h-13.66c-2.986-.003-5.424 1.832-5.424 5.619zm-220.294 62.452c-1.713-2.441-.772-5.136 2.08-5.988 0 0 11.359-3.4 16.796-8.275 5.44-4.89 8.174-11.948 8.174-21.148 0-6.016-1.052-11.073-3.146-15.188-2.094-4.104-5.097-7.463-9.003-10.033-3.907-2.584-8.583-4.48-14.03-5.667-5.452-1.182-12.81-1.527-12.81-1.527a288.075 288.075 0 0 0-10.833-.247H282.14c-2.978 0-5.418 2.432-5.418 5.418v99.649c0 2.985 2.438 4.887 5.418 4.887h12.919c2.982 0 5.42-1.904 5.42-4.887 0 0 .009-39.635.033-39.635.022 0 .036-.021.036-.049 0-.033 24.49-.061 24.49-.061 2.978 0 6.824 1.992 8.548 4.432l25.423 35.797c2.362 3.17 4.609 4.402 7.59 4.402h16.887c2.982 0 3.45-2.812 2.418-4.272-1.022-1.452-26.4-37.608-26.4-37.608zm-10.28-20.239c-3.346.77-7.111.924-7.111.924a298.6 298.6 0 0 1-10.833.236h-25.306c-2.983 0-5.421-2.441-5.421-5.421v-20.19c0-2.982 2.438-5.42 5.42-5.42h25.306c2.983 0 7.855.107 10.833.232 0 0 3.766.148 7.111.921 3.345.772 6 1.849 7.941 3.239 1.95 1.4 3.342 3.041 4.184 4.929.83 1.888 1.253 3.942 1.253 6.187 0 2.233-.423 4.301-1.253 6.185-.842 1.888-2.233 3.528-4.184 4.928-1.941 1.4-4.595 2.491-7.94 3.25zM741.2 104.09c-2.98 0-5.391 1.964-5.391 4.837l.033 63.74c0 2.988-1.688 3.666-3.757 1.519l-63.823-66.2c-2.072-2.147-5.104-3.896-9.19-3.896h-12.002c-3.773 0-5.426 2.014-5.426 4.054v101.927c0 2.034 1.937 3.974 4.923 3.974h12.022c2.974 0 5.06-1.621 5.06-4.367 0-1.377.062-67.148.062-67.148 0-2.98 1.686-3.66 3.749-1.508l66.549 69.183c2.114 2.116 4.682 3.841 9.25 3.841h9.03c2.986 0 5.424-2.438 5.424-5.421v-99.112c0-2.986-2.438-5.418-5.423-5.418H741.2v-.005zm-260.214 62.152c-1.447 2.604-3.83 2.596-5.257-.014l-31.198-57.293c-1.325-2.659-4.045-4.845-7.836-4.845h-16.92c-2.982 0-5.426 2.432-5.426 5.418v99.522c0 2.977 1.959 5.014 5.426 5.014h10.518c2.985 0 5.136-1.882 5.136-4.757 0-1.378.044-72.384.157-72.384.116 0 38.939 72.364 38.939 72.364 1.406 2.626 4.856 2.638 6.289.022 0 0 39.142-72.18 39.258-72.18.122 0 .078 70.104.078 72.177 0 2.878 2.299 4.757 5.284 4.757h12.114c2.985 0 5.418-1.486 5.418-5.421V109.51a5.427 5.427 0 0 0-5.418-5.418h-16.22c-4.14 0-6.63 2.111-8.11 4.703l-32.233 57.447zM0 158.97c0 53.693 54.92 56.416 65.931 56.416 36.445 0 51.846-9.848 52.485-10.273 2.279-1.29 5.055-3.891 5.055-8.764v-37.061a6.204 6.204 0 0 0-6.197-6.195H71.488c-3.423 0-5.67 2.781-5.67 6.195v3.838c0 3.42 2.247 6.209 5.67 6.209H97.97a4.636 4.636 0 0 1 4.635 4.632s-.025 16.245-.025 17.274c-5.232 2.136-29.062 9.098-48.208 4.532-27.775-6.644-29.94-29.558-29.94-36.422 0-5.761 1.728-34.62 35.839-37.539 27.61-2.363 45.794 8.784 45.974 8.894 3.245 1.682 6.604.483 8.414-2.953.008-.027 3.445-6.98 3.445-6.98 1.43-2.861.948-5.828-2.543-8.196-.233-.133-19.589-10.628-49.623-10.628C1.847 101.952 0 153.134 0 158.97z"/>
-                <path d="M735.133 76.612l-71.92-.003c-2.636 0-4.9-1.312-6.216-3.594-1.317-2.283-1.317-4.895.002-7.178l35.963-62.251C694.278 1.306 696.538 0 699.177 0c2.634 0 4.897 1.306 6.214 3.586l35.957 62.254c1.322 2.283 1.322 4.897.003 7.18-1.318 2.28-3.582 3.592-6.218 3.592z"/>
-              </svg>
-            </div>
-            <div class="brand-name">Garmin</div>
-            <div class="brand-type">watch</div>
-          </div>
-
-          <!-- Polar (wordmark with accent) -->
-          <div class="brand-card" style="--brand:#F6192A">
-            <div class="brand-logo">
-              <span class="brand-wordmark font-bold tracking-wider" style="color:#0a0a0a">POLAR<span style="color:var(--brand)">.</span></span>
-            </div>
-            <div class="brand-name">Polar</div>
-            <div class="brand-type">watch</div>
-          </div>
-
-          <!-- Suunto -->
-          <div class="brand-card" style="--brand:#0B0B0B">
-            <div class="brand-logo"><span class="brand-wordmark font-bold tracking-widest" style="color:var(--brand)">SUUNTO</span></div>
-            <div class="brand-name">Suunto</div>
-            <div class="brand-type">watch</div>
-          </div>
-
-          <!-- Coros -->
-          <div class="brand-card" style="--brand:#000000">
-            <div class="brand-logo">
-              <span class="brand-wordmark font-semibold" style="color:var(--brand); letter-spacing: 0.15em">C<span style="color:#ff4b1f">◆</span>ROS</span>
-            </div>
-            <div class="brand-name">Coros</div>
-            <div class="brand-type">watch</div>
-          </div>
-
-          <!-- Amazfit -->
-          <div class="brand-card" style="--brand:#E04C40">
-            <div class="brand-logo"><span class="brand-wordmark font-bold lowercase" style="color:#0a0a0a">amazfit</span></div>
-            <div class="brand-name">Amazfit</div>
-            <div class="brand-type">watch</div>
-          </div>
-
-          <!-- Huawei (real SVG) -->
-          <div class="brand-card" style="--brand:#C8102E">
-            <div class="brand-logo">
-              <svg viewBox="0 0 24 24" class="w-9 h-9" style="fill:var(--brand)" aria-label="Huawei">
-                <path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.17.56-.26 1.06-.18 1.5v.01c.09.58.36.91.36.91 1.33 1.98 5.9 2.77 6.86 2.92h.01s.03.01.04 0c.05-.01.08-.05.08-.1v-.02l-.01-.03c-.07-.21-.7-1.92-2.84-3.19.07 0 2.36.85 4.98 1.85.04.01.08 0 .11-.03.01-.03.04-.07.02-.12-.03-.07-.83-1.89-4.83-4.42 0 0 3.82 2.1 5.06 2.69.04.02.09.01.11-.02.01-.04.04-.08.02-.13-.02-.07-.44-.96-2.1-2.3zm10.6-11.68S18.48 7.91 18.58 9.78v.35c-.08 1.51-1.22 2.4-1.22 2.4-1.83 1.79-6.26 4.04-7.3 4.55 0 0-.06.03-.1-.01l-.02-.04v-.04c2.84-6.19 6.69-10.85 6.69-10.85zm-5.98 12.46c.02-.08.1-.08.1-.08l7.38.26c-.8 1.43-2.15 2.53-3.56 2.2-.96-.25-3.16-1.78-3.88-2.3-.06-.05-.04-.09-.04-.09zm-.08-.78c3.24-2.19 9.52-5.54 9.52-5.54.17.56.26 1.06.18 1.5v.01c-.09.58-.36.91-.36.91-1.33 1.98-5.9 2.77-6.86 2.92h-.01s-.03.01-.04 0c-.05-.01-.08-.05-.08-.1v-.02l.01-.03c.07-.21.7-1.92 2.84-3.19-.07 0-2.36.85-4.98 1.85-.04.01-.08 0-.11-.03-.01-.03-.04-.07-.02-.12.03-.07.83-1.89 4.83-4.42 0 0-3.82 2.1-5.06 2.69-.04.02-.09.01-.11-.02-.01-.04-.04-.08-.02-.13.02-.07.44-.96 2.1-2.3z"/>
-              </svg>
-            </div>
-            <div class="brand-name">Huawei</div>
-            <div class="brand-type">watch</div>
-          </div>
-
-        </div>
-
-        <p class="mt-10 text-sm text-ink-900/50 text-center max-w-2xl mx-auto">
-          List and categories from <a href="https://intervals.icu" class="underline decoration-ink-900/20 hover:decoration-ink-900/60" target="_blank" rel="noopener">intervals.icu</a>. Logos belong to their respective brands.
-        </p>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"People ask all the time: 'is this only for Garmin?' No. Anything that connects to Intervals.icu works. Polar, Suunto, Coros, Wahoo, Apple Watch via an app, Oura ring, Whoop, Concept2 rower, Zwift on a trainer — it all feeds the agent."</p>
-              <p>"I didn't have to write integrations. Intervals.icu is already a big hub with its own ecosystem — I just read their API. That gives the agent dozens of data sources for free."</p>
-            </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: What about Apple Watch?</p>
-              <span class="a">Not directly, but via HealthFit / RunGap / SyncMyTracks the data flows into Strava or straight into Intervals.icu. It works.</span>
-              <p class="q">Q: What if I don't have Intervals.icu?</p>
-              <span class="a">Signup is free. 30-day trial, then ~$5/mo. If you only need the agent — the free tier is enough.</span>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 13 ML — NOW AND NEXT -->
-    <section id="s13" class="relative py-24 md:py-28 border-t border-ink-900/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">13</span>
-          <span class="eyebrow">ML · what works today — and where I'm headed</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          Today — <b class="text-ink-950">classical stats</b> and decision-making.
-          <span class="block mt-3">Next — <span class="bg-gradient-to-r from-accent-600 to-violet-600 text-transparent bg-clip-text">a digital twin</span>.</span>
-        </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          No LSTM, no transformers, no GPU in production. What's shipping — classical statistical
-          models dating back to the 1970s. On top of them — <b>an LLM as decision-maker</b>.
-          And that combo is exactly what's needed for the agent to make grounded decisions every day.
-        </p>
-
-        <h3 class="mt-14 text-xl font-semibold tracking-tight">What's actually running in prod</h3>
-        <p class="mt-2 text-ink-900/60 max-w-3xl">Five layers, all in <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">data/metrics.py</code>. Almost no numpy — mostly the <code class="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-ink-900/10">statistics</code> stdlib.</p>
-
-        <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="glossary-card">
-            <div class="abbr">Banister (1975)</div>
-            <div class="full">Impulse-response recovery model</div>
+            <div class="abbr">🏗 Workouts that adapt</div>
             <div class="expl">
-              <code class="font-mono text-xs">R(t+1) = R(t) + (100−R) · (1−e^(−1/τ)) − k·ESS</code>.
-              On rest days — exponential return to 100%. On training days — load drags it down proportionally.
-              τ≈2 days, k≈0.1. Plus TRIMP as ESS:
-              <code class="font-mono text-xs">duration · HRr · 0.64 · e^(1.92·HRr)</code>.
+              Structured targets for every session. Red HRV or bad sleep → shorter and
+              easier. Feeling strong → an extra block. The plan changes with your body.
             </div>
           </div>
           <div class="glossary-card">
-            <div class="abbr">HRV dual baseline</div>
-            <div class="full">Flatt & Esco 2016 + Kiviniemi</div>
+            <div class="abbr">🏁 Race-day plan</div>
             <div class="expl">
-              Two algorithms in parallel: today's RMSSD vs 7-day mean ± asymmetric SD bounds (reacts fast);
-              7-day mean vs 60-day mean ± symmetric ±0.5 SD (catches chronic fatigue). Classifier: green/yellow/red.
+              Warm-up, target pace for each leg, eating schedule, backup plans.
+              One calm document instead of race-morning panic.
             </div>
           </div>
           <div class="glossary-card">
-            <div class="abbr">Weighted recovery</div>
-            <div class="full">4-signal score 0-100</div>
+            <div class="abbr">📉 Taper plan</div>
             <div class="expl">
-              Linear combination: RMSSD 35% + Banister 25% + RHR 20% + Sleep 20%. Missing signals — renormalise.
-              Categories: excellent &gt;85, good &gt;70, moderate &gt;40, low ≤40 → mapped to a recommendation (zone2_ok / zone1_long / zone1_short / skip).
+              Day-by-day load reduction in the last two weeks before a race:
+              arrive fresh, keep your shape.
             </div>
           </div>
           <div class="glossary-card">
-            <div class="abbr">Linear trends</div>
-            <div class="full">Least squares regression</div>
+            <div class="abbr">⏱ Finish-time forecast</div>
             <div class="expl">
-              <code class="font-mono text-xs">np.polyfit(x, y, 1)</code> over a 7-30 day window. Slope + R² → direction (rising / stable / falling / declining_fast).
-              Works for HRV, RHR, CTL, weight, efficiency. Simple, explainable, thresholds tunable.
+              ML predicts your splits and total time — as a range with confidence,
+              not one hopeful number.
             </div>
           </div>
           <div class="glossary-card">
-            <div class="abbr">Ramp-rate predict</div>
-            <div class="full">Linear CTL extrapolation</div>
+            <div class="abbr">💯 Endurance Score</div>
             <div class="expl">
-              Take the last 15 days of CTL → ramp/week as <code class="font-mono text-xs">(newest − oldest) / (days/7)</code> → extrapolate to target.
-              "When do I hit CTL 75 at this pace?" — that's it. Honest and good enough for planning.
+              One main number — like a credit score for endurance — across all three
+              sports, showing where you are in the training cycle.
             </div>
           </div>
-          <div class="glossary-card accent">
-            <div class="abbr">🧠 LLM as glue</div>
-            <div class="full">Claude as decision-maker</div>
+          <div class="glossary-card">
+            <div class="abbr">🎯 Zones without a lab</div>
             <div class="expl">
-              Every number above is <b>input</b>. Claude reads them via MCP, folds in context from SKILL.md (arthritis, goals, triggers),
-              and writes in plain language why today should be skip. That's not ML, that's reasoning on top of ML.
+              Thresholds from a ramp test or from the HRV of a normal workout —
+              pushed straight to Intervals.icu.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">🤸 Morning routine cards</div>
+            <div class="expl">
+              Animated exercise cards for warm-up and mobility —
+              the boring but important part.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">🧠 Long-term memory</div>
+            <div class="expl">
+              Injuries, travel, work stress, preferences — remembered and used
+              in every future conversation.
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="abbr">🌍 Two languages</div>
+            <div class="expl">
+              The whole thing works in English and Russian.
             </div>
           </div>
         </div>
-
-        <h3 class="mt-20 text-xl font-semibold tracking-tight">Where I'm headed · digital twin</h3>
-        <p class="mt-2 text-ink-900/60 max-w-3xl">My history is piling up: 180 days of HRV, sleep, workouts, recovery, races. Enough to train a model that <b>simulates me</b>.</p>
-
-        <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="glossary-card">
-            <div class="abbr">Predict recovery</div>
-            <div class="expl">A personal model on my history: "if I do 120 TSS today → in 48 hours HRV = X ± σ, recovery = Z ± σ". Bayesian, or per-user Banister with learned k and τ.<br><span class="text-ink-900/50">Horizon: 1 day.</span></div>
-          </div>
-          <div class="glossary-card">
-            <div class="abbr">Progression coach</div>
-            <div class="expl">What to change in training to keep progressing. XGBoost + SHAP on my own history of LTHR / FTP / pace PBs. Core features — volume, <b>zone polarization</b> (Z1+Z2 / Z3 / Z4+Z5), recovery. SHAP surfaces the top-3 drivers: "cut the grey zone — the next PB lands sooner".<br><span class="text-ink-900/50">Horizon: weeks to months.</span></div>
-          </div>
-          <div class="glossary-card">
-            <div class="abbr">Predict race time</div>
-            <div class="expl">From current CTL, VO2max, efficiency and race history — half-ironman time in N weeks. Gradient boosting or simple linear with feature engineering.<br><span class="text-ink-900/50">Horizon: 2-5 months.</span></div>
-          </div>
-          <div class="glossary-card accent">
-            <div class="abbr">What-if simulator</div>
-            <div class="expl">Run 10 plan variants over 8 weeks. Argmax on "predicted result minus risk". Same idea as a foundation model, just personal — on one person's data.</div>
-          </div>
-        </div>
-
-        <p class="mt-12 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          That's not "assistant" anymore. That's <b class="text-ink-950">a personal model of me</b>,
-          where I can test strategies before risking my body. For someone past 40, post-arthritis —
-          that's not a cherry on top, that's a necessity.
-        </p>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"People sometimes ask me — where's the ML? Honest answer: classical models. Banister 1975, Flatt-Esco 2016, linear regressions, weighted score. All in one file metrics.py, barely any numpy — the statistics stdlib. This matters — not because I didn't want a neural net, but because at my data volume the classics work and they're explainable."</p>
-              <p>"On top of the classics — an LLM. Claude reads all these numbers via MCP and makes the call. That's not ML, that's a reasoning layer. But the combo 'simple model + LLM on top' delivers what used to require a coach."</p>
-              <p>"Then — digital twin. History is piling up. I want to build three models on my own data: predict recovery for tomorrow, figure out <b>what to change in training to keep progressing</b>, and project race time a few months out. On the progression side specifically: Ryan Anderson showed on Strava data that the main PB predictor is zone polarization — less grey zone, more easy and more hard. I have that feature — computed right out of activity_details. XGBoost + SHAP on my 180 days and the model surfaces the top-3 levers."</p>
-              <p>"On top of all three — a what-if simulator: run 10 plan variants over 8 weeks, pick the one where the result is max and the risk is min. For me that's critical — I'm not young, I don't want to break down a second time."</p>
-            </div>
-          </details>
-          <details class="open">
-            <summary>🟡 Open questions</summary>
-            <div class="hint-body">
-              <ul>
-                <li>What architecture? LSTM? Transformer? Simple per-user Banister with learned k, τ?</li>
-                <li>For the progression coach — 5-15 PBs per year: is XGBoost enough, or do I need a Bayesian prior / pooling across athletes?</li>
-                <li>How much data is really needed? Is 180 days enough, or do I need 365+?</li>
-                <li>How to validate — time-series cross-val, or hold-out a specific race?</li>
-                <li>Where to train — locally on Mac or cloud GPU an hour a week?</li>
-              </ul>
-            </div>
-          </details>
-          <details class="ifask">
-            <summary>💬 If asked</summary>
-            <div class="hint-body">
-              <p class="q">Q: Why not have the LLM reason directly on raw data?</p>
-              <span class="a">LLMs are bad at arithmetic and at exponential models without help. So — classics first turn raw HRV/HR/sleep into aggregated metrics (recovery score, CTL, trend direction), then the LLM reads those and decides. Division of labour.</span>
-              <p class="q">Q: Baselines aren't ML, that's statistics.</p>
-              <span class="a">Agreed. But the line is blurry. Flatt-Esco is a model and it's fit on a specific person's data. Banister is a model with parameters k, τ that can be learned. Call it what you want — it works.</span>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
       </div>
     </section>
 
-    <!-- 14 COMMUNITY & INVITATION -->
-    <section id="s14" class="relative py-24 md:py-28 border-t border-ink-900/5 bg-white/40">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-8">
-          <span class="num-badge">14</span>
-          <span class="eyebrow">Invitation · this is an open thing</span>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight max-w-4xl">
-          This isn't just mine.
-          <b class="text-ink-950">You can try it.</b>
-        </h2>
-        <p class="mt-8 text-lg text-ink-900/70 max-w-3xl leading-relaxed">
-          A few people from my club and some friends already use the bot. They bring ideas
-          I wouldn't have come up with: one wants to track nutrition and weight, another — open-water
-          swimming, another — a weekly wrap-up "what worked, what didn't". Each idea becomes a
-          new MCP tool. It's a living project that <b class="text-ink-950">doesn't replace</b> Humango
-          or a real coach — it's an addition for here-and-now, where you see your own data and <b>understand why</b>.
-        </p>
-
-        <div class="mt-12 rounded-2xl p-8 md:p-10 bg-gradient-to-br from-accent-500/10 via-violet-500/10 to-violet-600/10 border border-accent-500/30">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div class="max-w-xl">
-              <div class="eyebrow mb-2">🎟 Want to try right now</div>
-              <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">
-                Go to
-                <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="underline decoration-accent-500 decoration-2 underline-offset-4 hover:text-accent-600 transition">endurai.me</a>
-                and enter the code
-                <span class="font-mono bg-white px-2.5 py-1 rounded-lg border border-ink-900/15 text-ink-950 inline-block mt-1">heyenduro</span>
-              </h3>
-              <p class="mt-4 text-ink-900/75 leading-relaxed">
-                This is read-only demo access on my actual data: today's recovery,
-                weekly plan, activities, dashboard. See what the agent sees every morning —
-                and what I see in return.
-              </p>
-            </div>
-            <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="shrink-0 inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition whitespace-nowrap">
-              Open the demo
-              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="invite-card">
-            <div class="eyebrow mb-2">📉 Hit a plateau</div>
-            <p class="text-ink-900/85 leading-relaxed">
-              Been running 2-3 years, more hours — same result, or worse. Drop a question
-              in chat — I'll show how the bot catches overtraining, when to rest instead of "one more session",
-              and how PBs start growing out of that.
-            </p>
-          </div>
-          <div class="invite-card">
-            <div class="eyebrow mb-2">🩹 Coming back from injury</div>
-            <p class="text-ink-900/85 leading-relaxed">
-              I went through this earlier this year. I'll share how the bot helps you not break down again:
-              skip days driven by recovery, adapted versions of workouts, HRV red flags.
-              Works for run, bike, swim.
-            </p>
-          </div>
-          <div class="invite-card">
-            <div class="eyebrow mb-2">🏊 Curious about Ironman</div>
-            <p class="text-ink-900/85 leading-relaxed">
-              Half Ironman — 1.9 km swim, 90 km bike, 21 km run. It's doable.
-              Message in chat or DM — I'll tell you where to start, how many months of prep,
-              what to buy and what <b>not</b> to buy. Wisely, not obsessively.
-            </p>
-          </div>
-          <div class="invite-card">
-            <div class="eyebrow mb-2">🔧 Want to build your own agent</div>
-            <p class="text-ink-900/85 leading-relaxed">
-              Code on GitHub, architecture in CLAUDE.md, MCP tools — an example pattern for any
-              domain. Share ideas — I turn them into GitHub issues, good use cases ship into the product.
-              Take it, fork it, adapt it.
-            </p>
-          </div>
-        </div>
-
-        <div class="mt-8 flex flex-wrap items-center gap-4 justify-center text-ink-900/70">
-          <span class="text-sm">Or just follow the road to Ironman:</span>
-          <a href="https://www.strava.com/athletes/127939106" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-ink-900/15 hover:border-[#fc4c02] hover:bg-[#fc4c02]/5 hover:text-[#fc4c02] transition text-ink-900">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
-            <span class="font-medium">Follow me on Strava</span>
-          </a>
-        </div>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="do">
-            <summary>🎬 Action</summary>
-            <div class="hint-body">Don't rush this slide. This is where the audience gets "pulled in". Linger 5-7 seconds on each card — let the listener recognise themselves in one of the four roles. Four cards — four different "yous".</div>
-          </details>
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"This isn't just mine. A few folks from my club and some friends already use the bot — they bring ideas I wouldn't have come up with. Each idea is a new MCP tool. It's not a replacement for Humango or a coach — it's an ADDITION for here-and-now, where you understand what you're doing and why."</p>
-              <p>"If you want to poke at it right now — go to <b>endurai.me</b>, enter the code <b>heyenduro</b>. It's a read-only demo on my data. Look at today's recovery, weekly plan, dashboard — you'll see literally what I see every morning."</p>
-              <p>"If you hit a plateau or you're coming back from injury — message in chat or DM, I'll genuinely help. If Ironman interests you and you think 'I probably couldn't' — message me, I'll tell you how I did it, at 43, post-arthritis. And if anyone wants to build their own agent on MCP — code's open, ideas go into issues."</p>
-              <p>"One more thing — if you just want to watch from the sidelines: follow me on Strava. CTL, mileage, races — all public. That's accountability: I told the story at a talk, so I have to get to the finish line on September 15."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
-      </div>
-    </section>
-
-    <!-- 15 CLOSE -->
-    <section id="s15" class="relative py-24 md:py-32 border-t border-ink-900/5">
+    <!-- 07 THE POINT · 8 -->
+    <section id="s07" class="relative py-24 md:py-32 border-t border-ink-900/5">
       <div class="max-w-4xl mx-auto px-6 text-center">
         <div class="flex items-center gap-3 mb-8 justify-center">
-          <span class="num-badge">15</span>
-          <span class="eyebrow">Finale · one thought</span>
+          <span class="num-badge">07</span>
+          <span class="eyebrow">The point</span>
         </div>
         <blockquote class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight">
-          AI <b class="text-ink-950">doesn't replace</b> your coach.
+          To start, you don't need to know any of this.
           <span class="block mt-6 bg-gradient-to-r from-accent-600 via-violet-500 to-violet-600 text-transparent bg-clip-text">
-            It reads your data, explains it,
+            You just need a goal and a plan.
           </span>
-          <span class="block">and suggests a decision.</span>
-          <span class="block mt-6 text-ink-950">You decide.</span>
         </blockquote>
-        <p class="mt-12 text-lg text-ink-900/70 leading-relaxed">
-          The joy of running is when you understand <b class="text-ink-950">why</b> you're running today.
-          That knowledge — you now have. All that's left is to step out the door.
+        <p class="mt-10 text-lg text-ink-900/70 leading-relaxed max-w-2xl mx-auto">
+          All the complexity — HRV, thresholds, TSS, the Norwegian method — stays inside
+          the system. You bring the goal. Endurai brings the rest.
+          <b class="text-ink-950">And the decision stays with you.</b>
         </p>
-        <p class="mt-10 text-base text-ink-900/65">
-          Try it: <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="text-accent-600 font-medium hover:underline">endurai.me</a>
-          · code <span class="font-mono bg-white px-2 py-0.5 rounded border border-ink-900/10 text-ink-950">heyenduro</span>
+        <p class="mt-6 text-base text-ink-900/55 max-w-2xl mx-auto">
+          It started as a tool for one person. Today <b class="text-ink-950">25 athletes</b>
+          use it — "active" meaning they talked to the bot in the last two weeks.
         </p>
-
         <div class="mt-10 flex flex-wrap gap-3 justify-center">
-          <a href="https://endurai.me/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition">
-            Open the demo
+          <a href="https://bot.endurai.me/login" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 text-white font-medium shadow-lg shadow-accent-500/20 hover:shadow-accent-500/40 transition">
+            Open the live demo
             <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
-          <a href="https://github.com/radikkhaziev/triathlon-agent/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.17.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.48 3.18-1.17 3.18-1.17.63 1.6.23 2.78.11 3.07.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.22 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-            Code on GitHub
-          </a>
-          <a href="https://www.strava.com/athletes/127939106" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-[#fc4c02] hover:bg-[#fc4c02]/5 hover:text-[#fc4c02] transition text-ink-900">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
-            Follow on Strava
-          </a>
-          <a href="#s01" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink-900/15 hover:border-ink-900/30 hover:bg-ink-900/5 transition text-ink-900">
-            Back to top
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-          </a>
         </div>
-        <p class="mt-20 text-sm text-ink-900/45">Thank you. Questions?</p>
-
-        <!-- SPEAKER:START -->
-        <aside class="speaker-notes">
-          <details class="do">
-            <summary>🎬 Action</summary>
-            <div class="hint-body">4-second pause after "you decide". Then "thank you" — and Q&amp;A.</div>
-          </details>
-          <details class="say">
-            <summary>🎤 Say</summary>
-            <div class="hint-body">
-              <p>"If you take one thing away from this talk — take this: AI today doesn't replace the specialist. It reads, explains, suggests. The decision is always yours."</p>
-              <p>"Second — if you hit a plateau, or you're coming back from something, or you just have 'Ironman isn't for me' stuck in your head — message in chat or DM. I'm 43, post-arthritis, aiming for the finish line on September 15. It's doable. Smart."</p>
-              <p>"And if you want to poke at it right now — endurai.me, code heyenduro. It's my actual data read-only: what the agent saw today, what I saw in response. Code on GitHub, Strava is public."</p>
-            </div>
-          </details>
-        </aside>
-        <!-- SPEAKER:END -->
+        <p class="mt-4 text-sm text-ink-900/55">
+          No registration. Rebuilt <b class="text-ink-950">every day</b> from my real training data.
+        </p>
       </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="py-10 border-t border-ink-900/5">
       <div class="max-w-6xl mx-auto px-6 text-center text-sm text-ink-900/45">
-        EndurAI · internal AI Forum talk
+        Endurai · analytics for endurance sport
       </div>
     </footer>
 
     <script>
-      function toggleNotes() {
-        const body = document.body;
-        const btn = document.getElementById('toggleNotes');
-        body.classList.toggle('notes-hidden');
-        btn.textContent = body.classList.contains('notes-hidden') ? '👁 Show notes' : '👁 Hide notes';
-      }
+      const toolFilter = document.getElementById('toolFilter');
+      toolFilter.addEventListener('input', () => {
+        const q = toolFilter.value.trim().toLowerCase();
+        document.querySelectorAll('#toolGroups details.tool-cat').forEach(cat => {
+          let visible = 0;
+          cat.querySelectorAll('.tool-row').forEach(row => {
+            const hit = !q || row.textContent.toLowerCase().includes(q);
+            row.style.display = hit ? '' : 'none';
+            if (hit) visible++;
+          });
+          cat.style.display = visible ? '' : 'none';
+          cat.open = !!q;
+        });
+      });
     </script>
   </body>
 </html>
